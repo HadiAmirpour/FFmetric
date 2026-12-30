@@ -15,7 +15,7 @@ set -euo pipefail
 #   3. Backs up the files it patches
 #   4. Patches libx264.c (and libx265.c, libsvtav1.c, libvvenc.c, if present)
 #      with minimal FFmetric hooks
-#   5. Patches libavcodec/Makefile to compile ffmetric.o,
+#   5. Patches libavcodec/Makefile to compile ffmetric_x264.o,
 #      ffmetric_x265.o, ffmetric_svtav1.o and ffmetric_vvenc.o, and configure
 #      so the libsvtav1 and libvvenc encoders build FFmpeg's AV1 and VVC
 #      bitstream readers (cbs_av1, cbs_h266)
@@ -110,9 +110,9 @@ fi
 # ------------------------------------------------------------
 
 REQUIRED_FILES=(
-    "$SCRIPT_DIR/ffmetric.c"
-    "$SCRIPT_DIR/ffmetric.h"
-    "$SCRIPT_DIR/ffmetric_xgb_model.h"
+    "$SCRIPT_DIR/ffmetric_x264.c"
+    "$SCRIPT_DIR/ffmetric_x264.h"
+    "$SCRIPT_DIR/ffmetric_x264_xgb_model.h"
     "$SCRIPT_DIR/ffmetric_x265.c"
     "$SCRIPT_DIR/ffmetric_x265.h"
     "$SCRIPT_DIR/ffmetric_x265_xgb_model.h"
@@ -217,9 +217,13 @@ echo
 # Copy FFmetric files
 # ------------------------------------------------------------
 
-cp "$SCRIPT_DIR/ffmetric.c" "$LIBAVCODEC_DIR/"
-cp "$SCRIPT_DIR/ffmetric.h" "$LIBAVCODEC_DIR/"
-cp "$SCRIPT_DIR/ffmetric_xgb_model.h" "$LIBAVCODEC_DIR/"
+# Older FFmetric versions used ffmetric.c/.h/_xgb_model.h for libx264
+for old in ffmetric.c ffmetric.h ffmetric_xgb_model.h ffmetric.o ffmetric.d; do
+    rm -f "$LIBAVCODEC_DIR/$old"
+done
+cp "$SCRIPT_DIR/ffmetric_x264.c" "$LIBAVCODEC_DIR/"
+cp "$SCRIPT_DIR/ffmetric_x264.h" "$LIBAVCODEC_DIR/"
+cp "$SCRIPT_DIR/ffmetric_x264_xgb_model.h" "$LIBAVCODEC_DIR/"
 cp "$SCRIPT_DIR/ffmetric_x265.c" "$LIBAVCODEC_DIR/"
 cp "$SCRIPT_DIR/ffmetric_x265.h" "$LIBAVCODEC_DIR/"
 cp "$SCRIPT_DIR/ffmetric_x265_xgb_model.h" "$LIBAVCODEC_DIR/"
@@ -231,9 +235,9 @@ cp "$SCRIPT_DIR/ffmetric_vvenc.h" "$LIBAVCODEC_DIR/"
 cp "$SCRIPT_DIR/ffmetric_vvenc_xgb_model.h" "$LIBAVCODEC_DIR/"
 
 echo "Copied FFmetric files:"
-echo "  libavcodec/ffmetric.c"
-echo "  libavcodec/ffmetric.h"
-echo "  libavcodec/ffmetric_xgb_model.h"
+echo "  libavcodec/ffmetric_x264.c"
+echo "  libavcodec/ffmetric_x264.h"
+echo "  libavcodec/ffmetric_x264_xgb_model.h"
 echo "  libavcodec/ffmetric_x265.c"
 echo "  libavcodec/ffmetric_x265.h"
 echo "  libavcodec/ffmetric_x265_xgb_model.h"
@@ -265,26 +269,32 @@ def patch_message(message):
     print(f"Patched: {message}")
 
 # ------------------------------------------------------------
-# 1. Add #include "ffmetric.h"
+# 1. Add #include "ffmetric_x264.h"
 # ------------------------------------------------------------
 
-if '#include "ffmetric.h"' in text:
+# Older FFmetric versions used ffmetric.h / ffmetric_xgb_model.h
+if '#include "ffmetric.h"' in text or '#include "ffmetric_xgb_model.h"' in text:
+    text = text.replace('#include "ffmetric.h"', '#include "ffmetric_x264.h"')
+    text = text.replace('#include "ffmetric_xgb_model.h"', '#include "ffmetric_x264_xgb_model.h"')
+    patch_message('renamed old ffmetric.h include to ffmetric_x264.h')
+
+if '#include "ffmetric_x264.h"' in text:
     pass
 else:
-    if '#include "ffmetric_xgb_model.h"' in text:
+    if '#include "ffmetric_x264_xgb_model.h"' in text:
         text = text.replace(
-            '#include "ffmetric_xgb_model.h"',
-            '#include "ffmetric.h"\n#include "ffmetric_xgb_model.h"',
+            '#include "ffmetric_x264_xgb_model.h"',
+            '#include "ffmetric_x264.h"\n#include "ffmetric_x264_xgb_model.h"',
             1
         )
-        patch_message('inserted ffmetric.h include before ffmetric_xgb_model.h')
+        patch_message('inserted ffmetric_x264.h include before ffmetric_x264_xgb_model.h')
     elif '#include "golomb.h"\n' in text:
         text = text.replace(
             '#include "golomb.h"\n',
-            '#include "golomb.h"\n#include "ffmetric.h"\n',
+            '#include "golomb.h"\n#include "ffmetric_x264.h"\n',
             1
         )
-        patch_message('added ffmetric.h include')
+        patch_message('added ffmetric_x264.h include')
     else:
         fail('could not find include insertion point near #include "golomb.h"')
 
@@ -922,12 +932,17 @@ path = Path(sys.argv[1])
 text = path.read_text()
 
 def patch_obj_line(text, config_name, required=False,
-                   codec_obj='libx264.o', ffmetric_obj='ffmetric.o'):
+                   codec_obj='libx264.o', ffmetric_obj='ffmetric_x264.o'):
     pattern = rf'^(OBJS-\$\({config_name}\)\s*\+=\s*)(.*{re.escape(codec_obj)}.*)$'
 
     def repl(match):
         prefix = match.group(1)
         objects = match.group(2).rstrip()
+        if ffmetric_obj == 'ffmetric_x264.o' and 'ffmetric.o' in objects.split():
+            # Older FFmetric versions compiled ffmetric.o for libx264
+            objects = ' '.join('ffmetric_x264.o' if o == 'ffmetric.o' else o for o in objects.split())
+            print(f"Patched: renamed ffmetric.o to ffmetric_x264.o in {config_name}")
+            return prefix + objects
 
         if ffmetric_obj in objects.split():
             return match.group(0)

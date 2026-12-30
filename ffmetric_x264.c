@@ -1,5 +1,5 @@
-#include "ffmetric.h"
-#include "ffmetric_xgb_model.h"
+#include "ffmetric_x264.h"
+#include "ffmetric_x264_xgb_model.h"
 
 #include <stdio.h>
 #include <string.h>

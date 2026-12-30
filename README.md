@@ -11,9 +11,9 @@ FFmetric supports FFmpeg's `libx264` (H.264/AVC), `libx265` (H.265/HEVC), `libsv
 FFmetric is implemented as a standalone module for FFmpeg's `libavcodec`:
 
 ```text
-ffmetric.c                  # libx264: feature parsing and prediction
-ffmetric.h
-ffmetric_xgb_model.h        # libx264 model
+ffmetric_x264.c             # libx264: feature parsing and prediction
+ffmetric_x264.h
+ffmetric_x264_xgb_model.h   # libx264 model
 ffmetric_x265.c             # libx265: feature collection and prediction
 ffmetric_x265.h
 ffmetric_x265_xgb_model.h   # libx265 model
@@ -219,7 +219,7 @@ The collected statistics include:
 - Reference frame statistics
 - Output bitrate (x264's own `kb/s` value)
 
-These values are converted into a feature vector and passed to the embedded XGBoost model in `ffmetric_xgb_model.h`.
+These values are converted into a feature vector and passed to the embedded XGBoost model in `ffmetric_x264_xgb_model.h`.
 
 The final prediction is printed after `x264_encoder_close(x4->enc);`, because x264 emits its final encoding statistics during encoder closing.
 
@@ -276,9 +276,9 @@ These values are passed to the embedded XGBoost model in `ffmetric_vvenc_xgb_mod
 
 ```text
 FFmetric/
-├── ffmetric.c
-├── ffmetric.h
-├── ffmetric_xgb_model.h
+├── ffmetric_x264.c
+├── ffmetric_x264.h
+├── ffmetric_x264_xgb_model.h
 ├── ffmetric_x265.c
 ├── ffmetric_x265.h
 ├── ffmetric_x265_xgb_model.h
@@ -299,9 +299,9 @@ FFmetric/
 
 | File | Description |
 |---|---|
-| `ffmetric.c` | libx264 feature parsing and prediction logic |
-| `ffmetric.h` | libx264 context structure and public function declarations |
-| `ffmetric_xgb_model.h` | Embedded XGBoost model for libx264 |
+| `ffmetric_x264.c` | libx264 feature parsing and prediction logic |
+| `ffmetric_x264.h` | libx264 context structure and public function declarations |
+| `ffmetric_x264_xgb_model.h` | Embedded XGBoost model for libx264 |
 | `ffmetric_x265.c` | libx265 feature collection and prediction logic |
 | `ffmetric_x265.h` | libx265 context structure and public function declarations |
 | `ffmetric_x265_xgb_model.h` | Embedded XGBoost model for libx265 |

@@ -1,15 +1,15 @@
 /* Auto-generated XGBoost model for FFmetric. Do not edit by hand.
  * Target: VMAF v1 (vmaf_v1.0.16_3d0h), libx264 medium, 1080p.
  */
-#ifndef FFMETRIC_XGB_MODEL_H
-#define FFMETRIC_XGB_MODEL_H
+#ifndef FFMETRIC_X264_XGB_MODEL_H
+#define FFMETRIC_X264_XGB_MODEL_H
 
 #define FFMETRIC_XGB_N_TREES 100
 #define FFMETRIC_XGB_N_FEATURES 80
 #define FFMETRIC_XGB_N_USED_FEATURES 75
 #define FFMETRIC_XGB_BASE_SCORE 80.007675000000006
 
-/* Input vector filled by ffmetric.c (entries marked unused are not read by the trees):
+/* Input vector filled by ffmetric_x264.c (entries marked unused are not read by the trees):
  * 0: output_bitrate_kbps
  * 1: i_frame_frac
  * 2: i_frame_avg_qp
@@ -6700,4 +6700,4 @@ static double ffmetric_xgb_predict_raw(const double *f)
     return y;
 }
 
-#endif /* FFMETRIC_XGB_MODEL_H */
+#endif /* FFMETRIC_X264_XGB_MODEL_H */

@@ -1,5 +1,5 @@
-#ifndef AVCODEC_FFMETRIC_H
-#define AVCODEC_FFMETRIC_H
+#ifndef AVCODEC_FFMETRIC_X264_H
+#define AVCODEC_FFMETRIC_X264_H
 
 typedef struct FFMetricContext {
     int i_count;
