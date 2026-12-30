@@ -6,8 +6,8 @@
 
 #define FFMETRIC_VVENC_XGB_N_TREES 100
 #define FFMETRIC_VVENC_XGB_N_FEATURES 58
-#define FFMETRIC_VVENC_XGB_N_USED_FEATURES 54
-#define FFMETRIC_VVENC_XGB_BASE_SCORE 86.476979999999998
+#define FFMETRIC_VVENC_XGB_N_USED_FEATURES 55
+#define FFMETRIC_VVENC_XGB_BASE_SCORE 86.823234999999997
 
 /* Input vector filled by ffmetric_vvenc.c (entries marked unused are not read by the trees):
  * 0: log_bitrate
@@ -49,11 +49,11 @@
  * 36: L3_bytes_cv
  * 37: L4_bytes_cv
  * 38: L5_bytes_cv
- * 39: key_alf_on
- * 40: L1_alf_on  (unused)
+ * 39: key_alf_on  (unused)
+ * 40: L1_alf_on
  * 41: L2_alf_on  (unused)
  * 42: L3_alf_on
- * 43: L4_alf_on  (unused)
+ * 43: L4_alf_on
  * 44: L5_alf_on
  * 45: key_alf_luma_sum
  * 46: L1_alf_luma_sum
@@ -73,62 +73,62 @@
 static double ffmetric_vvenc_xgb_tree_0(const double *f)
 {
     if ((float)f[22] < (float)33.5) {
-        if ((float)f[57] < (float)0.112780221) {
-            if ((float)f[54] < (float)-0.5) {
-                if ((float)f[30] < (float)0.177077979) {
-                    return 0.43819308000000001;
+        if ((float)f[22] < (float)26) {
+            if ((float)f[0] < (float)3.68131495) {
+                if ((float)f[15] < (float)5.30293465) {
+                    return 0.51595820000000003;
                 } else {
-                    return -0.11610663;
+                    return 0.74587904999999999;
                 }
             } else {
-                if ((float)f[35] < (float)0.143828079) {
-                    return -0.59851164000000001;
+                if ((float)f[16] < (float)5.34986639) {
+                    return 0.91705599999999998;
                 } else {
-                    return -0.071217820000000001;
+                    return 1.0928515999999999;
                 }
             }
         } else {
-            if ((float)f[57] < (float)0.148606911) {
-                if ((float)f[35] < (float)0.0970897526) {
-                    return 0.42368099999999997;
+            if ((float)f[15] < (float)5.18420315) {
+                if ((float)f[54] < (float)0.125) {
+                    return -0.0042885520000000002;
                 } else {
-                    return 0.78141766999999995;
+                    return -0.40305740000000001;
                 }
             } else {
-                if ((float)f[17] < (float)5.20095301) {
-                    return 0.98866509999999996;
+                if ((float)f[54] < (float)-0.75) {
+                    return 0.48318549999999999;
                 } else {
-                    return 1.1578865;
+                    return 0.11000790000000001;
                 }
             }
         }
     } else {
         if ((float)f[21] < (float)36) {
             if ((float)f[52] < (float)0.5) {
-                if ((float)f[27] < (float)0.535435975) {
-                    return -0.92471312999999999;
+                if ((float)f[15] < (float)4.88139629) {
+                    return -0.85350007000000006;
                 } else {
-                    return -0.43912025999999998;
+                    return -0.35976213000000001;
                 }
             } else {
-                if ((float)f[27] < (float)0.595537066) {
-                    return -1.7477216;
+                if ((float)f[27] < (float)0.603583038) {
+                    return -1.7583647;
                 } else {
-                    return -0.97878134000000006;
+                    return -0.97534673999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.721488) {
-                if ((float)f[24] < (float)50) {
-                    return -2.9021539999999999;
+            if ((float)f[3] < (float)2.70900369) {
+                if ((float)f[22] < (float)46) {
+                    return -2.9895600999999998;
                 } else {
-                    return -4.4879470000000001;
+                    return -4.7249618;
                 }
             } else {
                 if ((float)f[21] < (float)39) {
-                    return -1.9604771999999999;
+                    return -1.87897;
                 } else {
-                    return -2.8077418999999999;
+                    return -2.747792;
                 }
             }
         }
@@ -138,62 +138,62 @@ static double ffmetric_vvenc_xgb_tree_0(const double *f)
 static double ffmetric_vvenc_xgb_tree_1(const double *f)
 {
     if ((float)f[22] < (float)33.5) {
-        if ((float)f[24] < (float)29.5) {
-            if ((float)f[57] < (float)0.141305208) {
-                if ((float)f[15] < (float)5.35050583) {
-                    return 0.47021484000000002;
+        if ((float)f[57] < (float)0.113221124) {
+            if ((float)f[54] < (float)-0.5) {
+                if ((float)f[15] < (float)5.16205359) {
+                    return 0.17714550000000001;
                 } else {
-                    return 0.71346160000000003;
+                    return 0.45447054999999997;
                 }
             } else {
-                if ((float)f[12] < (float)90.3333359) {
-                    return 0.84278450000000005;
+                if ((float)f[29] < (float)0.16715467) {
+                    return -0.072482850000000001;
                 } else {
-                    return 1.0120844;
+                    return -0.59700089999999995;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.1706605) {
-                if ((float)f[54] < (float)0.25) {
-                    return 0.011943476;
+            if ((float)f[57] < (float)0.145117626) {
+                if ((float)f[35] < (float)0.0968553722) {
+                    return 0.30443320000000001;
                 } else {
-                    return -0.41761514999999999;
+                    return 0.68118464999999995;
                 }
             } else {
-                if ((float)f[54] < (float)-0.875) {
-                    return 0.47127825000000001;
+                if ((float)f[16] < (float)5.31166267) {
+                    return 0.83920413000000005;
                 } else {
-                    return 0.14104804000000001;
+                    return 0.98397933999999998;
                 }
             }
         }
     } else {
         if ((float)f[51] < (float)0) {
-            if ((float)f[52] < (float)0.5) {
-                if ((float)f[15] < (float)4.89602995) {
-                    return -0.77671789999999996;
+            if ((float)f[27] < (float)0.545803845) {
+                if ((float)f[22] < (float)38) {
+                    return -1.0258788000000001;
                 } else {
-                    return -0.32006612000000001;
+                    return -1.8247111;
                 }
             } else {
-                if ((float)f[27] < (float)0.595537066) {
-                    return -1.5057993000000001;
+                if ((float)f[23] < (float)41.25) {
+                    return -0.43698316999999998;
                 } else {
-                    return -0.83868410000000004;
+                    return -0.99619144000000004;
                 }
             }
         } else {
-            if ((float)f[21] < (float)39) {
-                if ((float)f[29] < (float)0.0908025429) {
-                    return -1.5525069;
+            if ((float)f[21] < (float)40) {
+                if ((float)f[29] < (float)0.0844076723) {
+                    return -1.6095002;
                 } else {
-                    return -2.4135295999999999;
+                    return -2.5720930000000002;
                 }
             } else {
-                if ((float)f[3] < (float)2.83496141) {
-                    return -3.7899454000000001;
+                if ((float)f[3] < (float)2.5277555) {
+                    return -4.7692246000000003;
                 } else {
-                    return -2.395051;
+                    return -2.9422402000000001;
                 }
             }
         }
@@ -203,62 +203,62 @@ static double ffmetric_vvenc_xgb_tree_1(const double *f)
 static double ffmetric_vvenc_xgb_tree_2(const double *f)
 {
     if ((float)f[22] < (float)34.5) {
-        if ((float)f[24] < (float)30.5) {
-            if ((float)f[57] < (float)0.137830928) {
-                if ((float)f[15] < (float)5.30404425) {
-                    return 0.37493919999999997;
+        if ((float)f[22] < (float)26.5) {
+            if ((float)f[57] < (float)0.137926549) {
+                if ((float)f[35] < (float)0.136198163) {
+                    return 0.25469920000000001;
                 } else {
-                    return 0.60398333999999998;
+                    return 0.51212572999999995;
                 }
             } else {
-                if ((float)f[16] < (float)5.3023448) {
-                    return 0.75554889999999997;
+                if ((float)f[12] < (float)84.9499969) {
+                    return 0.73982583999999996;
                 } else {
-                    return 0.92305154;
+                    return 0.88359516999999999;
                 }
             }
         } else {
-            if ((float)f[54] < (float)0.25) {
-                if ((float)f[15] < (float)5.10907555) {
-                    return -0.054960009999999997;
+            if ((float)f[53] < (float)-0.75) {
+                if ((float)f[30] < (float)0.20949845) {
+                    return 0.1863303;
                 } else {
-                    return 0.31227359999999998;
+                    return -0.62910723999999996;
                 }
             } else {
-                if ((float)f[29] < (float)0.164839938) {
-                    return -0.193879;
+                if ((float)f[35] < (float)0.150829047) {
+                    return -0.73130744999999997;
                 } else {
-                    return -0.86018799999999995;
+                    return -0.19545472999999999;
                 }
             }
         }
     } else {
         if ((float)f[21] < (float)37) {
             if ((float)f[22] < (float)39.5) {
-                if ((float)f[29] < (float)0.144215837) {
-                    return -0.56570803999999997;
+                if ((float)f[27] < (float)0.579625666) {
+                    return -1.0868717000000001;
                 } else {
-                    return -1.2406292000000001;
+                    return -0.49989630000000002;
                 }
             } else {
-                if ((float)f[27] < (float)0.610849321) {
-                    return -1.9085432;
+                if ((float)f[27] < (float)0.622610569) {
+                    return -1.9272617000000001;
                 } else {
-                    return -1.0805750000000001;
+                    return -1.0637027999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.67838168) {
-                if ((float)f[23] < (float)49) {
-                    return -2.6909540000000001;
+            if ((float)f[3] < (float)2.67753792) {
+                if ((float)f[23] < (float)49.25) {
+                    return -2.7858242999999998;
                 } else {
-                    return -4.0117526000000003;
+                    return -4.1704955000000004;
                 }
             } else {
-                if ((float)f[45] < (float)717) {
-                    return -2.2190962000000001;
+                if ((float)f[45] < (float)587) {
+                    return -2.2776852000000001;
                 } else {
-                    return -1.5355715999999999;
+                    return -1.5168988999999999;
                 }
             }
         }
@@ -267,63 +267,63 @@ static double ffmetric_vvenc_xgb_tree_2(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_3(const double *f)
 {
-    if ((float)f[22] < (float)32.5) {
-        if ((float)f[57] < (float)0.121589683) {
-            if ((float)f[56] < (float)0.0333333351) {
-                if ((float)f[30] < (float)0.175965697) {
-                    return 0.41337773;
+    if ((float)f[53] < (float)1) {
+        if ((float)f[23] < (float)27) {
+            if ((float)f[16] < (float)5.11678934) {
+                if ((float)f[12] < (float)35.8166656) {
+                    return 0.42814222000000002;
                 } else {
-                    return 0.016593968000000001;
+                    return 0.61187259999999999;
                 }
             } else {
-                if ((float)f[29] < (float)0.165524036) {
-                    return 0.076509919999999995;
+                if ((float)f[12] < (float)70.3333359) {
+                    return 0.67765059999999999;
                 } else {
-                    return -0.37924015999999999;
+                    return 0.80547743999999999;
                 }
             }
         } else {
-            if ((float)f[12] < (float)64.7333298) {
-                if ((float)f[36] < (float)0.161161587) {
-                    return 0.35740917999999999;
+            if ((float)f[15] < (float)5.13440037) {
+                if ((float)f[29] < (float)0.160825297) {
+                    return -0.062261629999999998;
                 } else {
-                    return 0.64068239999999999;
+                    return -0.46504869999999998;
                 }
             } else {
-                if ((float)f[16] < (float)5.36998367) {
-                    return 0.73079777000000001;
+                if ((float)f[54] < (float)-0.875) {
+                    return 0.37500536000000001;
                 } else {
-                    return 0.87109499999999995;
+                    return 0.10361707000000001;
                 }
             }
         }
     } else {
         if ((float)f[22] < (float)41.5) {
-            if ((float)f[52] < (float)1) {
-                if ((float)f[15] < (float)4.98172808) {
-                    return -0.60241409999999995;
+            if ((float)f[29] < (float)0.127261475) {
+                if ((float)f[45] < (float)729) {
+                    return -0.79320069999999998;
                 } else {
-                    return -0.18363716999999999;
+                    return -0.35279122000000002;
                 }
             } else {
-                if ((float)f[35] < (float)0.131060839) {
-                    return -1.609354;
+                if ((float)f[26] < (float)36.4333344) {
+                    return 0.61138254000000003;
                 } else {
-                    return -0.8050446;
+                    return -1.2293518000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.70858645) {
-                if ((float)f[23] < (float)49) {
-                    return -2.3170766999999999;
+            if ((float)f[27] < (float)0.646867454) {
+                if ((float)f[45] < (float)657) {
+                    return -3.0355240999999999;
                 } else {
-                    return -3.5082881000000001;
+                    return -1.9959974;
                 }
             } else {
-                if ((float)f[22] < (float)45.5) {
-                    return -1.3728054000000001;
+                if ((float)f[45] < (float)555) {
+                    return -1.8477545;
                 } else {
-                    return -2.1049017999999999;
+                    return -1.1252415;
                 }
             }
         }
@@ -332,63 +332,63 @@ static double ffmetric_vvenc_xgb_tree_3(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_4(const double *f)
 {
-    if ((float)f[53] < (float)1) {
-        if ((float)f[12] < (float)24.583334) {
-            if ((float)f[15] < (float)5.08631706) {
-                if ((float)f[30] < (float)0.166464433) {
-                    return -0.050073569999999998;
+    if ((float)f[22] < (float)35.5) {
+        if ((float)f[22] < (float)27.5) {
+            if ((float)f[57] < (float)0.132432371) {
+                if ((float)f[15] < (float)5.34961939) {
+                    return 0.25076219999999999;
                 } else {
-                    return -0.55417912999999996;
+                    return 0.46080621999999999;
                 }
             } else {
-                if ((float)f[54] < (float)-0.875) {
-                    return 0.34940897999999998;
+                if ((float)f[16] < (float)5.39441109) {
+                    return 0.60222129999999996;
                 } else {
-                    return 0.070538130000000004;
+                    return 0.7387688;
                 }
             }
         } else {
-            if ((float)f[16] < (float)5.13693094) {
-                if ((float)f[12] < (float)123.366669) {
-                    return 0.44621125;
+            if ((float)f[15] < (float)5.06550503) {
+                if ((float)f[29] < (float)0.160825297) {
+                    return -0.20118342;
                 } else {
-                    return 0.72507142999999996;
+                    return -0.68329035999999999;
                 }
             } else {
-                if ((float)f[17] < (float)5.30761003) {
-                    return 0.68281809999999998;
+                if ((float)f[54] < (float)0.25) {
+                    return 0.21030937;
                 } else {
-                    return 0.79811359999999998;
+                    return -0.065286520000000001;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)37) {
-            if ((float)f[22] < (float)38.5) {
-                if ((float)f[28] < (float)0.137440383) {
-                    return -0.30986599999999997;
+        if ((float)f[21] < (float)38) {
+            if ((float)f[35] < (float)0.131363139) {
+                if ((float)f[22] < (float)40) {
+                    return -1.2546145;
                 } else {
-                    return -0.85662883999999995;
+                    return -1.9485387000000001;
                 }
             } else {
-                if ((float)f[29] < (float)0.0895552933) {
-                    return -0.78730339999999999;
+                if ((float)f[22] < (float)40.5) {
+                    return -0.56211109999999997;
                 } else {
-                    return -1.4711449000000001;
+                    return -1.0651244;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.53445196) {
-                if ((float)f[23] < (float)49) {
-                    return -2.4122124;
+            if ((float)f[3] < (float)2.49881339) {
+                if ((float)f[23] < (float)50) {
+                    return -2.8593251999999998;
                 } else {
-                    return -3.6843545;
+                    return -4.1986065000000004;
                 }
             } else {
-                if ((float)f[28] < (float)0.127058789) {
-                    return -1.4566167999999999;
+                if ((float)f[27] < (float)0.757315695) {
+                    return -2.2217908;
                 } else {
-                    return -2.1434896000000001;
+                    return -1.5525059000000001;
                 }
             }
         }
@@ -397,63 +397,63 @@ static double ffmetric_vvenc_xgb_tree_4(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_5(const double *f)
 {
-    if ((float)f[22] < (float)34.5) {
-        if ((float)f[22] < (float)27) {
-            if ((float)f[12] < (float)47.5833321) {
-                if ((float)f[15] < (float)5.38570976) {
-                    return 0.24830996;
+    if ((float)f[22] < (float)32.5) {
+        if ((float)f[23] < (float)26) {
+            if ((float)f[0] < (float)3.77880716) {
+                if ((float)f[15] < (float)5.39001417) {
+                    return 0.37002087;
                 } else {
-                    return 0.46929284999999998;
+                    return 0.51373667000000001;
                 }
             } else {
-                if ((float)f[16] < (float)5.24825048) {
-                    return 0.54898760000000002;
+                if ((float)f[0] < (float)4.21683645) {
+                    return 0.58320682999999995;
                 } else {
-                    return 0.68617015999999997;
+                    return 0.69140999999999997;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.06377602) {
-                if ((float)f[29] < (float)0.165524036) {
-                    return -0.12630711;
+            if ((float)f[15] < (float)5.22806931) {
+                if ((float)f[29] < (float)0.181624681) {
+                    return 0.023096868999999999;
                 } else {
-                    return -0.58595615999999995;
+                    return -0.35104370000000001;
                 }
             } else {
-                if ((float)f[12] < (float)4.2833333) {
-                    return -0.13794519999999999;
+                if ((float)f[56] < (float)0) {
+                    return 0.38323897000000001;
                 } else {
-                    return 0.18638840000000001;
+                    return 0.1906291;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)43.5) {
-            if ((float)f[28] < (float)0.13807638) {
-                if ((float)f[36] < (float)0.106468469) {
-                    return -1.3139147;
+        if ((float)f[51] < (float)0) {
+            if ((float)f[15] < (float)4.95118189) {
+                if ((float)f[35] < (float)0.166271448) {
+                    return -1.0747741;
                 } else {
-                    return -0.47779480000000002;
+                    return -0.57813809999999999;
                 }
             } else {
-                if ((float)f[22] < (float)38.5) {
-                    return -0.77215699999999998;
+                if ((float)f[52] < (float)1) {
+                    return -0.12305553;
                 } else {
-                    return -1.4619697;
+                    return -0.48178219999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.83496141) {
-                if ((float)f[45] < (float)582) {
-                    return -2.8431484999999999;
+            if ((float)f[21] < (float)40) {
+                if ((float)f[29] < (float)0.090292424) {
+                    return -1.0284111;
                 } else {
-                    return -1.8833051999999999;
+                    return -1.757234;
                 }
             } else {
-                if ((float)f[45] < (float)590) {
-                    return -1.7026737999999999;
+                if ((float)f[3] < (float)2.42072034) {
+                    return -3.5218257999999998;
                 } else {
-                    return -1.0716270999999999;
+                    return -2.0825377;
                 }
             }
         }
@@ -463,62 +463,62 @@ static double ffmetric_vvenc_xgb_tree_5(const double *f)
 static double ffmetric_vvenc_xgb_tree_6(const double *f)
 {
     if ((float)f[22] < (float)35.5) {
-        if ((float)f[22] < (float)28) {
-            if ((float)f[12] < (float)46.4166679) {
-                if ((float)f[15] < (float)5.27810144) {
-                    return 0.1706213;
+        if ((float)f[56] < (float)0.566666663) {
+            if ((float)f[57] < (float)0.129268229) {
+                if ((float)f[30] < (float)0.180449277) {
+                    return 0.30500492000000001;
                 } else {
-                    return 0.38665052999999999;
+                    return -0.049193260000000003;
                 }
             } else {
-                if ((float)f[12] < (float)151.133331) {
-                    return 0.51513390000000003;
+                if ((float)f[12] < (float)78) {
+                    return 0.46102163000000002;
                 } else {
-                    return 0.64914674000000006;
+                    return 0.58439624000000001;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.153800622) {
-                if ((float)f[12] < (float)20.583334) {
-                    return -0.58707653999999998;
+            if ((float)f[15] < (float)5.04186249) {
+                if ((float)f[29] < (float)0.149284825) {
+                    return -0.15496525;
                 } else {
-                    return 0.13100813;
+                    return -0.56815415999999996;
                 }
             } else {
-                if ((float)f[15] < (float)5.22433376) {
-                    return -0.098542853999999999;
+                if ((float)f[29] < (float)0.22136201) {
+                    return 0.06963598;
                 } else {
-                    return 0.19788021;
+                    return -0.57570639999999995;
                 }
             }
         }
     } else {
         if ((float)f[21] < (float)38) {
-            if ((float)f[35] < (float)0.118860945) {
-                if ((float)f[12] < (float)8.3166666) {
-                    return -1.5320997999999999;
+            if ((float)f[35] < (float)0.142696977) {
+                if ((float)f[28] < (float)0.182683244) {
+                    return -1.1400885999999999;
                 } else {
-                    return -0.64962500000000001;
+                    return -2.0695055;
                 }
             } else {
-                if ((float)f[22] < (float)40) {
-                    return -0.42152092000000002;
+                if ((float)f[45] < (float)739) {
+                    return -0.80051004999999997;
                 } else {
-                    return -0.87986909999999996;
+                    return -0.33414754000000002;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.53177547) {
-                if ((float)f[6] < (float)0.0666666701) {
-                    return -2.8761022000000001;
+            if ((float)f[3] < (float)2.78839397) {
+                if ((float)f[22] < (float)48) {
+                    return -2.0094677999999999;
                 } else {
-                    return -1.6115967;
+                    return -3.116161;
                 }
             } else {
-                if ((float)f[22] < (float)47.5) {
-                    return -1.3644210999999999;
+                if ((float)f[45] < (float)587) {
+                    return -1.6206583000000001;
                 } else {
-                    return -2.0767864999999999;
+                    return -0.96931809999999996;
                 }
             }
         }
@@ -527,63 +527,63 @@ static double ffmetric_vvenc_xgb_tree_6(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_7(const double *f)
 {
-    if ((float)f[54] < (float)1) {
-        if ((float)f[12] < (float)28.6833324) {
-            if ((float)f[30] < (float)0.148477256) {
-                if ((float)f[12] < (float)5.48333311) {
-                    return 0.0031186819999999998;
+    if ((float)f[53] < (float)0.75) {
+        if ((float)f[57] < (float)0.115584083) {
+            if ((float)f[54] < (float)-0.125) {
+                if ((float)f[35] < (float)0.142696977) {
+                    return -0.067003469999999996;
                 } else {
-                    return 0.28308230000000001;
+                    return 0.23283532000000001;
                 }
             } else {
-                if ((float)f[12] < (float)9.46666622) {
-                    return -0.40555468;
+                if ((float)f[35] < (float)0.134575263) {
+                    return -0.44376474999999999;
                 } else {
-                    return 0.017545030999999999;
+                    return -0.021310596000000001;
                 }
             }
         } else {
-            if ((float)f[16] < (float)5.16938972) {
-                if ((float)f[12] < (float)143.949997) {
-                    return 0.34719633999999999;
+            if ((float)f[57] < (float)0.153712392) {
+                if ((float)f[35] < (float)0.126666725) {
+                    return 0.17535592999999999;
                 } else {
-                    return 0.56729907000000002;
+                    return 0.40800172000000001;
                 }
             } else {
-                if ((float)f[0] < (float)4.28080034) {
-                    return 0.51217800000000002;
+                if ((float)f[16] < (float)5.4394021) {
+                    return 0.46503997000000002;
                 } else {
-                    return 0.60023855999999998;
+                    return 0.56245559999999994;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)40.5) {
-            if ((float)f[35] < (float)0.155224115) {
-                if ((float)f[12] < (float)33.0666656) {
-                    return -0.82676000000000005;
+        if ((float)f[21] < (float)37) {
+            if ((float)f[22] < (float)38.5) {
+                if ((float)f[28] < (float)0.134215027) {
+                    return -0.19488499000000001;
                 } else {
-                    return 0.40066217999999998;
+                    return -0.57746070000000005;
                 }
             } else {
-                if ((float)f[45] < (float)784) {
-                    return -0.44900918000000001;
+                if ((float)f[29] < (float)0.0890970528) {
+                    return -0.56263870000000005;
                 } else {
-                    return -0.10033443;
+                    return -1.158647;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.144787341) {
-                if ((float)f[22] < (float)46.5) {
-                    return -0.82658166;
+            if ((float)f[27] < (float)0.68412143) {
+                if ((float)f[45] < (float)605) {
+                    return -2.3897772000000002;
                 } else {
-                    return -1.6926774;
+                    return -1.4146566;
                 }
             } else {
-                if ((float)f[45] < (float)773) {
-                    return -2.0059459999999998;
+                if ((float)f[45] < (float)473) {
+                    return -1.4905467999999999;
                 } else {
-                    return -1.1188153999999999;
+                    return -0.8228335;
                 }
             }
         }
@@ -593,62 +593,62 @@ static double ffmetric_vvenc_xgb_tree_7(const double *f)
 static double ffmetric_vvenc_xgb_tree_8(const double *f)
 {
     if ((float)f[22] < (float)36.5) {
-        if ((float)f[22] < (float)27.5) {
-            if ((float)f[57] < (float)0.132215068) {
-                if ((float)f[35] < (float)0.140970886) {
-                    return 0.05227917;
+        if ((float)f[22] < (float)28.5) {
+            if ((float)f[12] < (float)42.5833321) {
+                if ((float)f[15] < (float)5.39506054) {
+                    return 0.13677782999999999;
                 } else {
-                    return 0.28245007999999999;
+                    return 0.33220582999999998;
                 }
             } else {
-                if ((float)f[12] < (float)117.849998) {
-                    return 0.40580693000000001;
+                if ((float)f[15] < (float)5.55019522) {
+                    return 0.38657259999999999;
                 } else {
-                    return 0.51064240000000005;
+                    return 0.48974529999999999;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.02291489) {
-                if ((float)f[35] < (float)0.153800622) {
-                    return -0.50947830000000005;
+            if ((float)f[15] < (float)5.11151791) {
+                if ((float)f[29] < (float)0.177169114) {
+                    return -0.17496;
                 } else {
-                    return -0.14115237999999999;
+                    return -0.66697810000000002;
                 }
             } else {
-                if ((float)f[15] < (float)5.40088511) {
-                    return -0.01200152;
+                if ((float)f[35] < (float)0.121843114) {
+                    return -0.24251924;
                 } else {
-                    return 0.23854907;
+                    return 0.093620739999999994;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)38) {
-            if ((float)f[28] < (float)0.14020431) {
-                if ((float)f[45] < (float)709) {
-                    return -0.67758660000000004;
+        if ((float)f[21] < (float)39) {
+            if ((float)f[29] < (float)0.132932931) {
+                if ((float)f[45] < (float)681) {
+                    return -0.74224780000000001;
                 } else {
-                    return -0.27090500000000001;
+                    return -0.32274849999999999;
                 }
             } else {
-                if ((float)f[45] < (float)773) {
-                    return -1.3029409999999999;
+                if ((float)f[45] < (float)774) {
+                    return -1.5916706;
                 } else {
-                    return -0.72099740000000001;
+                    return -0.82680920000000002;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.5030489) {
-                if ((float)f[5] < (float)0.0333333351) {
-                    return -2.7161498000000002;
+            if ((float)f[3] < (float)2.46392035) {
+                if ((float)f[45] < (float)562) {
+                    return -3.0663361999999998;
                 } else {
-                    return -1.7195971999999999;
+                    return -1.8818454;
                 }
             } else {
-                if ((float)f[45] < (float)674) {
-                    return -1.4660622000000001;
+                if ((float)f[45] < (float)671) {
+                    return -1.5917759;
                 } else {
-                    return -0.82783249999999997;
+                    return -0.91565459999999999;
                 }
             }
         }
@@ -658,62 +658,62 @@ static double ffmetric_vvenc_xgb_tree_8(const double *f)
 static double ffmetric_vvenc_xgb_tree_9(const double *f)
 {
     if ((float)f[54] < (float)1) {
-        if ((float)f[12] < (float)19.166666) {
-            if ((float)f[30] < (float)0.164105505) {
-                if ((float)f[12] < (float)4.08333349) {
-                    return -0.060880113;
+        if ((float)f[57] < (float)0.123331286) {
+            if ((float)f[12] < (float)5.69999981) {
+                if ((float)f[30] < (float)0.163658634) {
+                    return 0.012932575999999999;
                 } else {
-                    return 0.18558050000000001;
+                    return -0.47175089999999997;
                 }
             } else {
-                if ((float)f[12] < (float)6.33333349) {
-                    return -0.54394025000000001;
+                if ((float)f[35] < (float)0.162816286) {
+                    return 0.0050320807000000002;
                 } else {
-                    return -0.16284016000000001;
+                    return 0.23510842000000001;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.43929815) {
-                if ((float)f[12] < (float)110.699997) {
-                    return 0.21153429000000001;
+            if ((float)f[12] < (float)102.333336) {
+                if ((float)f[15] < (float)5.48139381) {
+                    return 0.24018763000000001;
                 } else {
-                    return 0.42908278;
+                    return 0.37866234999999998;
                 }
             } else {
-                if ((float)f[16] < (float)5.43771362) {
-                    return 0.39616891999999998;
+                if ((float)f[15] < (float)5.6353569) {
+                    return 0.41290522000000002;
                 } else {
-                    return 0.48004696000000002;
+                    return 0.49009696000000003;
                 }
             }
         }
     } else {
         if ((float)f[22] < (float)40.5) {
-            if ((float)f[29] < (float)0.137059152) {
-                if ((float)f[12] < (float)1.31666672) {
-                    return -0.46310922999999998;
+            if ((float)f[29] < (float)0.164732665) {
+                if ((float)f[45] < (float)785) {
+                    return -0.35534327999999998;
                 } else {
-                    return -0.076455495999999998;
+                    return -0.107735924;
                 }
             } else {
-                if ((float)f[12] < (float)5.94999981) {
-                    return -0.94317483999999996;
+                if ((float)f[12] < (float)8.5666666) {
+                    return -0.99322074999999999;
                 } else {
-                    return -0.27276072000000001;
+                    return -0.10708423;
                 }
             }
         } else {
-            if ((float)f[1] < (float)4.82440758) {
-                if ((float)f[45] < (float)628) {
-                    return -1.7668341000000001;
+            if ((float)f[27] < (float)0.715325892) {
+                if ((float)f[45] < (float)684) {
+                    return -1.633054;
                 } else {
-                    return -1.0106925;
+                    return -0.94788086000000005;
                 }
             } else {
-                if ((float)f[45] < (float)567) {
-                    return -1.0095748;
+                if ((float)f[45] < (float)520) {
+                    return -0.99180239999999997;
                 } else {
-                    return -0.46597393999999998;
+                    return -0.47497826999999998;
                 }
             }
         }
@@ -722,63 +722,63 @@ static double ffmetric_vvenc_xgb_tree_9(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_10(const double *f)
 {
-    if ((float)f[53] < (float)1) {
-        if ((float)f[24] < (float)28.5) {
-            if ((float)f[15] < (float)5.50954914) {
-                if ((float)f[12] < (float)185.28334) {
-                    return 0.24032795000000001;
+    if ((float)f[22] < (float)36.5) {
+        if ((float)f[22] < (float)28) {
+            if ((float)f[12] < (float)49.9833336) {
+                if ((float)f[51] < (float)0) {
+                    return 0.14054892999999999;
                 } else {
-                    return 0.42233177999999999;
+                    return 0.28532419999999997;
                 }
             } else {
-                if ((float)f[12] < (float)84.9000015) {
-                    return 0.35379100000000002;
+                if ((float)f[12] < (float)152.433334) {
+                    return 0.34424729999999998;
                 } else {
-                    return 0.43023230000000001;
+                    return 0.43386736999999997;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.2574048) {
-                if ((float)f[30] < (float)0.215685338) {
-                    return -0.026508054;
+            if ((float)f[35] < (float)0.154264525) {
+                if ((float)f[12] < (float)14.7833338) {
+                    return -0.46736149999999999;
                 } else {
-                    return -0.66691005000000003;
+                    return 0.0505532;
                 }
             } else {
-                if ((float)f[35] < (float)0.0983994901) {
-                    return -0.035941216999999998;
+                if ((float)f[44] < (float)0.966666639) {
+                    return -0.087568924000000006;
                 } else {
-                    return 0.20568775;
+                    return 0.19405085;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)36) {
-            if ((float)f[28] < (float)0.132323101) {
-                if ((float)f[12] < (float)1.25) {
-                    return -0.49685049999999997;
+        if ((float)f[51] < (float)1) {
+            if ((float)f[28] < (float)0.16041711) {
+                if ((float)f[36] < (float)0.146540865) {
+                    return -1.0067382;
                 } else {
-                    return -0.13649562000000001;
+                    return -0.38387557999999999;
                 }
             } else {
-                if ((float)f[12] < (float)1.36666667) {
-                    return -1.1006669;
+                if ((float)f[12] < (float)2.5333333) {
+                    return -1.2561171;
                 } else {
-                    return -0.48306543000000002;
+                    return -0.66723699999999997;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.135243788) {
-                if ((float)f[45] < (float)515) {
-                    return -2.1559179999999998;
+            if ((float)f[35] < (float)0.35732621) {
+                if ((float)f[45] < (float)580) {
+                    return -2.0174289999999999;
                 } else {
-                    return -1.2930676000000001;
+                    return -1.2164496;
                 }
             } else {
-                if ((float)f[45] < (float)472) {
-                    return -1.1872161999999999;
+                if ((float)f[8] < (float)0.949999988) {
+                    return -0.6631958;
                 } else {
-                    return -0.62237924;
+                    return -1.3348960000000001;
                 }
             }
         }
@@ -787,63 +787,63 @@ static double ffmetric_vvenc_xgb_tree_10(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_11(const double *f)
 {
-    if ((float)f[22] < (float)31.5) {
-        if ((float)f[12] < (float)21.7000008) {
-            if ((float)f[30] < (float)0.185450122) {
-                if ((float)f[12] < (float)3.86666656) {
-                    return -0.073133710000000005;
+    if ((float)f[52] < (float)1) {
+        if ((float)f[9] < (float)0.25) {
+            if ((float)f[15] < (float)5.45316553) {
+                if ((float)f[12] < (float)53.5) {
+                    return 0.10434040999999999;
                 } else {
-                    return 0.14684420000000001;
+                    return 0.28339619999999999;
                 }
             } else {
-                if ((float)f[21] < (float)22) {
-                    return -0.084810159999999996;
+                if ((float)f[32] < (float)0.0232088715) {
+                    return 0.22077572000000001;
                 } else {
-                    return -0.47878559999999998;
+                    return 0.34281974999999998;
                 }
             }
         } else {
-            if ((float)f[12] < (float)79.7833328) {
-                if ((float)f[36] < (float)0.146198496) {
-                    return 0.056824225999999999;
+            if ((float)f[29] < (float)0.149284825) {
+                if ((float)f[20] < (float)1.77303982) {
+                    return -0.19008306999999999;
                 } else {
-                    return 0.29172130000000002;
+                    return 0.051137905999999997;
                 }
             } else {
-                if ((float)f[12] < (float)219.866669) {
-                    return 0.34283649999999999;
+                if ((float)f[12] < (float)5.23333311) {
+                    return -0.61227553999999995;
                 } else {
-                    return 0.43164775;
+                    return -0.12426769;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)41.5) {
-            if ((float)f[35] < (float)0.143828079) {
-                if ((float)f[12] < (float)8.48333359) {
-                    return -0.78393595999999999;
+        if ((float)f[22] < (float)44.5) {
+            if ((float)f[28] < (float)0.143727615) {
+                if ((float)f[45] < (float)664) {
+                    return -0.5240262;
                 } else {
-                    return -0.20391154;
+                    return -0.23070963;
                 }
             } else {
-                if ((float)f[45] < (float)784) {
-                    return -0.34078142;
+                if ((float)f[12] < (float)2.6500001) {
+                    return -1.0777842;
                 } else {
-                    return -0.029905278;
+                    return -0.53118920000000003;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.53445196) {
-                if ((float)f[5] < (float)0.0333333351) {
-                    return -2.0707016;
+            if ((float)f[3] < (float)2.84093356) {
+                if ((float)f[45] < (float)451) {
+                    return -2.1050026000000002;
                 } else {
-                    return -1.1361106999999999;
+                    return -1.2977734999999999;
                 }
             } else {
-                if ((float)f[28] < (float)0.129017219) {
-                    return -0.56987566000000001;
+                if ((float)f[45] < (float)489) {
+                    return -1.1039388000000001;
                 } else {
-                    return -1.0667709000000001;
+                    return -0.61555059999999995;
                 }
             }
         }
@@ -852,63 +852,63 @@ static double ffmetric_vvenc_xgb_tree_11(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_12(const double *f)
 {
-    if ((float)f[22] < (float)37.5) {
-        if ((float)f[56] < (float)0.966666639) {
-            if ((float)f[12] < (float)42.2999992) {
-                if ((float)f[36] < (float)0.173090965) {
-                    return -0.038867930000000002;
+    if ((float)f[53] < (float)0.5) {
+        if ((float)f[12] < (float)25.8999996) {
+            if ((float)f[15] < (float)5.25557661) {
+                if ((float)f[30] < (float)0.166630313) {
+                    return 0.014883967;
                 } else {
-                    return 0.19034229;
+                    return -0.31518632000000002;
                 }
             } else {
-                if ((float)f[15] < (float)5.54669189) {
-                    return 0.25881757999999999;
+                if ((float)f[5] < (float)0.0166666675) {
+                    return 0.42561436000000002;
                 } else {
-                    return 0.34246300000000002;
+                    return 0.14177611000000001;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.152220622) {
-                if ((float)f[12] < (float)2.5999999) {
-                    return -0.15804745000000001;
+            if ((float)f[12] < (float)114.333336) {
+                if ((float)f[36] < (float)0.146540865) {
+                    return 0.10679904;
                 } else {
-                    return 0.061031914999999999;
+                    return 0.27417943;
                 }
             } else {
-                if ((float)f[5] < (float)0.13333334) {
-                    return -0.62413079999999999;
+                if ((float)f[22] < (float)26.5) {
+                    return 0.33819929999999998;
                 } else {
-                    return -0.083051816000000001;
+                    return 0.75104152999999996;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)40) {
-            if ((float)f[27] < (float)0.455954432) {
-                if ((float)f[5] < (float)0.0333333351) {
-                    return -1.5587645999999999;
+        if ((float)f[22] < (float)42.5) {
+            if ((float)f[28] < (float)0.137892395) {
+                if ((float)f[20] < (float)1.61632538) {
+                    return -0.42463050000000002;
                 } else {
-                    return -0.70253639999999995;
+                    return -0.121352926;
                 }
             } else {
-                if ((float)f[28] < (float)0.187310189) {
-                    return -0.34450609999999998;
+                if ((float)f[6] < (float)0.0333333351) {
+                    return -0.77818410000000005;
                 } else {
-                    return -1.1464795999999999;
+                    return -0.29882534999999999;
                 }
             }
         } else {
-            if ((float)f[45] < (float)506) {
-                if ((float)f[28] < (float)0.0732557923) {
-                    return -1.074541;
+            if ((float)f[3] < (float)2.49881339) {
+                if ((float)f[5] < (float)0.0333333351) {
+                    return -2.0518540000000001;
                 } else {
-                    return -2.0466205999999998;
+                    return -1.1677195;
                 }
             } else {
-                if ((float)f[35] < (float)0.146578163) {
-                    return -1.3910020000000001;
+                if ((float)f[45] < (float)732) {
+                    return -0.84582025000000005;
                 } else {
-                    return -0.73877689999999996;
+                    return -0.37575868000000001;
                 }
             }
         }
@@ -917,63 +917,63 @@ static double ffmetric_vvenc_xgb_tree_12(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_13(const double *f)
 {
-    if ((float)f[22] < (float)36.5) {
-        if ((float)f[12] < (float)14.666667) {
-            if ((float)f[30] < (float)0.164105505) {
-                if ((float)f[12] < (float)2.5999999) {
-                    return -0.16002379999999999;
+    if ((float)f[22] < (float)37.5) {
+        if ((float)f[22] < (float)29.5) {
+            if ((float)f[51] < (float)0) {
+                if ((float)f[30] < (float)0.208093181) {
+                    return 0.13047884000000001;
                 } else {
-                    return 0.057051506000000002;
+                    return -0.25010549999999998;
                 }
             } else {
-                if ((float)f[6] < (float)0.100000001) {
-                    return -0.74067234999999998;
+                if ((float)f[0] < (float)4.15229034) {
+                    return 0.23300066999999999;
                 } else {
-                    return -0.27523700000000001;
+                    return 0.31800398000000002;
                 }
             }
         } else {
-            if ((float)f[12] < (float)60.6500015) {
-                if ((float)f[13] < (float)3.2166667) {
-                    return 0.21962867999999999;
+            if ((float)f[35] < (float)0.162816286) {
+                if ((float)f[12] < (float)23.3833332) {
+                    return -0.39739010000000002;
                 } else {
-                    return 0.0039755019999999997;
+                    return 0.15050189;
                 }
             } else {
-                if ((float)f[12] < (float)185.28334) {
-                    return 0.26551135999999997;
+                if ((float)f[44] < (float)0.733333349) {
+                    return -0.098255924999999994;
                 } else {
-                    return 0.34733180000000002;
+                    return 0.12632499999999999;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)44.5) {
-            if ((float)f[35] < (float)0.0931124166) {
-                if ((float)f[28] < (float)0.191163301) {
-                    return -0.81562005999999998;
+        if ((float)f[35] < (float)0.136198163) {
+            if ((float)f[22] < (float)44.5) {
+                if ((float)f[29] < (float)0.207224041) {
+                    return -0.79766709999999996;
                 } else {
-                    return -1.8498977000000001;
+                    return -1.9735857000000001;
                 }
             } else {
-                if ((float)f[45] < (float)727) {
-                    return -0.48739806000000002;
+                if ((float)f[3] < (float)2.30321574) {
+                    return -2.2313580000000002;
                 } else {
-                    return -0.11560213599999999;
+                    return -1.3325132;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.88401008) {
-                if ((float)f[45] < (float)438) {
-                    return -1.8521806999999999;
+            if ((float)f[45] < (float)619) {
+                if ((float)f[21] < (float)41) {
+                    return -0.560778;
                 } else {
-                    return -1.0114357;
+                    return -1.4369375;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return -0.47473284999999998;
+                if ((float)f[35] < (float)0.368230492) {
+                    return -0.41202316;
                 } else {
-                    return -0.94350403999999999;
+                    return -0.09104661;
                 }
             }
         }
@@ -982,63 +982,63 @@ static double ffmetric_vvenc_xgb_tree_13(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_14(const double *f)
 {
-    if ((float)f[53] < (float)0.5) {
-        if ((float)f[12] < (float)16.1499996) {
-            if ((float)f[29] < (float)0.165524036) {
-                if ((float)f[31] < (float)0.189690977) {
-                    return 0.097285769999999994;
+    if ((float)f[52] < (float)1) {
+        if ((float)f[56] < (float)0.100000001) {
+            if ((float)f[15] < (float)5.52291727) {
+                if ((float)f[12] < (float)67.4499969) {
+                    return 0.094165440000000003;
                 } else {
-                    return -0.36672774000000002;
+                    return 0.22039130000000001;
                 }
             } else {
-                if ((float)f[9] < (float)0.25) {
-                    return -0.08465665;
+                if ((float)f[32] < (float)0.0498136356) {
+                    return 0.20443404000000001;
                 } else {
-                    return -0.39335092999999999;
+                    return 0.27425385000000002;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.41977882) {
-                if ((float)f[12] < (float)134.483337) {
-                    return 0.11104461;
+            if ((float)f[35] < (float)0.136198163) {
+                if ((float)f[12] < (float)40.5833321) {
+                    return -0.3402675;
                 } else {
-                    return 0.28933914999999999;
+                    return 0.30728709999999998;
                 }
             } else {
-                if ((float)f[16] < (float)5.48411226) {
-                    return 0.23985444;
+                if ((float)f[45] < (float)834) {
+                    return -0.10325333;
                 } else {
-                    return 0.30636972000000001;
+                    return 0.0903886;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)44.5) {
-            if ((float)f[28] < (float)0.159983128) {
-                if ((float)f[36] < (float)0.120341599) {
-                    return -0.64765393999999998;
+        if ((float)f[15] < (float)4.78673029) {
+            if ((float)f[21] < (float)41) {
+                if ((float)f[35] < (float)0.110755354) {
+                    return -0.99598025999999995;
                 } else {
-                    return -0.13646517999999999;
+                    return -0.49181881999999999;
                 }
             } else {
-                if ((float)f[12] < (float)3.0999999) {
-                    return -0.85720350000000001;
+                if ((float)f[3] < (float)2.21983862) {
+                    return -2.6019819000000002;
                 } else {
-                    return -0.37241659999999999;
+                    return -1.2703789999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.40197659) {
-                if ((float)f[6] < (float)0.0666666701) {
-                    return -1.9506570999999999;
+            if ((float)f[12] < (float)1.26666665) {
+                if ((float)f[28] < (float)0.184471309) {
+                    return -0.41814432000000001;
                 } else {
-                    return -0.64548539999999999;
+                    return -1.2762719;
                 }
             } else {
-                if ((float)f[28] < (float)0.121480897) {
-                    return -0.55711310000000003;
+                if ((float)f[35] < (float)0.360916525) {
+                    return -0.29364815;
                 } else {
-                    return -1.0342925999999999;
+                    return -0.04995488;
                 }
             }
         }
@@ -1047,63 +1047,63 @@ static double ffmetric_vvenc_xgb_tree_14(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_15(const double *f)
 {
-    if ((float)f[22] < (float)37.5) {
-        if ((float)f[22] < (float)29) {
-            if ((float)f[51] < (float)0) {
-                if ((float)f[30] < (float)0.215685338) {
-                    return 0.11464409;
+    if ((float)f[22] < (float)38.5) {
+        if ((float)f[15] < (float)5.25557661) {
+            if ((float)f[22] < (float)30.5) {
+                if ((float)f[12] < (float)81.4333344) {
+                    return 0.026974636999999999;
                 } else {
-                    return -0.34434969999999998;
+                    return 0.27078799999999997;
                 }
             } else {
-                if ((float)f[0] < (float)4.22688675) {
-                    return 0.20574355;
+                if ((float)f[29] < (float)0.189190373) {
+                    return -0.11150365;
                 } else {
-                    return 0.27366420000000002;
+                    return -0.63252043999999996;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.179481506) {
-                if ((float)f[29] < (float)0.0941973403) {
-                    return 0.049914594999999999;
+            if ((float)f[15] < (float)5.55910444) {
+                if ((float)f[45] < (float)749) {
+                    return 0.052970400000000001;
                 } else {
-                    return -0.12043398600000001;
+                    return 0.19830786;
                 }
             } else {
-                if ((float)f[12] < (float)7.63333321) {
-                    return -0.68353810000000004;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.30551124000000002;
                 } else {
-                    return 0.0089894339999999993;
+                    return 0.21515413;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)735) {
-            if ((float)f[28] < (float)0.0963893384) {
-                if ((float)f[23] < (float)50.25) {
-                    return -0.30402172;
+        if ((float)f[27] < (float)0.497668982) {
+            if ((float)f[6] < (float)0.0333333351) {
+                if ((float)f[3] < (float)2.33155704) {
+                    return -1.7944983999999999;
                 } else {
-                    return -0.93675726999999998;
+                    return -1.0562692;
                 }
             } else {
-                if ((float)f[23] < (float)51) {
-                    return -0.80306953000000003;
+                if ((float)f[29] < (float)0.211389557) {
+                    return -0.53435319999999997;
                 } else {
-                    return -1.7715569;
+                    return -1.4649433999999999;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.148435563) {
-                if ((float)f[37] < (float)0.447681904) {
-                    return -0.64181750000000004;
+            if ((float)f[45] < (float)460) {
+                if ((float)f[28] < (float)0.167540595) {
+                    return -0.57660659999999997;
                 } else {
-                    return -2.9361180999999998;
+                    return -1.4742078999999999;
                 }
             } else {
-                if ((float)f[13] < (float)2.0333333) {
-                    return 0.031551633000000003;
+                if ((float)f[45] < (float)900) {
+                    return -0.33245015;
                 } else {
-                    return -0.45089698;
+                    return 0.027899489;
                 }
             }
         }
@@ -1112,63 +1112,63 @@ static double ffmetric_vvenc_xgb_tree_15(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_16(const double *f)
 {
-    if ((float)f[52] < (float)1) {
-        if ((float)f[12] < (float)12.4499998) {
-            if ((float)f[29] < (float)0.138414681) {
-                if ((float)f[45] < (float)835) {
-                    return -0.047160815000000002;
+    if ((float)f[54] < (float)1) {
+        if ((float)f[12] < (float)31.6166668) {
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[15] < (float)4.79367876) {
+                    return 0.11282543;
                 } else {
-                    return 0.13598405;
+                    return 0.33215670000000003;
                 }
             } else {
-                if ((float)f[30] < (float)0.213879615) {
-                    return -0.20298743;
+                if ((float)f[30] < (float)0.165186211) {
+                    return 0.078320050000000002;
                 } else {
-                    return -0.71996563999999996;
+                    return -0.19399538999999999;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.4720335) {
-                if ((float)f[12] < (float)79.7833328) {
-                    return 0.071650569999999997;
+            if ((float)f[12] < (float)144.800003) {
+                if ((float)f[36] < (float)0.116570324) {
+                    return 0.051192332;
                 } else {
-                    return 0.20244077999999999;
+                    return 0.19208525000000001;
                 }
             } else {
-                if ((float)f[15] < (float)5.66329956) {
-                    return 0.19265418000000001;
+                if ((float)f[22] < (float)25.5) {
+                    return 0.24464169999999999;
                 } else {
-                    return 0.24150394;
+                    return 0.64785340000000002;
                 }
             }
         }
     } else {
-        if ((float)f[12] < (float)1.2166667) {
-            if ((float)f[28] < (float)0.118825711) {
-                if ((float)f[19] < (float)3.11018515) {
-                    return -0.47229719999999997;
+        if ((float)f[22] < (float)43.5) {
+            if ((float)f[29] < (float)0.090292424) {
+                if ((float)f[20] < (float)1.6710279) {
+                    return -0.2645015;
                 } else {
-                    return -1.6084483999999999;
+                    return 0.034945579999999997;
                 }
             } else {
-                if ((float)f[29] < (float)0.195409268) {
-                    return -0.94503669999999995;
+                if ((float)f[12] < (float)3.79999995) {
+                    return -0.53291049999999995;
                 } else {
-                    return -2.2896245;
+                    return -0.17070208000000001;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.130415201) {
-                if ((float)f[22] < (float)48) {
-                    return -0.114122905;
+            if ((float)f[14] < (float)0.166666672) {
+                if ((float)f[8] < (float)0.983333349) {
+                    return -0.21335839000000001;
                 } else {
-                    return -0.98170816999999999;
+                    return -0.63095000000000001;
                 }
             } else {
-                if ((float)f[45] < (float)791) {
-                    return -0.68692489999999995;
+                if ((float)f[45] < (float)497) {
+                    return -1.3178141999999999;
                 } else {
-                    return -0.29636630000000003;
+                    return -0.68718389999999996;
                 }
             }
         }
@@ -1177,63 +1177,63 @@ static double ffmetric_vvenc_xgb_tree_16(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_17(const double *f)
 {
-    if ((float)f[22] < (float)31.5) {
-        if ((float)f[51] < (float)0) {
-            if ((float)f[30] < (float)0.209642544) {
-                if ((float)f[12] < (float)4.80000019) {
-                    return -0.046228006000000002;
+    if ((float)f[15] < (float)4.99388552) {
+        if ((float)f[21] < (float)34) {
+            if ((float)f[12] < (float)22.166666) {
+                if ((float)f[35] < (float)0.0780641511) {
+                    return -0.56923955999999998;
                 } else {
-                    return 0.10001798000000001;
+                    return -0.116256766;
                 }
             } else {
-                if ((float)f[12] < (float)81.5500031) {
-                    return -0.38644418000000003;
+                if ((float)f[12] < (float)68.8666687) {
+                    return 0.081534504999999993;
                 } else {
-                    return 0.33564561999999998;
+                    return 0.32589256999999999;
                 }
             }
         } else {
-            if ((float)f[54] < (float)0.75) {
-                if ((float)f[16] < (float)5.43771362) {
-                    return 0.16164708;
+            if ((float)f[3] < (float)2.5030489) {
+                if ((float)f[6] < (float)0.0333333351) {
+                    return -1.4507380999999999;
                 } else {
-                    return 0.22145382999999999;
+                    return -0.62720189999999998;
                 }
             } else {
-                if ((float)f[11] < (float)61.8666649) {
-                    return 0.12478549999999999;
+                if ((float)f[45] < (float)501) {
+                    return -0.64884346999999998;
                 } else {
-                    return 0.51049774999999997;
+                    return -0.2717347;
                 }
             }
         }
     } else {
-        if ((float)f[51] < (float)0) {
-            if ((float)f[30] < (float)0.139196292) {
-                if ((float)f[12] < (float)1.23333335) {
-                    return -0.32423671999999998;
+        if ((float)f[15] < (float)5.36013699) {
+            if ((float)f[45] < (float)841) {
+                if ((float)f[21] < (float)20) {
+                    return 0.078649363999999999;
                 } else {
-                    return -0.017303081000000001;
+                    return -0.1500157;
                 }
             } else {
-                if ((float)f[5] < (float)0.116666667) {
-                    return -0.69232386000000001;
+                if ((float)f[3] < (float)2.59394121) {
+                    return 0.042082260000000003;
                 } else {
-                    return -0.13781697000000001;
+                    return 0.17527023999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.53445196) {
-                if ((float)f[12] < (float)4.80000019) {
-                    return -1.0938181;
+            if ((float)f[32] < (float)0.013475975) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.27001293999999998;
                 } else {
-                    return -0.35621229999999998;
+                    return 0.039857488000000003;
                 }
             } else {
-                if ((float)f[28] < (float)0.203878388) {
-                    return -0.34986912999999997;
+                if ((float)f[15] < (float)5.62655067) {
+                    return 0.15070781;
                 } else {
-                    return -1.1431038;
+                    return 0.20864235;
                 }
             }
         }
@@ -1242,63 +1242,63 @@ static double ffmetric_vvenc_xgb_tree_17(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_18(const double *f)
 {
-    if ((float)f[15] < (float)4.98172808) {
-        if ((float)f[52] < (float)1) {
-            if ((float)f[12] < (float)38.3666649) {
-                if ((float)f[29] < (float)0.115028761) {
-                    return -0.011689353;
+    if ((float)f[52] < (float)0.5) {
+        if ((float)f[15] < (float)5.3186307) {
+            if ((float)f[45] < (float)863) {
+                if ((float)f[51] < (float)0) {
+                    return -0.14975236;
                 } else {
-                    return -0.216004;
+                    return 0.072101294999999996;
                 }
             } else {
-                if ((float)f[21] < (float)25) {
-                    return 0.15463131999999999;
+                if ((float)f[3] < (float)2.59394121) {
+                    return -0.015935708;
                 } else {
-                    return 0.54310566000000005;
+                    return 0.13788539;
                 }
             }
         } else {
-            if ((float)f[45] < (float)628) {
-                if ((float)f[16] < (float)3.74008346) {
-                    return -0.47768933000000002;
+            if ((float)f[32] < (float)0.0136606824) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.23643906000000001;
                 } else {
-                    return -1.0155137000000001;
+                    return 0.023797240000000001;
                 }
             } else {
-                if ((float)f[35] < (float)0.0701721311) {
-                    return -0.76559750000000004;
+                if ((float)f[15] < (float)5.61273098) {
+                    return 0.12813224000000001;
                 } else {
-                    return -0.17666531999999999;
+                    return 0.18648509999999999;
                 }
             }
         }
     } else {
-        if ((float)f[15] < (float)5.31012392) {
-            if ((float)f[45] < (float)842) {
-                if ((float)f[21] < (float)20) {
-                    return 0.071255184999999999;
+        if ((float)f[22] < (float)47.5) {
+            if ((float)f[28] < (float)0.202827349) {
+                if ((float)f[8] < (float)0.983333349) {
+                    return -0.12022140000000001;
                 } else {
-                    return -0.18081800000000001;
+                    return -0.38414809999999999;
                 }
             } else {
-                if ((float)f[3] < (float)2.65959525) {
-                    return 0.033631126999999997;
+                if ((float)f[20] < (float)1.75443304) {
+                    return -1.4176489000000001;
                 } else {
-                    return 0.19420461;
+                    return -0.56762429999999997;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.57893944) {
-                if ((float)f[45] < (float)749) {
-                    return 0.052435543000000001;
+            if ((float)f[22] < (float)50) {
+                if ((float)f[10] < (float)0.13333334) {
+                    return -0.67927409999999999;
                 } else {
-                    return 0.17851328999999999;
+                    return -1.4405683;
                 }
             } else {
-                if ((float)f[45] < (float)686) {
-                    return 0.179256;
+                if ((float)f[3] < (float)2.24810028) {
+                    return -2.4980772;
                 } else {
-                    return 0.23548035;
+                    return -1.4490845000000001;
                 }
             }
         }
@@ -1307,63 +1307,63 @@ static double ffmetric_vvenc_xgb_tree_18(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_19(const double *f)
 {
-    if ((float)f[53] < (float)0.5) {
-        if ((float)f[15] < (float)5.39566708) {
-            if ((float)f[45] < (float)880) {
-                if ((float)f[51] < (float)0) {
-                    return -0.11667126;
+    if ((float)f[15] < (float)4.95726252) {
+        if ((float)f[21] < (float)35) {
+            if ((float)f[12] < (float)22.166666) {
+                if ((float)f[29] < (float)0.115728274) {
+                    return -0.051341730000000002;
                 } else {
-                    return 0.066044060000000002;
+                    return -0.29232989999999998;
                 }
             } else {
-                if ((float)f[3] < (float)2.65959525) {
-                    return 0.03640521;
+                if ((float)f[12] < (float)102.333336) {
+                    return 0.093392240000000001;
                 } else {
-                    return 0.1889893;
+                    return 0.34743032000000001;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.61594391) {
-                if ((float)f[45] < (float)727) {
-                    return 0.056418705999999999;
+            if ((float)f[3] < (float)2.34647226) {
+                if ((float)f[6] < (float)0.0500000007) {
+                    return -1.4717248999999999;
                 } else {
-                    return 0.17588877999999999;
+                    return -0.5227657;
                 }
             } else {
-                if ((float)f[46] < (float)655) {
-                    return 0.16641690000000001;
+                if ((float)f[45] < (float)834) {
+                    return -0.45312372000000001;
                 } else {
-                    return 0.2180774;
+                    return -0.039679724999999999;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)776) {
-            if ((float)f[15] < (float)5.1204524) {
-                if ((float)f[16] < (float)3.6477685) {
-                    return -0.27513274999999998;
+        if ((float)f[15] < (float)5.30293465) {
+            if ((float)f[45] < (float)792) {
+                if ((float)f[21] < (float)21) {
+                    return 0.061954795999999999;
                 } else {
-                    return -0.68362062999999995;
+                    return -0.18010556999999999;
                 }
             } else {
-                if ((float)f[15] < (float)5.26187181) {
-                    return -0.091586000000000001;
+                if ((float)f[35] < (float)0.223925024) {
+                    return -0.00035222215000000001;
                 } else {
-                    return 0.16278487;
+                    return 0.12788562000000001;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.136096969) {
-                if ((float)f[5] < (float)0.316666663) {
-                    return -0.65846970000000005;
+            if ((float)f[32] < (float)0.0161373205) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.25532087999999997;
                 } else {
-                    return 0.056472219999999997;
+                    return 0.02889133;
                 }
             } else {
-                if ((float)f[13] < (float)2.0333333) {
-                    return 0.094779186000000001;
+                if ((float)f[30] < (float)0.223947778) {
+                    return 0.14942316999999999;
                 } else {
-                    return -0.22528012;
+                    return 0.017328857;
                 }
             }
         }
@@ -1372,63 +1372,63 @@ static double ffmetric_vvenc_xgb_tree_19(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_20(const double *f)
 {
-    if ((float)f[15] < (float)4.98172808) {
-        if ((float)f[21] < (float)34) {
-            if ((float)f[12] < (float)47.5833321) {
-                if ((float)f[35] < (float)0.188642174) {
-                    return -0.26568570000000002;
+    if ((float)f[22] < (float)31.5) {
+        if ((float)f[51] < (float)0) {
+            if ((float)f[35] < (float)0.0558928475) {
+                if ((float)f[5] < (float)0.966666639) {
+                    return -0.30599495999999998;
                 } else {
-                    return -0.032341987000000003;
+                    return 0.14513074000000001;
                 }
             } else {
-                if ((float)f[21] < (float)21) {
-                    return 0.12817506000000001;
+                if ((float)f[12] < (float)7.25) {
+                    return -0.013620159999999999;
                 } else {
-                    return 0.43641368000000003;
+                    return 0.088048660000000001;
                 }
             }
         } else {
-            if ((float)f[45] < (float)506) {
-                if ((float)f[45] < (float)68) {
-                    return 0.30230912999999998;
+            if ((float)f[53] < (float)0.75) {
+                if ((float)f[12] < (float)1.13333333) {
+                    return 0.27501439999999999;
                 } else {
-                    return -0.70092220000000005;
+                    return 0.12386195999999999;
                 }
             } else {
-                if ((float)f[30] < (float)0.117955297) {
-                    return -0.14212076000000001;
+                if ((float)f[15] < (float)4.14488554) {
+                    return 1.0897357000000001;
                 } else {
-                    return -0.56473289999999998;
+                    return 0.48637710000000001;
                 }
             }
         }
     } else {
-        if ((float)f[15] < (float)5.2574048) {
-            if ((float)f[45] < (float)915) {
-                if ((float)f[21] < (float)19) {
-                    return 0.089699349999999997;
+        if ((float)f[45] < (float)774) {
+            if ((float)f[28] < (float)0.0969782621) {
+                if ((float)f[8] < (float)0.983333349) {
+                    return -0.032856163000000001;
                 } else {
-                    return -0.14147443000000001;
+                    return -0.32328800000000002;
                 }
             } else {
-                if ((float)f[3] < (float)2.72522211) {
-                    return 0.037535810000000003;
+                if ((float)f[15] < (float)5.14021254) {
+                    return -0.56934284999999996;
                 } else {
-                    return 0.20342289;
+                    return -0.11474457;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.53725958) {
-                if ((float)f[45] < (float)798) {
-                    return 0.033162322000000001;
+            if ((float)f[35] < (float)0.226233765) {
+                if ((float)f[35] < (float)0.0502999201) {
+                    return -0.57997005999999995;
                 } else {
-                    return 0.14438529999999999;
+                    return -0.16295003999999999;
                 }
             } else {
-                if ((float)f[45] < (float)632) {
-                    return 0.13569709999999999;
+                if ((float)f[8] < (float)0.0222222228) {
+                    return 0.14888582;
                 } else {
-                    return 0.18289725000000001;
+                    return -0.052561370000000003;
                 }
             }
         }
@@ -1437,63 +1437,63 @@ static double ffmetric_vvenc_xgb_tree_20(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_21(const double *f)
 {
-    if ((float)f[22] < (float)30.5) {
-        if ((float)f[51] < (float)0) {
-            if ((float)f[30] < (float)0.209642544) {
-                if ((float)f[12] < (float)158.46666) {
-                    return 0.053682279999999999;
+    if ((float)f[22] < (float)39.5) {
+        if ((float)f[15] < (float)5.11151791) {
+            if ((float)f[12] < (float)14.7833338) {
+                if ((float)f[3] < (float)2.49128413) {
+                    return -0.29415393000000001;
                 } else {
-                    return 0.31307056999999999;
+                    return -0.030890046000000001;
                 }
             } else {
-                if ((float)f[12] < (float)99.7666702) {
-                    return -0.30392652999999997;
+                if ((float)f[12] < (float)78) {
+                    return 0.043028469999999999;
                 } else {
-                    return 0.32351600000000003;
+                    return 0.24353923999999999;
                 }
             }
         } else {
-            if ((float)f[52] < (float)1) {
-                if ((float)f[30] < (float)0.217569143) {
-                    return 0.12823282;
+            if ((float)f[15] < (float)5.48139381) {
+                if ((float)f[45] < (float)863) {
+                    return -0.0090363130000000007;
                 } else {
-                    return 0.025966522999999998;
+                    return 0.11661423999999999;
                 }
             } else {
-                if ((float)f[35] < (float)0.0336102247) {
-                    return 0.92202550000000005;
+                if ((float)f[45] < (float)677) {
+                    return 0.10455906;
                 } else {
-                    return 0.40006017999999999;
+                    return 0.17174908999999999;
                 }
             }
         }
     } else {
-        if ((float)f[12] < (float)1.23333335) {
-            if ((float)f[3] < (float)2.33246565) {
-                if ((float)f[35] < (float)0.178226575) {
-                    return -1.473584;
+        if ((float)f[35] < (float)0.113944791) {
+            if ((float)f[29] < (float)0.202077135) {
+                if ((float)f[3] < (float)2.84093356) {
+                    return -0.74873482999999996;
                 } else {
-                    return -0.4868864;
+                    return -0.31959966000000001;
                 }
             } else {
-                if ((float)f[16] < (float)3.80563474) {
-                    return -0.26098855999999998;
+                if ((float)f[5] < (float)0.0833333358) {
+                    return -1.8634856;
                 } else {
-                    return -0.65081865000000005;
+                    return -0.079954919999999999;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.142104656) {
-                if ((float)f[5] < (float)0.25) {
-                    return -0.57968867000000002;
+            if ((float)f[28] < (float)0.204939529) {
+                if ((float)f[22] < (float)48.5) {
+                    return -0.16951114;
                 } else {
-                    return -0.08680322;
+                    return -0.88406896999999995;
                 }
             } else {
-                if ((float)f[8] < (float)0.0833333358) {
-                    return 0.039115664000000001;
+                if ((float)f[20] < (float)1.68618119) {
+                    return -1.3905921999999999;
                 } else {
-                    return -0.17031214;
+                    return -0.53006220000000004;
                 }
             }
         }
@@ -1502,63 +1502,63 @@ static double ffmetric_vvenc_xgb_tree_21(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_22(const double *f)
 {
-    if ((float)f[22] < (float)38.5) {
-        if ((float)f[12] < (float)9.6833334) {
-            if ((float)f[29] < (float)0.147800475) {
-                if ((float)f[31] < (float)0.20252493) {
-                    return 0.027584952999999999;
+    if ((float)f[15] < (float)4.95726252) {
+        if ((float)f[22] < (float)44.5) {
+            if ((float)f[8] < (float)0.983333349) {
+                if ((float)f[3] < (float)2.72693205) {
+                    return -0.14197670000000001;
                 } else {
-                    return -0.52315646000000005;
+                    return 0.033939230000000001;
                 }
             } else {
-                if ((float)f[49] < (float)170.800003) {
-                    return -0.18933462000000001;
+                if ((float)f[45] < (float)867) {
+                    return -0.35025172999999998;
                 } else {
-                    return -0.52533759999999996;
+                    return -0.084530499999999995;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.130330384) {
-                if ((float)f[5] < (float)1) {
-                    return -0.14550250000000001;
+            if ((float)f[48] < (float)24.25) {
+                if ((float)f[23] < (float)52.25) {
+                    return -0.32511489999999998;
                 } else {
-                    return 0.115827255;
+                    return -0.95704279999999997;
                 }
             } else {
-                if ((float)f[14] < (float)2.5999999) {
-                    return 0.072156629999999999;
+                if ((float)f[45] < (float)601) {
+                    return -1.2117528;
                 } else {
-                    return 0.13848833999999999;
+                    return -0.54522603999999997;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)48) {
-            if ((float)f[28] < (float)0.200540021) {
-                if ((float)f[30] < (float)0.132182747) {
-                    return -0.11382162;
+        if ((float)f[15] < (float)5.41468239) {
+            if ((float)f[45] < (float)923) {
+                if ((float)f[15] < (float)5.11151791) {
+                    return -0.13190104;
                 } else {
-                    return -0.50351809999999997;
+                    return -0.0055829653999999998;
                 }
             } else {
-                if ((float)f[20] < (float)1.72209251) {
-                    return -1.2443048000000001;
+                if ((float)f[3] < (float)2.66230226) {
+                    return 0.045136059999999999;
                 } else {
-                    return -0.42442184999999999;
+                    return 0.16921349999999999;
                 }
             }
         } else {
-            if ((float)f[3] < (float)3.02993536) {
-                if ((float)f[45] < (float)438) {
-                    return -1.5342098;
+            if ((float)f[45] < (float)719) {
+                if ((float)f[15] < (float)5.66295242) {
+                    return 0.039272316000000002;
                 } else {
-                    return -0.78791169999999999;
+                    return 0.12616979;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return -0.020248105999999998;
+                if ((float)f[35] < (float)0.32293129) {
+                    return 0.12420078;
                 } else {
-                    return -0.75834435;
+                    return 0.22657727999999999;
                 }
             }
         }
@@ -1567,63 +1567,63 @@ static double ffmetric_vvenc_xgb_tree_22(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_23(const double *f)
 {
-    if ((float)f[15] < (float)4.9400878) {
-        if ((float)f[22] < (float)44.5) {
-            if ((float)f[12] < (float)27.2333336) {
-                if ((float)f[16] < (float)3.78290844) {
-                    return -0.050389238000000003;
+    if ((float)f[52] < (float)1) {
+        if ((float)f[12] < (float)19.1499996) {
+            if ((float)f[6] < (float)0.0166666675) {
+                if ((float)f[28] < (float)0.199768588) {
+                    return 0.2734762;
                 } else {
-                    return -0.26489636;
+                    return 0.15993046999999999;
                 }
             } else {
-                if ((float)f[21] < (float)29) {
-                    return 0.112372175;
+                if ((float)f[27] < (float)0.375234008) {
+                    return -0.20750640000000001;
                 } else {
-                    return 0.56447345000000004;
+                    return 0.0212467;
                 }
             }
         } else {
-            if ((float)f[45] < (float)438) {
-                if ((float)f[14] < (float)0.150000006) {
-                    return -0.47258875;
+            if ((float)f[12] < (float)128.28334) {
+                if ((float)f[36] < (float)0.136630937) {
+                    return -0.02529265;
                 } else {
-                    return -1.1199067;
+                    return 0.094820425;
                 }
             } else {
-                if ((float)f[16] < (float)3.45583558) {
-                    return -0.074884199999999998;
+                if ((float)f[22] < (float)26) {
+                    return 0.13657764;
                 } else {
-                    return -0.45873624000000002;
+                    return 0.54519885999999995;
                 }
             }
         }
     } else {
-        if ((float)f[12] < (float)1.29999995) {
-            if ((float)f[35] < (float)0.299313039) {
-                if ((float)f[47] < (float)431.5) {
-                    return -0.45504275;
+        if ((float)f[28] < (float)0.0995429084) {
+            if ((float)f[20] < (float)1.55882001) {
+                if ((float)f[45] < (float)379) {
+                    return -0.61257620000000002;
                 } else {
-                    return -1.3973308;
+                    return -0.22841165999999999;
                 }
             } else {
-                if ((float)f[3] < (float)2.15658236) {
-                    return 1.5681149999999999;
+                if ((float)f[35] < (float)0.0968553722) {
+                    return -0.39348643999999999;
                 } else {
-                    return -0.095088645999999999;
+                    return 0.029859005000000001;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.35050583) {
-                if ((float)f[45] < (float)854) {
-                    return -0.056121070000000002;
+            if ((float)f[6] < (float)0.0333333351) {
+                if ((float)f[29] < (float)0.173720062) {
+                    return -0.41555910000000001;
                 } else {
-                    return 0.077529319999999999;
+                    return -1.0482628000000001;
                 }
             } else {
-                if ((float)f[22] < (float)37) {
-                    return 0.099979609999999997;
+                if ((float)f[12] < (float)24.5666676) {
+                    return -0.16439556999999999;
                 } else {
-                    return 0.44323736000000002;
+                    return 0.44567775999999998;
                 }
             }
         }
@@ -1632,63 +1632,63 @@ static double ffmetric_vvenc_xgb_tree_23(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_24(const double *f)
 {
-    if ((float)f[52] < (float)1) {
-        if ((float)f[15] < (float)5.21815205) {
-            if ((float)f[45] < (float)937) {
-                if ((float)f[29] < (float)0.212631956) {
-                    return -0.064490229999999996;
+    if ((float)f[15] < (float)4.98225307) {
+        if ((float)f[45] < (float)831) {
+            if ((float)f[28] < (float)0.130492553) {
+                if ((float)f[8] < (float)0.983333349) {
+                    return -0.053353156999999998;
                 } else {
-                    return -0.49817630000000002;
+                    return -0.28657630000000001;
                 }
             } else {
-                if ((float)f[3] < (float)2.73623943) {
-                    return -0.0032417015000000002;
+                if ((float)f[9] < (float)0.933333337) {
+                    return -0.057904012999999997;
                 } else {
-                    return 0.18207829;
+                    return -0.4903903;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.48194838) {
-                if ((float)f[45] < (float)787) {
-                    return -0.030872318999999999;
+            if ((float)f[3] < (float)2.6862278) {
+                if ((float)f[5] < (float)0.316666663) {
+                    return -0.17403764999999999;
                 } else {
-                    return 0.09614731;
+                    return 0.09799004;
                 }
             } else {
-                if ((float)f[22] < (float)33) {
-                    return 0.099593959999999995;
+                if ((float)f[45] < (float)1072) {
+                    return 0.0053245764999999999;
                 } else {
-                    return 0.31215880000000001;
+                    return 0.20023246;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0987536535) {
-            if ((float)f[8] < (float)0.983333349) {
-                if ((float)f[20] < (float)1.60273337) {
-                    return -0.13306329;
+        if ((float)f[32] < (float)0.0157671254) {
+            if ((float)f[8] < (float)0.0166666675) {
+                if ((float)f[29] < (float)0.152338192) {
+                    return 0.20628798000000001;
                 } else {
-                    return 0.14301193000000001;
+                    return -0.19061049999999999;
                 }
             } else {
-                if ((float)f[31] < (float)0.232601285) {
-                    return -0.23462796;
+                if ((float)f[12] < (float)1.35000002) {
+                    return -0.19098377;
                 } else {
-                    return -1.5177609000000001;
+                    return -0.018670661000000002;
                 }
             }
         } else {
-            if ((float)f[6] < (float)0.0333333351) {
-                if ((float)f[29] < (float)0.189213485) {
-                    return -0.38874196999999999;
+            if ((float)f[35] < (float)0.35732621) {
+                if ((float)f[24] < (float)29.375) {
+                    return 0.083455500000000002;
                 } else {
-                    return -1.4160355;
+                    return -0.039481349999999998;
                 }
             } else {
                 if ((float)f[8] < (float)0.0166666675) {
-                    return 0.17434978000000001;
+                    return 0.25585562000000001;
                 } else {
-                    return -0.20491539;
+                    return 0.11450054;
                 }
             }
         }
@@ -1697,63 +1697,63 @@ static double ffmetric_vvenc_xgb_tree_24(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_25(const double *f)
 {
-    if ((float)f[12] < (float)1.2833333) {
-        if ((float)f[28] < (float)0.0867410153) {
-            if ((float)f[20] < (float)1.595433) {
-                if ((float)f[28] < (float)0.0333231986) {
-                    return -0.15754816999999999;
+    if ((float)f[22] < (float)39.5) {
+        if ((float)f[9] < (float)1.13333333) {
+            if ((float)f[30] < (float)0.233301863) {
+                if ((float)f[6] < (float)0.0166666675) {
+                    return 0.21112196;
                 } else {
-                    return -0.41271645000000001;
+                    return 0.060860156999999998;
                 }
             } else {
-                if ((float)f[16] < (float)3.33450413) {
-                    return 0.11457455;
+                if ((float)f[51] < (float)0) {
+                    return -0.44090793;
                 } else {
-                    return -0.12444969;
+                    return 0.0039045368;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.179481506) {
-                if ((float)f[20] < (float)1.68056715) {
-                    return -0.59602827000000003;
+            if ((float)f[48] < (float)177.625) {
+                if ((float)f[8] < (float)0.0833333358) {
+                    return 0.057233649999999997;
                 } else {
-                    return -0.22878024999999999;
+                    return -0.091613494000000004;
                 }
             } else {
-                if ((float)f[35] < (float)0.0538268611) {
-                    return -1.4329976;
+                if ((float)f[5] < (float)0.13333334) {
+                    return -0.54491895000000001;
                 } else {
-                    return -0.68317099999999997;
+                    return -0.029376113999999998;
                 }
             }
         }
     } else {
-        if ((float)f[15] < (float)4.82530928) {
-            if ((float)f[22] < (float)47) {
-                if ((float)f[36] < (float)0.148435563) {
-                    return -0.25271260000000001;
+        if ((float)f[35] < (float)0.277695864) {
+            if ((float)f[28] < (float)0.228817239) {
+                if ((float)f[35] < (float)0.073134385) {
+                    return -0.68271493999999999;
                 } else {
-                    return -0.022636605000000001;
+                    return -0.28280744000000002;
                 }
             } else {
-                if ((float)f[3] < (float)2.24306846) {
-                    return -1.8086361;
+                if ((float)f[32] < (float)0.0299322214) {
+                    return -1.5570287;
                 } else {
-                    return -0.48712483000000001;
+                    return -0.75577229999999995;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.224696741) {
-                if ((float)f[15] < (float)5.17611742) {
-                    return 0.014113036000000001;
+            if ((float)f[20] < (float)1.59819651) {
+                if ((float)f[28] < (float)0.164307803) {
+                    return -0.25645325000000002;
                 } else {
-                    return 0.079457514000000007;
+                    return -1.0462111000000001;
                 }
             } else {
-                if ((float)f[23] < (float)27) {
-                    return -0.042239516999999997;
+                if ((float)f[8] < (float)0.0222222228) {
+                    return 0.113751985;
                 } else {
-                    return -0.58157455999999996;
+                    return -0.099749914999999995;
                 }
             }
         }
@@ -1762,63 +1762,63 @@ static double ffmetric_vvenc_xgb_tree_25(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_26(const double *f)
 {
-    if ((float)f[12] < (float)1.31666672) {
-        if ((float)f[29] < (float)0.180251434) {
-            if ((float)f[12] < (float)1) {
-                if ((float)f[23] < (float)51.25) {
-                    return -0.3433194;
+    if ((float)f[15] < (float)4.88817406) {
+        if ((float)f[22] < (float)45.5) {
+            if ((float)f[28] < (float)0.204939529) {
+                if ((float)f[35] < (float)0.0502999201) {
+                    return -0.45497789999999999;
                 } else {
-                    return -0.99989474;
+                    return -0.049096760000000003;
                 }
             } else {
-                if ((float)f[20] < (float)1.58092022) {
-                    return -0.31113954999999999;
+                if ((float)f[20] < (float)1.75443304) {
+                    return -0.79960529999999996;
                 } else {
-                    return -0.064823284999999994;
+                    return -0.19685426;
                 }
             }
         } else {
-            if ((float)f[52] < (float)0) {
-                if ((float)f[47] < (float)477) {
-                    return -0.14931034000000001;
+            if ((float)f[22] < (float)49) {
+                if ((float)f[16] < (float)3.53906894) {
+                    return -0.19890173;
                 } else {
-                    return -1.1512753;
+                    return -0.53579885000000005;
                 }
             } else {
-                if ((float)f[29] < (float)0.196412817) {
-                    return -0.66913794999999998;
+                if ((float)f[45] < (float)425) {
+                    return -1.2636939;
                 } else {
-                    return -1.2612355;
+                    return -0.62759569999999998;
                 }
             }
         }
     } else {
-        if ((float)f[12] < (float)11.1166668) {
-            if ((float)f[3] < (float)2.40197659) {
-                if ((float)f[12] < (float)4.80000019) {
-                    return -0.47200528000000003;
+        if ((float)f[20] < (float)1.84708691) {
+            if ((float)f[28] < (float)0.0969782621) {
+                if ((float)f[8] < (float)0.966666639) {
+                    return 0.071429199999999998;
                 } else {
-                    return -0.16726379;
+                    return -0.13163394;
                 }
             } else {
-                if ((float)f[13] < (float)2.2166667) {
-                    return 0.065416260000000004;
+                if ((float)f[45] < (float)967) {
+                    return -0.32361075;
                 } else {
-                    return -0.26087781999999998;
+                    return -0.019583702000000001;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.122349717) {
-                if ((float)f[5] < (float)1) {
-                    return -0.13584507000000001;
+            if ((float)f[29] < (float)0.269306004) {
+                if ((float)f[36] < (float)0.119203381) {
+                    return -0.017434979999999999;
                 } else {
-                    return 0.084122660000000002;
+                    return 0.071170579999999997;
                 }
             } else {
-                if ((float)f[46] < (float)1002) {
-                    return 0.071463659999999998;
+                if ((float)f[57] < (float)0.117979906) {
+                    return -0.63624084000000003;
                 } else {
-                    return 0.15301129999999999;
+                    return -0.048834429999999998;
                 }
             }
         }
@@ -1827,63 +1827,63 @@ static double ffmetric_vvenc_xgb_tree_26(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_27(const double *f)
 {
-    if ((float)f[22] < (float)39) {
-        if ((float)f[9] < (float)2.88333344) {
-            if ((float)f[12] < (float)2.6500001) {
-                if ((float)f[29] < (float)0.188371748) {
-                    return -0.034538159999999998;
+    if ((float)f[22] < (float)40) {
+        if ((float)f[12] < (float)14.7833338) {
+            if ((float)f[3] < (float)2.42509246) {
+                if ((float)f[22] < (float)22.5) {
+                    return 0.15723269000000001;
                 } else {
-                    return -0.5915127;
+                    return -0.23264766000000001;
                 }
             } else {
-                if ((float)f[36] < (float)0.0918377861) {
-                    return -0.034593596999999997;
+                if ((float)f[13] < (float)2.83333325) {
+                    return 0.030041277000000002;
                 } else {
-                    return 0.058279138000000001;
+                    return -0.23129988000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.38231468) {
-                if ((float)f[12] < (float)4.2833333) {
-                    return -1.2434951000000001;
+            if ((float)f[12] < (float)185.78334) {
+                if ((float)f[36] < (float)0.111530535) {
+                    return -0.030098677000000001;
                 } else {
-                    return -0.12122619;
+                    return 0.065996879999999994;
                 }
             } else {
-                if ((float)f[28] < (float)0.22090286) {
-                    return -0.21019099999999999;
+                if ((float)f[25] < (float)29.2666664) {
+                    return 0.13214761;
                 } else {
-                    return -1.3123861999999999;
+                    return 0.57816297000000005;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)632) {
-            if ((float)f[11] < (float)36.9000015) {
-                if ((float)f[22] < (float)49) {
-                    return -0.20295622999999999;
+        if ((float)f[35] < (float)0.333133459) {
+            if ((float)f[3] < (float)2.84093356) {
+                if ((float)f[45] < (float)421) {
+                    return -0.82455796000000003;
                 } else {
-                    return -0.92617685000000005;
+                    return -0.34693623000000001;
                 }
             } else {
-                if ((float)f[5] < (float)0.0833333358) {
-                    return -0.95379409999999998;
+                if ((float)f[45] < (float)962) {
+                    return -0.19523135999999999;
                 } else {
-                    return -0.091321079999999999;
+                    return 0.17038088000000001;
                 }
             }
         } else {
-            if ((float)f[13] < (float)1.79999995) {
-                if ((float)f[35] < (float)0.0795881897) {
-                    return -0.62131289999999995;
+            if ((float)f[20] < (float)1.55149806) {
+                if ((float)f[27] < (float)0.824634075) {
+                    return -0.76133496000000001;
                 } else {
-                    return 0.10912241;
+                    return -0.27017017999999998;
                 }
             } else {
-                if ((float)f[46] < (float)806) {
-                    return -0.26802883;
+                if ((float)f[12] < (float)1.20000005) {
+                    return -0.11679900999999999;
                 } else {
-                    return 0.84313720000000003;
+                    return 0.097923360000000001;
                 }
             }
         }
@@ -1892,63 +1892,63 @@ static double ffmetric_vvenc_xgb_tree_27(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_28(const double *f)
 {
-    if ((float)f[12] < (float)1.11666667) {
-        if ((float)f[49] < (float)29.7999992) {
-            if ((float)f[28] < (float)0.229298681) {
-                if ((float)f[20] < (float)1.64955258) {
-                    return -0.36176140000000001;
+    if ((float)f[54] < (float)1) {
+        if ((float)f[12] < (float)57.0999985) {
+            if ((float)f[30] < (float)0.217428491) {
+                if ((float)f[6] < (float)0.0166666675) {
+                    return 0.17211677;
                 } else {
-                    return -0.097618479999999994;
+                    return 0.023125883;
                 }
             } else {
-                if ((float)f[38] < (float)0.221401542) {
-                    return -2.0671214999999998;
+                if ((float)f[23] < (float)22.25) {
+                    return 0.026407907000000001;
                 } else {
-                    return -0.63433189999999995;
+                    return -0.33616528000000001;
                 }
             }
         } else {
-            if ((float)f[22] < (float)32.5) {
-                if ((float)f[55] < (float)0.266666681) {
-                    return 0.55821200000000004;
+            if ((float)f[27] < (float)0.0476330742) {
+                if ((float)f[38] < (float)0.235472783) {
+                    return 0.13649210000000001;
                 } else {
-                    return -0.18838716;
+                    return 0.29601561999999998;
                 }
             } else {
-                if ((float)f[35] < (float)0.216647744) {
-                    return -1.092562;
+                if ((float)f[21] < (float)22) {
+                    return 0.065381209999999995;
                 } else {
-                    return -0.027828176;
+                    return 0.21901894;
                 }
             }
         }
     } else {
-        if ((float)f[15] < (float)5.04686165) {
-            if ((float)f[45] < (float)829) {
-                if ((float)f[28] < (float)0.093059279) {
-                    return -0.010534485999999999;
+        if ((float)f[12] < (float)1.23333335) {
+            if ((float)f[6] < (float)0.0166666675) {
+                if ((float)f[28] < (float)0.182683244) {
+                    return 0.2954215;
                 } else {
-                    return -0.23564866000000001;
+                    return -0.5983271;
                 }
             } else {
-                if ((float)f[13] < (float)2.0333333) {
-                    return 0.099893770000000007;
+                if ((float)f[16] < (float)3.69714689) {
+                    return -0.21072984;
                 } else {
-                    return -0.072556099999999998;
+                    return -0.55062102999999996;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.240432858) {
-                if ((float)f[28] < (float)0.280227691) {
-                    return 0.057712406000000001;
+            if ((float)f[3] < (float)2.58958149) {
+                if ((float)f[6] < (float)0.100000001) {
+                    return -0.28436549999999999;
                 } else {
-                    return -0.071093610000000002;
+                    return 0.012035061;
                 }
             } else {
-                if ((float)f[51] < (float)0) {
-                    return -0.53381860000000003;
+                if ((float)f[13] < (float)2.36666656) {
+                    return 0.063965074999999996;
                 } else {
-                    return -0.050013849999999999;
+                    return -0.23009335;
                 }
             }
         }
@@ -1957,59 +1957,63 @@ static double ffmetric_vvenc_xgb_tree_28(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_29(const double *f)
 {
-    if ((float)f[9] < (float)0.916666687) {
-        if ((float)f[30] < (float)0.217569143) {
-            if ((float)f[27] < (float)0.0491992682) {
-                if ((float)f[38] < (float)0.267114908) {
-                    return 0.094806634000000001;
+    if ((float)f[22] < (float)43.5) {
+        if ((float)f[12] < (float)5.4666667) {
+            if ((float)f[6] < (float)0.0166666675) {
+                if ((float)f[28] < (float)0.0608087555) {
+                    return 0.42030605999999998;
                 } else {
-                    return 0.28056455000000002;
+                    return 0.1662797;
                 }
             } else {
-                if ((float)f[36] < (float)0.0918377861) {
-                    return -0.045094420000000003;
+                if ((float)f[27] < (float)0.402470201) {
+                    return -0.36887750000000002;
                 } else {
-                    return 0.057762097999999998;
+                    return -0.034524686999999998;
                 }
             }
         } else {
-            if ((float)f[11] < (float)20.7833328) {
-                return -1.7099564;
-            } else {
-                if ((float)f[36] < (float)0.0588668063) {
-                    return -0.33343387000000002;
+            if ((float)f[12] < (float)55.8833351) {
+                if ((float)f[36] < (float)0.131688297) {
+                    return -0.13606541;
                 } else {
-                    return -0.029548619000000002;
+                    return 0.04102157;
+                }
+            } else {
+                if ((float)f[9] < (float)0.616666675) {
+                    return 0.069164509999999998;
+                } else {
+                    return 0.51296410000000003;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.229298681) {
-            if ((float)f[35] < (float)0.195603088) {
-                if ((float)f[45] < (float)933) {
-                    return -0.27664246999999997;
+        if ((float)f[48] < (float)76.5) {
+            if ((float)f[45] < (float)408) {
+                if ((float)f[45] < (float)61) {
+                    return 0.53965260000000004;
                 } else {
-                    return -0.053043769999999997;
+                    return -0.53216169999999996;
                 }
             } else {
-                if ((float)f[20] < (float)1.61703873) {
-                    return -0.20524303999999999;
+                if ((float)f[14] < (float)0.150000006) {
+                    return 0.01800974;
                 } else {
-                    return 0.054691444999999998;
+                    return -0.23251743999999999;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.69220841) {
-                if ((float)f[38] < (float)0.352001011) {
-                    return -1.6268866;
+            if ((float)f[14] < (float)1.83333337) {
+                if ((float)f[45] < (float)438) {
+                    return -1.2850012;
                 } else {
-                    return -0.79641485000000001;
+                    return -0.75972306999999994;
                 }
             } else {
-                if ((float)f[35] < (float)0.516794086) {
-                    return -0.45535516999999998;
+                if ((float)f[56] < (float)3.0666666) {
+                    return 0.1556546;
                 } else {
-                    return 0.022884358;
+                    return 1.6273127000000001;
                 }
             }
         }
@@ -2018,63 +2022,63 @@ static double ffmetric_vvenc_xgb_tree_29(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_30(const double *f)
 {
-    if ((float)f[12] < (float)1.08333337) {
-        if ((float)f[16] < (float)3.5449934) {
-            if ((float)f[20] < (float)1.63721526) {
-                if ((float)f[57] < (float)0.0425027013) {
-                    return -0.54140949999999999;
+    if ((float)f[12] < (float)1.31666672) {
+        if ((float)f[5] < (float)0.0166666675) {
+            if ((float)f[21] < (float)40) {
+                if ((float)f[28] < (float)0.0608087555) {
+                    return 0.39587600000000001;
                 } else {
-                    return -0.22443948999999999;
+                    return 0.13884735000000001;
                 }
             } else {
-                if ((float)f[16] < (float)2.76590538) {
-                    return 0.43499779999999999;
+                if ((float)f[15] < (float)4.61740923) {
+                    return -1.3537831;
                 } else {
-                    return -0.056297260000000002;
+                    return 0.031609457000000001;
                 }
             }
         } else {
-            if ((float)f[31] < (float)0.146536693) {
-                if ((float)f[20] < (float)1.61703873) {
-                    return -0.79679299999999997;
+            if ((float)f[16] < (float)3.5522294) {
+                if ((float)f[8] < (float)0.966666639) {
+                    return -0.045930433999999999;
                 } else {
-                    return -0.31555464999999999;
+                    return -0.23550577;
                 }
             } else {
-                if ((float)f[16] < (float)4.54994822) {
-                    return -1.2061151000000001;
+                if ((float)f[3] < (float)2.27805805) {
+                    return -0.86255466999999997;
                 } else {
-                    return 0.29002633999999999;
+                    return -0.33480070000000001;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)46.5) {
-            if ((float)f[12] < (float)9.6833334) {
-                if ((float)f[3] < (float)2.39254975) {
-                    return -0.27245203000000001;
+        if ((float)f[35] < (float)0.0747243688) {
+            if ((float)f[12] < (float)9.76666641) {
+                if ((float)f[3] < (float)2.10568237) {
+                    return -0.71523380000000003;
                 } else {
-                    return 0.0060178962999999997;
+                    return -0.24241314999999999;
                 }
             } else {
-                if ((float)f[12] < (float)243.149994) {
-                    return 0.039989351999999999;
+                if ((float)f[5] < (float)1) {
+                    return -0.098743940000000002;
                 } else {
-                    return 0.13775108999999999;
+                    return 0.062079370000000002;
                 }
             }
         } else {
-            if ((float)f[45] < (float)381) {
-                if ((float)f[6] < (float)0.0833333358) {
-                    return -0.85586450000000003;
+            if ((float)f[8] < (float)0.300000012) {
+                if ((float)f[28] < (float)0.0943415239) {
+                    return 0.13037362999999999;
                 } else {
-                    return 0.63674635000000002;
+                    return 0.043859582000000001;
                 }
             } else {
-                if ((float)f[3] < (float)3.12719989) {
-                    return -0.33547124;
+                if ((float)f[12] < (float)10.6833334) {
+                    return -0.064852439999999997;
                 } else {
-                    return 0.12441496;
+                    return 0.030372360000000001;
                 }
             }
         }
@@ -2083,63 +2087,63 @@ static double ffmetric_vvenc_xgb_tree_30(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_31(const double *f)
 {
-    if ((float)f[22] < (float)42.5) {
-        if ((float)f[12] < (float)1.33333337) {
-            if ((float)f[16] < (float)3.922019) {
-                if ((float)f[20] < (float)1.69758785) {
-                    return -0.12432095;
+    if ((float)f[20] < (float)1.6279887) {
+        if ((float)f[28] < (float)0.204939529) {
+            if ((float)f[45] < (float)398) {
+                if ((float)f[22] < (float)50) {
+                    return -0.33269587;
                 } else {
-                    return 0.055644866000000001;
+                    return -1.1976693;
                 }
             } else {
-                if ((float)f[29] < (float)0.189213485) {
-                    return -0.26357234000000002;
+                if ((float)f[12] < (float)1.14999998) {
+                    return -0.26291302;
                 } else {
-                    return -0.79770160000000001;
+                    return -0.025823906000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.75245142) {
-                if ((float)f[12] < (float)5.13333321) {
-                    return -0.13157991999999999;
+            if ((float)f[45] < (float)290) {
+                if ((float)f[11] < (float)24.5333328) {
+                    return -1.1765851000000001;
                 } else {
-                    return 0.028685757999999999;
+                    return -2.4295689999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.15572791;
+                if ((float)f[28] < (float)0.247379586) {
+                    return -0.60720669999999999;
                 } else {
-                    return -0.010603652999999999;
+                    return -1.140258;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)49) {
-            if ((float)f[30] < (float)0.135008961) {
-                if ((float)f[8] < (float)0.983333349) {
-                    return -0.011684286;
+        if ((float)f[35] < (float)0.206408367) {
+            if ((float)f[22] < (float)31.5) {
+                if ((float)f[5] < (float)1) {
+                    return -0.024406041999999999;
                 } else {
-                    return -0.26369484999999998;
+                    return 0.064654980000000001;
                 }
             } else {
-                if ((float)f[14] < (float)1.98333335) {
-                    return -0.51887934999999996;
+                if ((float)f[29] < (float)0.216865703) {
+                    return -0.14926724;
                 } else {
-                    return 0.52446300000000001;
+                    return -0.73182475999999996;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.24306846) {
-                if ((float)f[9] < (float)1.0333333) {
-                    return -2.1740249999999999;
+            if ((float)f[45] < (float)971) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.10769587;
                 } else {
-                    return -0.65328419999999998;
+                    return 0.0026923714;
                 }
             } else {
-                if ((float)f[0] < (float)2.32660627) {
-                    return -1.3661110000000001;
+                if ((float)f[26] < (float)45.2666664) {
+                    return 0.10246543;
                 } else {
-                    return -0.42244767999999999;
+                    return 0.23484157;
                 }
             }
         }
@@ -2148,63 +2152,63 @@ static double ffmetric_vvenc_xgb_tree_31(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_32(const double *f)
 {
-    if ((float)f[12] < (float)1.08333337) {
-        if ((float)f[28] < (float)0.0684531033) {
+    if ((float)f[20] < (float)1.6279887) {
+        if ((float)f[28] < (float)0.0969782621) {
             if ((float)f[8] < (float)0.983333349) {
-                if ((float)f[20] < (float)1.53276658) {
-                    return -0.27586290000000002;
+                if ((float)f[28] < (float)0.0390998162) {
+                    return 0.079055405999999995;
                 } else {
-                    return 0.15569884000000001;
+                    return -0.14006925000000001;
                 }
             } else {
-                if ((float)f[18] < (float)1.8479569) {
-                    return -0.47793780000000002;
+                if ((float)f[45] < (float)384) {
+                    return -0.44312911999999999;
                 } else {
-                    return -0.16454210999999999;
+                    return -0.14296255999999999;
                 }
             }
         } else {
-            if ((float)f[31] < (float)0.227207273) {
-                if ((float)f[24] < (float)50.75) {
-                    return -0.25879782000000001;
+            if ((float)f[28] < (float)0.241056517) {
+                if ((float)f[24] < (float)52.125) {
+                    return -0.32524782000000002;
                 } else {
-                    return -0.61591099999999999;
+                    return -0.98800546;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return -2.7742225999999999;
+                if ((float)f[10] < (float)0.216666669) {
+                    return -0.94462835999999994;
                 } else {
-                    return -1.0967887999999999;
+                    return -1.7527455999999999;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)45.5) {
-            if ((float)f[12] < (float)38.3666649) {
-                if ((float)f[13] < (float)2.2166667) {
-                    return 0.021876907000000001;
+        if ((float)f[36] < (float)0.146540865) {
+            if ((float)f[5] < (float)0.366666675) {
+                if ((float)f[54] < (float)1) {
+                    return -0.10012614;
                 } else {
-                    return -0.13863597999999999;
+                    return -0.38365704;
                 }
             } else {
-                if ((float)f[54] < (float)0.625) {
-                    return 0.048829312999999999;
+                if ((float)f[32] < (float)0.33292225) {
+                    return -0.0022527153999999999;
                 } else {
-                    return 0.35558604999999999;
+                    return 0.15194651000000001;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.46881175) {
-                if ((float)f[20] < (float)1.60273337) {
-                    return -0.67223089999999996;
+            if ((float)f[45] < (float)967) {
+                if ((float)f[44] < (float)1) {
+                    return -0.034970744999999998;
                 } else {
-                    return -0.23879981;
+                    return 0.044001770000000003;
                 }
             } else {
-                if ((float)f[8] < (float)0.966666639) {
-                    return 0.27406213000000001;
+                if ((float)f[13] < (float)2.23333335) {
+                    return 0.13543545000000001;
                 } else {
-                    return -0.35334065999999997;
+                    return -0.01608569;
                 }
             }
         }
@@ -2213,63 +2217,63 @@ static double ffmetric_vvenc_xgb_tree_32(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_33(const double *f)
 {
-    if ((float)f[6] < (float)0.0666666701) {
-        if ((float)f[3] < (float)2.26462603) {
-            if ((float)f[35] < (float)0.18683596) {
-                if ((float)f[57] < (float)0.0737689063) {
-                    return -1.0508139999999999;
+    if ((float)f[22] < (float)44.5) {
+        if ((float)f[12] < (float)1.35000002) {
+            if ((float)f[6] < (float)0.0166666675) {
+                if ((float)f[28] < (float)0.166762218) {
+                    return 0.21932481000000001;
                 } else {
-                    return -0.47381052000000001;
+                    return 0.070888296000000003;
                 }
             } else {
-                if ((float)f[32] < (float)0.0198618267) {
-                    return -0.68729680000000004;
+                if ((float)f[48] < (float)101.625) {
+                    return -0.118391864;
                 } else {
-                    return 0.20753684999999999;
+                    return -0.53439665000000003;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.112898991) {
-                if ((float)f[8] < (float)0.983333349) {
-                    return 0.094019584000000003;
+            if ((float)f[3] < (float)2.721488) {
+                if ((float)f[12] < (float)10.6833334) {
+                    return -0.080429650000000005;
                 } else {
-                    return -0.10273267;
+                    return 0.032131130000000001;
                 }
             } else {
-                if ((float)f[45] < (float)865) {
-                    return -0.23678446;
+                if ((float)f[45] < (float)1042) {
+                    return 0.046572506;
                 } else {
-                    return -0.018074845999999999;
+                    return 0.16949321000000001;
                 }
             }
         }
     } else {
-        if ((float)f[36] < (float)0.136096969) {
-            if ((float)f[5] < (float)0.816666663) {
-                if ((float)f[50] < (float)384.233337) {
-                    return -0.13126889999999999;
+        if ((float)f[4] < (float)0.13333334) {
+            if ((float)f[8] < (float)0.300000012) {
+                if ((float)f[20] < (float)1.52800143) {
+                    return -0.13689283999999999;
                 } else {
-                    return -0.49072179999999999;
+                    return 0.1583331;
                 }
             } else {
-                if ((float)f[32] < (float)0.337945014) {
-                    return 0.0099828179999999992;
+                if ((float)f[45] < (float)316) {
+                    return -0.49053454000000002;
                 } else {
-                    return 0.14065306;
+                    return -0.13544666999999999;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.262833118) {
-                if ((float)f[32] < (float)0.0176343154) {
-                    return -0.020289740000000001;
+            if ((float)f[45] < (float)421) {
+                if ((float)f[45] < (float)61) {
+                    return 0.56963889999999995;
                 } else {
-                    return 0.064123769999999997;
+                    return -0.73738159999999997;
                 }
             } else {
-                if ((float)f[57] < (float)0.117465623) {
-                    return -0.55135053000000001;
+                if ((float)f[28] < (float)0.234145522) {
+                    return -0.2074182;
                 } else {
-                    return -0.05529448;
+                    return -0.95925563999999997;
                 }
             }
         }
@@ -2278,63 +2282,63 @@ static double ffmetric_vvenc_xgb_tree_33(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_34(const double *f)
 {
-    if ((float)f[20] < (float)1.68056715) {
-        if ((float)f[28] < (float)0.107489884) {
+    if ((float)f[20] < (float)1.62244892) {
+        if ((float)f[28] < (float)0.0887613669) {
             if ((float)f[8] < (float)0.983333349) {
-                if ((float)f[28] < (float)0.038622804) {
-                    return 0.12588531;
+                if ((float)f[28] < (float)0.0294660088) {
+                    return 0.096275319999999998;
                 } else {
-                    return -0.11021697;
+                    return -0.085977785000000001;
                 }
             } else {
-                if ((float)f[23] < (float)53.25) {
-                    return -0.16511671;
+                if ((float)f[19] < (float)1.55848777) {
+                    return -0.39621645;
                 } else {
-                    return -1.4821712;
+                    return -0.12834972;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.22090286) {
-                if ((float)f[20] < (float)1.52384889) {
-                    return -0.84653394999999998;
+            if ((float)f[28] < (float)0.228817239) {
+                if ((float)f[23] < (float)51.75) {
+                    return -0.28374319999999997;
                 } else {
-                    return -0.29732459999999999;
+                    return -1.0523536;
                 }
             } else {
-                if ((float)f[10] < (float)0.25) {
-                    return -0.66937599999999997;
+                if ((float)f[10] < (float)0.166666672) {
+                    return -0.61700219999999995;
                 } else {
-                    return -1.6682309;
+                    return -1.305577;
                 }
             }
         }
     } else {
-        if ((float)f[35] < (float)0.278991789) {
-            if ((float)f[6] < (float)0.100000001) {
-                if ((float)f[3] < (float)2.28010297) {
-                    return -0.57241785999999995;
+        if ((float)f[28] < (float)0.083007291) {
+            if ((float)f[0] < (float)2.46276927) {
+                if ((float)f[8] < (float)0.966666639) {
+                    return 0.22903266999999999;
                 } else {
-                    return -0.082262760000000004;
+                    return 0.081893339999999995;
                 }
             } else {
-                if ((float)f[12] < (float)54.3833351) {
-                    return -0.018388071999999998;
+                if ((float)f[15] < (float)4.3559494) {
+                    return -0.25511780000000001;
                 } else {
-                    return 0.047130647999999997;
+                    return 0.061324913000000002;
                 }
             }
         } else {
-            if ((float)f[45] < (float)933) {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.14938900999999999;
+            if ((float)f[6] < (float)0.0500000007) {
+                if ((float)f[13] < (float)1.41666663) {
+                    return -0.055215260000000002;
                 } else {
-                    return 0.011206995000000001;
+                    return -0.34279934000000001;
                 }
             } else {
-                if ((float)f[21] < (float)30) {
-                    return 0.1098727;
+                if ((float)f[36] < (float)0.0907454789) {
+                    return -0.12492238999999999;
                 } else {
-                    return 0.26365813999999999;
+                    return 0.029284758000000001;
                 }
             }
         }
@@ -2343,63 +2347,63 @@ static double ffmetric_vvenc_xgb_tree_34(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_35(const double *f)
 {
-    if ((float)f[20] < (float)1.58813798) {
-        if ((float)f[28] < (float)0.0535146222) {
-            if ((float)f[8] < (float)0.966666639) {
-                if ((float)f[28] < (float)0.0294704605) {
-                    return 0.10924905;
+    if ((float)f[23] < (float)48.25) {
+        if ((float)f[12] < (float)1.31666672) {
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[28] < (float)0.166762218) {
+                    return 0.19841443;
                 } else {
-                    return -0.11789373;
+                    return 0.064666009999999996;
                 }
             } else {
-                if ((float)f[45] < (float)749) {
-                    return -0.25096664000000002;
+                if ((float)f[47] < (float)119.5) {
+                    return -0.093468553999999995;
                 } else {
-                    return 0.049964706999999997;
+                    return -0.36683305999999999;
                 }
             }
         } else {
-            if ((float)f[23] < (float)51.25) {
-                if ((float)f[28] < (float)0.214622051) {
-                    return -0.27894365999999998;
+            if ((float)f[35] < (float)0.0463290997) {
+                if ((float)f[5] < (float)0.699999988) {
+                    return -0.30830908000000001;
                 } else {
-                    return -1.0124998999999999;
+                    return 0.0086324469999999997;
                 }
             } else {
-                if ((float)f[36] < (float)0.553611755) {
-                    return -1.5761118000000001;
+                if ((float)f[28] < (float)0.108143799) {
+                    return 0.069651745000000001;
                 } else {
-                    return -0.48295933000000002;
+                    return 0.0089316090000000001;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0811495855) {
-            if ((float)f[8] < (float)0.966666639) {
-                if ((float)f[16] < (float)3.27437472) {
-                    return 0.2172741;
+        if ((float)f[14] < (float)0.13333334) {
+            if ((float)f[20] < (float)1.53601098) {
+                if ((float)f[57] < (float)0.0406358615) {
+                    return -0.74289490000000002;
                 } else {
-                    return 0.084685739999999995;
+                    return -0.16829150000000001;
                 }
             } else {
-                if ((float)f[15] < (float)4.36595583) {
-                    return -0.4009452;
+                if ((float)f[13] < (float)2.04999995) {
+                    return 0.080800109999999994;
                 } else {
-                    return 0.012878942000000001;
+                    return -0.47795992999999998;
                 }
             }
         } else {
-            if ((float)f[6] < (float)0.0333333351) {
-                if ((float)f[3] < (float)2.33246565) {
-                    return -0.55135190000000001;
+            if ((float)f[45] < (float)421) {
+                if ((float)f[45] < (float)61) {
+                    return 0.56315947;
                 } else {
-                    return -0.10553086;
+                    return -0.70928186000000004;
                 }
             } else {
-                if ((float)f[36] < (float)0.130330384) {
-                    return -0.072202909999999995;
+                if ((float)f[32] < (float)0.0183560196) {
+                    return -0.46811602000000002;
                 } else {
-                    return 0.029225958999999999;
+                    return -0.1646213;
                 }
             }
         }
@@ -2408,63 +2412,63 @@ static double ffmetric_vvenc_xgb_tree_35(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_36(const double *f)
 {
-    if ((float)f[20] < (float)1.68603182) {
-        if ((float)f[28] < (float)0.120096274) {
-            if ((float)f[23] < (float)54) {
-                if ((float)f[45] < (float)544) {
-                    return -0.13665162;
+    if ((float)f[20] < (float)1.61042202) {
+        if ((float)f[28] < (float)0.050733801) {
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[45] < (float)489) {
+                    return -0.041186680000000003;
                 } else {
-                    return 0.016706064;
+                    return 0.10373657;
                 }
             } else {
-                if ((float)f[3] < (float)2.96586037) {
-                    return -1.5366247;
+                if ((float)f[19] < (float)1.54118323) {
+                    return -0.37226796000000001;
                 } else {
-                    return 0.10220857999999999;
+                    return -0.11591758000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.721488) {
-                if ((float)f[10] < (float)0.283333331) {
-                    return -0.5851577;
+            if ((float)f[28] < (float)0.228817239) {
+                if ((float)f[22] < (float)48) {
+                    return -0.19442404999999999;
                 } else {
-                    return -1.7760153000000001;
+                    return -0.73660429999999999;
                 }
             } else {
-                if ((float)f[24] < (float)49.125) {
-                    return -0.20927815;
+                if ((float)f[10] < (float)0.183333337) {
+                    return -0.62884026999999998;
                 } else {
-                    return -0.61380860000000004;
+                    return -1.3784428;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.84157991) {
-            if ((float)f[12] < (float)5.83333349) {
-                if ((float)f[27] < (float)0.349473089) {
-                    return -0.29578596000000001;
+        if ((float)f[35] < (float)0.368230492) {
+            if ((float)f[9] < (float)0.983333349) {
+                if ((float)f[28] < (float)0.0631341413) {
+                    return 0.18134747000000001;
                 } else {
-                    return -0.011801953;
+                    return 0.013723175000000001;
                 }
             } else {
-                if ((float)f[31] < (float)0.27817741) {
-                    return 0.023236672999999999;
+                if ((float)f[28] < (float)0.204939529) {
+                    return -0.069778789999999993;
                 } else {
-                    return -0.30897187999999998;
+                    return -0.35371742;
                 }
             }
         } else {
-            if ((float)f[13] < (float)2.66666675) {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.22026192;
+            if ((float)f[31] < (float)0.0130614005) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.14940237000000001;
                 } else {
-                    return 0.056754954000000003;
+                    return -0.042193229999999998;
                 }
             } else {
-                if ((float)f[24] < (float)41) {
-                    return 0.16755195000000001;
+                if ((float)f[45] < (float)569) {
+                    return 0.022859069999999999;
                 } else {
-                    return -0.18029724;
+                    return 0.11905644;
                 }
             }
         }
@@ -2473,63 +2477,63 @@ static double ffmetric_vvenc_xgb_tree_36(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_37(const double *f)
 {
-    if ((float)f[22] < (float)48) {
-        if ((float)f[12] < (float)1.08333337) {
-            if ((float)f[16] < (float)3.74008346) {
-                if ((float)f[20] < (float)1.55058873) {
-                    return -0.28848094000000002;
+    if ((float)f[12] < (float)1.2833333) {
+        if ((float)f[5] < (float)0.0166666675) {
+            if ((float)f[22] < (float)46.5) {
+                if ((float)f[28] < (float)0.0597151369) {
+                    return 0.31485412000000002;
                 } else {
-                    return -0.029347613000000002;
+                    return 0.096719965000000005;
                 }
             } else {
-                if ((float)f[35] < (float)0.0552665591) {
-                    return -0.96156894999999998;
+                if ((float)f[15] < (float)4.37863398) {
+                    return -1.5675992999999999;
                 } else {
-                    return -0.26861363999999999;
+                    return -0.22800408;
                 }
             }
         } else {
-            if ((float)f[45] < (float)1018) {
-                if ((float)f[14] < (float)1.93333328) {
-                    return -0.0389684;
+            if ((float)f[16] < (float)3.48481131) {
+                if ((float)f[20] < (float)1.6279887) {
+                    return -0.14038262000000001;
                 } else {
-                    return 0.023968461999999999;
+                    return 0.023373100000000001;
                 }
             } else {
-                if ((float)f[13] < (float)1.98333335) {
-                    return 0.12072144999999999;
+                if ((float)f[31] < (float)0.152329803) {
+                    return -0.23752339;
                 } else {
-                    return -0.0057324100000000003;
+                    return -0.79970925999999998;
                 }
             }
         }
     } else {
-        if ((float)f[57] < (float)0.0397552513) {
-            if ((float)f[37] < (float)0.230980739) {
-                if ((float)f[45] < (float)289) {
-                    return -2.1081462000000002;
+        if ((float)f[13] < (float)2.36666656) {
+            if ((float)f[45] < (float)722) {
+                if ((float)f[15] < (float)5.59485435) {
+                    return -0.047671433999999999;
                 } else {
-                    return -1.087653;
+                    return 0.03780903;
                 }
             } else {
-                if ((float)f[36] < (float)0.258145064) {
-                    return 0.35919656999999999;
+                if ((float)f[48] < (float)222.125) {
+                    return 0.10936021999999999;
                 } else {
-                    return -0.91592569999999995;
+                    return -0.0055622887000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.23297071) {
-                if ((float)f[46] < (float)295) {
-                    return -1.55176;
+            if ((float)f[12] < (float)8.76666641) {
+                if ((float)f[12] < (float)5) {
+                    return -0.36667486999999999;
                 } else {
-                    return -0.22600519999999999;
+                    return -0.18090680000000001;
                 }
             } else {
-                if ((float)f[3] < (float)2.95784879) {
-                    return -0.39507744;
+                if ((float)f[12] < (float)180.083328) {
+                    return -0.015588512000000001;
                 } else {
-                    return 0.0063652209999999999;
+                    return 0.082157900000000006;
                 }
             }
         }
@@ -2538,59 +2542,63 @@ static double ffmetric_vvenc_xgb_tree_37(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_38(const double *f)
 {
-    if ((float)f[20] < (float)1.53276658) {
-        if ((float)f[28] < (float)0.119480997) {
-            if ((float)f[28] < (float)0.0294704605) {
-                if ((float)f[8] < (float)0.966666639) {
-                    return 0.052426795999999998;
+    if ((float)f[22] < (float)49) {
+        if ((float)f[45] < (float)904) {
+            if ((float)f[15] < (float)5.43410063) {
+                if ((float)f[45] < (float)61) {
+                    return 0.37302780000000002;
                 } else {
-                    return -0.23389484999999999;
+                    return -0.065080285000000002;
                 }
             } else {
-                if ((float)f[23] < (float)54) {
-                    return -0.28543463000000002;
+                if ((float)f[15] < (float)5.69117451) {
+                    return 0.0077160980000000002;
                 } else {
-                    return -1.4397523000000001;
+                    return 0.053288217999999998;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.25) {
-                if ((float)f[10] < (float)0.116666667) {
-                    return -1.0587766999999999;
+            if ((float)f[3] < (float)2.60941362) {
+                if ((float)f[14] < (float)2.1500001) {
+                    return -0.049879145;
                 } else {
-                    return -0.45488497999999999;
+                    return 0.049268063000000001;
                 }
             } else {
-                return -2.7682788;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.19955049999999999;
+                } else {
+                    return 0.062446254999999999;
+                }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0848655775) {
-            if ((float)f[8] < (float)0.983333349) {
-                if ((float)f[16] < (float)2.97847486) {
-                    return 0.22596367000000001;
+        if ((float)f[15] < (float)4.53294516) {
+            if ((float)f[3] < (float)2.87650728) {
+                if ((float)f[20] < (float)1.77303982) {
+                    return -1.1451028999999999;
                 } else {
-                    return 0.076322340000000002;
+                    return -0.43958693999999998;
                 }
             } else {
-                if ((float)f[22] < (float)48.5) {
-                    return -0.006188542;
+                if ((float)f[15] < (float)4.41742182) {
+                    return -2.2653077000000001;
                 } else {
-                    return -0.9578778;
+                    return -0.9930911;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.85005486) {
-                if ((float)f[29] < (float)0.190088704) {
-                    return -0.14015849999999999;
+            if ((float)f[3] < (float)3.05037737) {
+                if ((float)f[23] < (float)53.25) {
+                    return -0.30513066;
                 } else {
-                    return -0.73052746000000002;
+                    return -0.61714077000000001;
                 }
             } else {
-                if ((float)f[36] < (float)0.130330384) {
-                    return -0.089747289999999993;
+                if ((float)f[56] < (float)1.0333333) {
+                    return 0.20347646999999999;
                 } else {
-                    return 0.02617152;
+                    return -1.5075613999999999;
                 }
             }
         }
@@ -2599,63 +2607,63 @@ static double ffmetric_vvenc_xgb_tree_38(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_39(const double *f)
 {
-    if ((float)f[12] < (float)1) {
-        if ((float)f[18] < (float)3.25132942) {
-            if ((float)f[32] < (float)0.259224683) {
-                if ((float)f[39] < (float)1) {
-                    return -2.0822237000000001;
+    if ((float)f[20] < (float)1.53601098) {
+        if ((float)f[28] < (float)0.050733801) {
+            if ((float)f[45] < (float)369) {
+                if ((float)f[36] < (float)0.40559724) {
+                    return -0.031283837000000002;
                 } else {
-                    return -0.17041329999999999;
+                    return -0.3182027;
                 }
             } else {
-                if ((float)f[3] < (float)2.56502986) {
-                    return 1.1286514999999999;
+                if ((float)f[7] < (float)0.0166666675) {
+                    return -0.097651260000000004;
                 } else {
-                    return 0.24394055000000001;
+                    return 0.070495440000000006;
                 }
             }
         } else {
-            if ((float)f[9] < (float)0.949999988) {
-                if ((float)f[1] < (float)3.81907487) {
-                    return 0.76661049999999997;
+            if ((float)f[28] < (float)0.203849271) {
+                if ((float)f[12] < (float)1.10000002) {
+                    return -0.53571919999999995;
                 } else {
-                    return 0.36222216000000002;
+                    return -0.25064417999999999;
                 }
             } else {
-                if ((float)f[15] < (float)4.97585917) {
-                    return -0.87974112999999998;
+                if ((float)f[45] < (float)303) {
+                    return -1.7248455;
                 } else {
-                    return -0.045329645000000002;
+                    return -0.64331185999999996;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)1018) {
-            if ((float)f[15] < (float)5.1706605) {
-                if ((float)f[28] < (float)0.196171463) {
-                    return -0.032317749999999999;
+        if ((float)f[28] < (float)0.0631341413) {
+            if ((float)f[30] < (float)0.0154409967) {
+                if ((float)f[36] < (float)0.342549115) {
+                    return 0.19062082;
                 } else {
-                    return -0.24856584000000001;
+                    return 0.012991055;
                 }
             } else {
-                if ((float)f[21] < (float)36) {
-                    return 0.016104634999999999;
+                if ((float)f[20] < (float)1.64455938) {
+                    return 0.031331267000000003;
                 } else {
-                    return 0.55517923999999996;
+                    return 0.13219564;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.70858645) {
-                if ((float)f[14] < (float)1.7166667) {
-                    return -0.061668720000000003;
+            if ((float)f[6] < (float)0.0333333351) {
+                if ((float)f[5] < (float)0.0166666675) {
+                    return 0.078603500000000007;
                 } else {
-                    return 0.04692412;
+                    return -0.12512933000000001;
                 }
             } else {
-                if ((float)f[21] < (float)29) {
-                    return 0.115296446;
+                if ((float)f[36] < (float)0.136630937) {
+                    return -0.046250413999999997;
                 } else {
-                    return 0.23162273;
+                    return 0.025070651999999999;
                 }
             }
         }
@@ -2664,63 +2672,63 @@ static double ffmetric_vvenc_xgb_tree_39(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_40(const double *f)
 {
-    if ((float)f[20] < (float)1.55848908) {
-        if ((float)f[28] < (float)0.0565246753) {
-            if ((float)f[57] < (float)0.0425027013) {
-                if ((float)f[3] < (float)2.71275496) {
-                    return 0.48783404000000002;
+    if ((float)f[45] < (float)712) {
+        if ((float)f[15] < (float)5.52291727) {
+            if ((float)f[45] < (float)61) {
+                if ((float)f[0] < (float)2.15016675) {
+                    return 0.177623;
                 } else {
-                    return -0.36480309999999999;
+                    return 0.45283666;
                 }
             } else {
-                if ((float)f[20] < (float)1.50017738) {
-                    return -0.14395485999999999;
+                if ((float)f[16] < (float)3.41122627) {
+                    return 0.00084297154999999995;
                 } else {
-                    return 0.012053747;
+                    return -0.12292042;
                 }
             }
         } else {
-            if ((float)f[45] < (float)282) {
-                if ((float)f[17] < (float)3.05260277) {
-                    return -0.72681503999999997;
+            if ((float)f[16] < (float)5.59104443) {
+                if ((float)f[45] < (float)528) {
+                    return -0.0044730689999999997;
                 } else {
-                    return -2.3156542999999998;
+                    return 0.039449416000000001;
                 }
             } else {
-                if ((float)f[16] < (float)3.78290844) {
-                    return -0.24450622;
+                if ((float)f[32] < (float)0.131254062) {
+                    return 0.039489365999999998;
                 } else {
-                    return -0.66917484999999999;
+                    return 0.094788276000000005;
                 }
             }
         }
     } else {
-        if ((float)f[35] < (float)0.0460116714) {
-            if ((float)f[6] < (float)0.850000024) {
-                if ((float)f[53] < (float)1) {
-                    return -0.18292621000000001;
+        if ((float)f[29] < (float)0.241617396) {
+            if ((float)f[36] < (float)0.134131536) {
+                if ((float)f[5] < (float)0.866666675) {
+                    return -0.14323446000000001;
                 } else {
-                    return -0.42564780000000002;
+                    return 0.059600121999999998;
                 }
             } else {
-                if ((float)f[55] < (float)0.466666669) {
-                    return -0.0014108896;
+                if ((float)f[8] < (float)0.883333325) {
+                    return 0.072078240000000002;
                 } else {
-                    return 0.50607663000000003;
+                    return 0.0089015450000000003;
                 }
             }
         } else {
-            if ((float)f[45] < (float)791) {
-                if ((float)f[15] < (float)5.52808952) {
-                    return -0.049867090000000003;
+            if ((float)f[9] < (float)0.233333334) {
+                if ((float)f[51] < (float)0) {
+                    return -0.20778468;
                 } else {
-                    return 0.032045990000000003;
+                    return -0.041905154;
                 }
             } else {
-                if ((float)f[13] < (float)1.98333335) {
-                    return 0.083791400000000002;
+                if ((float)f[8] < (float)0.649999976) {
+                    return -0.81318486000000001;
                 } else {
-                    return -0.023594690000000001;
+                    return -0.41067204000000002;
                 }
             }
         }
@@ -2729,63 +2737,59 @@ static double ffmetric_vvenc_xgb_tree_40(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_41(const double *f)
 {
-    if ((float)f[22] < (float)47) {
-        if ((float)f[30] < (float)0.217569143) {
-            if ((float)f[20] < (float)1.54177701) {
-                if ((float)f[16] < (float)3.55885983) {
-                    return -0.11802792500000001;
+    if ((float)f[22] < (float)49) {
+        if ((float)f[8] < (float)0.883333325) {
+            if ((float)f[35] < (float)0.0889712721) {
+                if ((float)f[38] < (float)0.920132935) {
+                    return -0.023480520000000001;
                 } else {
-                    return -0.57405949999999994;
+                    return -0.26894553999999998;
                 }
             } else {
-                if ((float)f[16] < (float)3.25182009) {
-                    return 0.10728615;
+                if ((float)f[28] < (float)0.231507882) {
+                    return 0.046370436000000001;
                 } else {
-                    return 0.0051790713;
+                    return -0.051580485000000002;
                 }
             }
         } else {
-            if ((float)f[12] < (float)6.33333349) {
-                if ((float)f[56] < (float)1) {
-                    return -0.097942195999999995;
+            if ((float)f[12] < (float)4.38333321) {
+                if ((float)f[3] < (float)2.30321574) {
+                    return -0.44002039999999998;
                 } else {
-                    return -0.75643885;
+                    return -0.079188190000000006;
                 }
             } else {
-                if ((float)f[12] < (float)58.0999985) {
-                    return -0.17545842;
+                if ((float)f[6] < (float)0.0333333351) {
+                    return -0.12153453;
                 } else {
-                    return 0.0014860870000000001;
+                    return 0.004510422;
                 }
             }
         }
     } else {
-        if ((float)f[35] < (float)0.464349717) {
-            if ((float)f[45] < (float)303) {
-                if ((float)f[57] < (float)0.0482957251) {
-                    return -0.92337460000000005;
-                } else {
-                    return 1.0426023;
-                }
+        if ((float)f[3] < (float)2.24262762) {
+            if ((float)f[16] < (float)3.29830837) {
+                return 1.7614004999999999;
             } else {
-                if ((float)f[45] < (float)805) {
-                    return -0.31253715999999998;
+                if ((float)f[15] < (float)4.70490503) {
+                    return -1.312945;
                 } else {
-                    return 0.055026409999999998;
+                    return -0.43255716999999999;
                 }
             }
         } else {
-            if ((float)f[25] < (float)54) {
-                if ((float)f[0] < (float)2.45685172) {
-                    return 1.4173058000000001;
+            if ((float)f[0] < (float)2.26130104) {
+                if ((float)f[8] < (float)0.550000012) {
+                    return -0.44526680000000002;
                 } else {
-                    return 0.47572239999999999;
+                    return -1.1621494000000001;
                 }
             } else {
-                if ((float)f[15] < (float)4.62435436) {
-                    return -0.35889944000000001;
+                if ((float)f[22] < (float)50.5) {
+                    return -0.18393023;
                 } else {
-                    return 0.118020736;
+                    return -0.52791569999999999;
                 }
             }
         }
@@ -2794,63 +2798,63 @@ static double ffmetric_vvenc_xgb_tree_41(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_42(const double *f)
 {
-    if ((float)f[22] < (float)47.5) {
-        if ((float)f[14] < (float)2.08333325) {
-            if ((float)f[29] < (float)0.136312857) {
-                if ((float)f[8] < (float)0.983333349) {
-                    return 0.052464634000000003;
+    if ((float)f[45] < (float)1131) {
+        if ((float)f[12] < (float)1.2166667) {
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[21] < (float)40) {
+                    return 0.081057420000000005;
                 } else {
-                    return -0.050286587000000001;
+                    return -0.55741969999999996;
                 }
             } else {
-                if ((float)f[20] < (float)1.87390828) {
-                    return -0.38938469999999997;
+                if ((float)f[16] < (float)3.68600464) {
+                    return -0.094380370000000005;
                 } else {
-                    return -0.092785510000000002;
+                    return -0.30538219999999999;
                 }
             }
         } else {
-            if ((float)f[52] < (float)1) {
-                if ((float)f[36] < (float)0.0982110724) {
-                    return -0.036444063999999998;
+            if ((float)f[13] < (float)2.16666675) {
+                if ((float)f[28] < (float)0.239672735) {
+                    return 0.023640718000000002;
                 } else {
-                    return 0.035439808000000003;
+                    return -0.061977174000000003;
                 }
             } else {
-                if ((float)f[15] < (float)4.69192076) {
-                    return 0.61865820000000005;
+                if ((float)f[12] < (float)7.25) {
+                    return -0.24963711;
                 } else {
-                    return 0.16805147000000001;
+                    return -0.013042534;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.23297071) {
-            if ((float)f[35] < (float)0.184985682) {
-                if ((float)f[16] < (float)3.93227506) {
-                    return -1.6563920999999999;
+        if ((float)f[3] < (float)2.66230226) {
+            if ((float)f[14] < (float)1.63333333) {
+                if ((float)f[13] < (float)2.5) {
+                    return 0.02922516;
                 } else {
-                    return -0.68653909999999996;
+                    return -0.17786503000000001;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 1.0342292;
+                if ((float)f[36] < (float)0.0705575123) {
+                    return -0.045728087000000001;
                 } else {
-                    return -0.41197109999999998;
+                    return 0.087056554999999994;
                 }
             }
         } else {
-            if ((float)f[57] < (float)0.0410881042) {
-                if ((float)f[38] < (float)0.312282622) {
-                    return -0.91799070000000005;
+            if ((float)f[21] < (float)30) {
+                if ((float)f[54] < (float)2.125) {
+                    return 0.11659366;
                 } else {
-                    return -0.29514702999999998;
+                    return -0.089414430000000003;
                 }
             } else {
-                if ((float)f[1] < (float)7.0944705) {
-                    return -0.20703885999999999;
+                if ((float)f[13] < (float)1.25) {
+                    return 0.31287345;
                 } else {
-                    return 0.24700080999999999;
+                    return 0.075854294000000003;
                 }
             }
         }
@@ -2859,63 +2863,63 @@ static double ffmetric_vvenc_xgb_tree_42(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_43(const double *f)
 {
-    if ((float)f[45] < (float)738) {
-        if ((float)f[15] < (float)5.44881439) {
-            if ((float)f[45] < (float)68) {
-                if ((float)f[0] < (float)2.20430446) {
-                    return 0.1048741;
+    if ((float)f[20] < (float)1.53601098) {
+        if ((float)f[28] < (float)0.050733801) {
+            if ((float)f[8] < (float)0.983333349) {
+                if ((float)f[28] < (float)0.0262853652) {
+                    return 0.05259204;
                 } else {
-                    return 0.47893711999999999;
+                    return -0.116237655;
                 }
             } else {
-                if ((float)f[28] < (float)0.0674657002) {
-                    return 0.0098543520000000003;
+                if ((float)f[19] < (float)1.54118323) {
+                    return -0.30336770000000002;
                 } else {
-                    return -0.12776742999999999;
+                    return -0.122112624;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.68351078) {
-                if ((float)f[25] < (float)39.7999992) {
-                    return -0.020817278000000002;
+            if ((float)f[45] < (float)290) {
+                if ((float)f[28] < (float)0.215843573) {
+                    return -0.55011279999999996;
                 } else {
-                    return 0.21239855999999999;
+                    return -1.8034327999999999;
                 }
             } else {
-                if ((float)f[21] < (float)20) {
-                    return 0.031384148000000001;
+                if ((float)f[16] < (float)3.77582431) {
+                    return -0.21293497;
                 } else {
-                    return 0.12939120000000001;
+                    return -0.67976576;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.60356116) {
-            if ((float)f[14] < (float)1.81666672) {
-                if ((float)f[29] < (float)0.196412817) {
-                    return -0.064292539999999995;
+        if ((float)f[28] < (float)0.083007291) {
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[16] < (float)3.00942945) {
+                    return 0.17208983999999999;
                 } else {
-                    return -0.29256972999999997;
+                    return 0.063809569999999996;
                 }
             } else {
-                if ((float)f[56] < (float)3.0333333) {
-                    return 0.019636140999999999;
+                if ((float)f[30] < (float)0.0180824772) {
+                    return -0.070479979999999998;
                 } else {
-                    return 0.87641349999999996;
+                    return 0.046277965999999997;
                 }
             }
         } else {
-            if ((float)f[13] < (float)2.2166667) {
-                if ((float)f[31] < (float)0.0135725122) {
-                    return 0.016270989999999999;
+            if ((float)f[20] < (float)1.7994765) {
+                if ((float)f[28] < (float)0.216988817) {
+                    return -0.093507043999999997;
                 } else {
-                    return 0.1461519;
+                    return -0.48058459999999997;
                 }
             } else {
-                if ((float)f[46] < (float)853) {
-                    return -0.089396320000000001;
+                if ((float)f[36] < (float)0.0796459839) {
+                    return -0.16065234;
                 } else {
-                    return 0.1956812;
+                    return 0.010655813;
                 }
             }
         }
@@ -2924,63 +2928,63 @@ static double ffmetric_vvenc_xgb_tree_43(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_44(const double *f)
 {
-    if ((float)f[20] < (float)1.68603182) {
-        if ((float)f[28] < (float)0.120821394) {
-            if ((float)f[28] < (float)0.0294704605) {
-                if ((float)f[8] < (float)0.966666639) {
-                    return 0.11869865;
+    if ((float)f[45] < (float)640) {
+        if ((float)f[15] < (float)5.60829687) {
+            if ((float)f[45] < (float)61) {
+                if ((float)f[53] < (float)1) {
+                    return 0.055982675000000003;
                 } else {
-                    return -0.070947099999999999;
+                    return 0.38742915;
                 }
             } else {
-                if ((float)f[23] < (float)54) {
-                    return -0.077420673999999995;
+                if ((float)f[16] < (float)3.41122627) {
+                    return -0.0088554670000000005;
                 } else {
-                    return -1.0873109999999999;
+                    return -0.105392374;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.25) {
-                if ((float)f[45] < (float)324) {
-                    return -0.48797544999999998;
+            if ((float)f[16] < (float)5.61236715) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.066445749999999998;
                 } else {
-                    return -0.17269991000000001;
+                    return 0.0026472792999999999;
                 }
             } else {
-                if ((float)f[28] < (float)0.226525694) {
-                    return -0.44349146;
+                if ((float)f[21] < (float)11) {
+                    return 0.029412272999999999;
                 } else {
-                    return -1.2408942000000001;
+                    return 0.08509195;
                 }
             }
         }
     } else {
-        if ((float)f[16] < (float)3.40689039) {
-            if ((float)f[3] < (float)2.25813031) {
-                if ((float)f[1] < (float)2.96225309) {
-                    return 0.99950930000000004;
+        if ((float)f[35] < (float)0.394378126) {
+            if ((float)f[12] < (float)36.7666664) {
+                if ((float)f[13] < (float)2.16666675) {
+                    return 0.0079908489999999995;
                 } else {
-                    return 0.085312499999999999;
+                    return -0.13620573;
                 }
             } else {
-                if ((float)f[3] < (float)3.04481602) {
-                    return 0.077023596;
+                if ((float)f[54] < (float)0.375) {
+                    return 0.033497027999999998;
                 } else {
-                    return 0.28637812000000001;
+                    return 0.40373110000000001;
                 }
             }
         } else {
-            if ((float)f[6] < (float)0.0333333351) {
-                if ((float)f[3] < (float)2.33246565) {
-                    return -0.45276347;
+            if ((float)f[31] < (float)0.0128852986) {
+                if ((float)f[8] < (float)0.933333337) {
+                    return 0.063312419999999994;
                 } else {
-                    return -0.031332354999999999;
+                    return -0.053697135;
                 }
             } else {
-                if ((float)f[30] < (float)0.240432858) {
-                    return 0.01453687;
+                if ((float)f[21] < (float)29) {
+                    return 0.073795079999999999;
                 } else {
-                    return -0.22067817000000001;
+                    return 0.18891279999999999;
                 }
             }
         }
@@ -2989,59 +2993,63 @@ static double ffmetric_vvenc_xgb_tree_44(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_45(const double *f)
 {
-    if ((float)f[20] < (float)1.62358737) {
-        if ((float)f[28] < (float)0.219680309) {
-            if ((float)f[28] < (float)0.0294704605) {
-                if ((float)f[8] < (float)0.966666639) {
-                    return 0.095848870000000003;
+    if ((float)f[45] < (float)1159) {
+        if ((float)f[15] < (float)5.20643997) {
+            if ((float)f[29] < (float)0.197025746) {
+                if ((float)f[45] < (float)451) {
+                    return -0.117128395;
                 } else {
-                    return -0.10538;
+                    return -0.0089804919999999996;
                 }
             } else {
-                if ((float)f[23] < (float)52.25) {
-                    return -0.11828045;
+                if ((float)f[56] < (float)3) {
+                    return -0.12840435;
                 } else {
-                    return -0.60298644999999995;
+                    return -0.64960019999999996;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.25) {
-                if ((float)f[38] < (float)0.175992712) {
-                    return -1.320757;
+            if ((float)f[26] < (float)43.7000008) {
+                if ((float)f[29] < (float)0.256524682) {
+                    return 0.0153235365;
                 } else {
-                    return -0.36140220000000001;
+                    return -0.075598449999999998;
                 }
             } else {
-                if ((float)f[38] < (float)0.312282622) {
-                    return -2.6019247000000001;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.28036758000000001;
                 } else {
-                    return -0.72867084000000004;
+                    return 0.10717525;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)3.04481602) {
-            if ((float)f[20] < (float)1.75565505) {
-                if ((float)f[16] < (float)3.71730351) {
-                    return -0.036212637999999998;
+        if ((float)f[3] < (float)2.60941362) {
+            if ((float)f[14] < (float)1.64999998) {
+                if ((float)f[15] < (float)4.77229977) {
+                    return -0.20329169999999999;
                 } else {
-                    return -0.26689106000000001;
+                    return 0.00049090620000000001;
                 }
             } else {
-                if ((float)f[35] < (float)0.205020472) {
-                    return -0.020009071999999999;
+                if ((float)f[30] < (float)0.243923739) {
+                    return 0.066825024999999996;
                 } else {
-                    return 0.038904857000000001;
+                    return -0.4545245;
                 }
             }
         } else {
-            if ((float)f[39] < (float)1) {
-                return -2.9672413;
-            } else {
-                if ((float)f[38] < (float)0.417909354) {
-                    return 0.21209397999999999;
+            if ((float)f[2] < (float)43.7166672) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.19601017000000001;
                 } else {
-                    return 0.034973035999999999;
+                    return 0.092521720000000002;
+                }
+            } else {
+                if ((float)f[29] < (float)0.177169114) {
+                    return 0.25959763000000002;
+                } else {
+                    return 0.88418779999999997;
                 }
             }
         }
@@ -3050,63 +3058,59 @@ static double ffmetric_vvenc_xgb_tree_45(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_46(const double *f)
 {
-    if ((float)f[45] < (float)1092) {
-        if ((float)f[15] < (float)5.1706605) {
-            if ((float)f[29] < (float)0.216222525) {
-                if ((float)f[8] < (float)0.983333349) {
-                    return -0.0044593929999999999;
+    if ((float)f[22] < (float)48.5) {
+        if ((float)f[45] < (float)1028) {
+            if ((float)f[15] < (float)5.40018368) {
+                if ((float)f[29] < (float)0.136386022) {
+                    return -0.0044526527999999999;
                 } else {
-                    return -0.10896398;
+                    return -0.100500464;
                 }
             } else {
-                if ((float)f[21] < (float)27) {
-                    return -0.14765540999999999;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.06124102;
                 } else {
-                    return -0.65471440000000003;
+                    return 0.010683488;
                 }
             }
         } else {
-            if ((float)f[52] < (float)1) {
-                if ((float)f[15] < (float)5.50954914) {
-                    return -0.018475391000000001;
+            if ((float)f[13] < (float)2.75) {
+                if ((float)f[25] < (float)43.0666656) {
+                    return 0.058216746999999999;
                 } else {
-                    return 0.026137312999999999;
+                    return 0.20089833000000001;
                 }
             } else {
-                if ((float)f[44] < (float)0.266666681) {
-                    return 0.068685904000000006;
+                if ((float)f[5] < (float)0.283333331) {
+                    return -0.14790818;
                 } else {
-                    return 0.33073053000000002;
+                    return 0.055700745000000003;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.60811424) {
-            if ((float)f[12] < (float)101.75) {
-                if ((float)f[36] < (float)0.0721180663) {
-                    return -0.18657958999999999;
-                } else {
-                    return -0.0017116175000000001;
-                }
+        if ((float)f[3] < (float)2.23126221) {
+            if ((float)f[16] < (float)3.29830837) {
+                return 1.6617165;
             } else {
-                if ((float)f[22] < (float)27.5) {
-                    return 0.0863868;
+                if ((float)f[0] < (float)2.56236911) {
+                    return -1.3368557999999999;
                 } else {
-                    return 0.68225089999999999;
+                    return -0.48155589999999998;
                 }
             }
         } else {
-            if ((float)f[21] < (float)30) {
-                if ((float)f[53] < (float)0.25) {
-                    return 0.1195391;
+            if ((float)f[57] < (float)0.0406358615) {
+                if ((float)f[45] < (float)309) {
+                    return -0.91642710000000005;
                 } else {
-                    return 0.0098478400000000001;
+                    return -0.40011554999999999;
                 }
             } else {
-                if ((float)f[46] < (float)795.5) {
-                    return 0.19752106;
+                if ((float)f[3] < (float)3.37534261) {
+                    return -0.15235180000000001;
                 } else {
-                    return 0.69417804000000005;
+                    return -1.4432563;
                 }
             }
         }
@@ -3115,63 +3119,63 @@ static double ffmetric_vvenc_xgb_tree_46(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_47(const double *f)
 {
-    if ((float)f[45] < (float)674) {
-        if ((float)f[32] < (float)0.0309692379) {
-            if ((float)f[35] < (float)0.347852051) {
-                if ((float)f[3] < (float)2.39697313) {
-                    return -0.46591949999999999;
+    if ((float)f[20] < (float)1.52800143) {
+        if ((float)f[16] < (float)3.62726355) {
+            if ((float)f[45] < (float)290) {
+                if ((float)f[28] < (float)0.215843573) {
+                    return -0.35352919999999999;
                 } else {
-                    return -0.13434352999999999;
+                    return -1.7468758;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.10009748;
+                if ((float)f[12] < (float)1.04999995) {
+                    return -0.26350721999999999;
                 } else {
-                    return -0.054872747999999999;
+                    return -0.045471813999999999;
                 }
             }
         } else {
-            if ((float)f[23] < (float)51.75) {
-                if ((float)f[28] < (float)0.0674657002) {
-                    return 0.14127914999999999;
+            if ((float)f[10] < (float)0.216666669) {
+                if ((float)f[23] < (float)49.25) {
+                    return -0.36905512000000001;
                 } else {
-                    return -0.00026359545999999999;
+                    return -1.0879715999999999;
                 }
             } else {
-                if ((float)f[3] < (float)2.24891686) {
-                    return -1.1900767999999999;
+                if ((float)f[37] < (float)0.323128372) {
+                    return -2.5574233999999998;
                 } else {
-                    return -0.37881228;
+                    return -0.90090877000000003;
                 }
             }
         }
     } else {
-        if ((float)f[13] < (float)1.63333333) {
-            if ((float)f[29] < (float)0.195409268) {
-                if ((float)f[31] < (float)0.268665314) {
-                    return 0.075759439999999997;
+        if ((float)f[35] < (float)0.0393557623) {
+            if ((float)f[22] < (float)33.5) {
+                if ((float)f[32] < (float)0.244621679) {
+                    return -0.13698536;
                 } else {
-                    return -0.42347200000000002;
+                    return 0.021693298999999999;
                 }
             } else {
-                if ((float)f[56] < (float)3) {
-                    return -0.040741842;
+                if ((float)f[30] < (float)0.190988481) {
+                    return -0.26553853999999999;
                 } else {
-                    return -0.43182817000000001;
+                    return -0.81463569999999996;
                 }
             }
         } else {
-            if ((float)f[5] < (float)0.300000012) {
-                if ((float)f[35] < (float)0.287688911) {
-                    return -0.16642288999999999;
+            if ((float)f[28] < (float)0.247379586) {
+                if ((float)f[22] < (float)50) {
+                    return 0.014501052;
                 } else {
-                    return -0.0095679900000000002;
+                    return -0.47032020000000002;
                 }
             } else {
-                if ((float)f[38] < (float)0.817632437) {
-                    return 0.0099370459999999997;
+                if ((float)f[20] < (float)1.93912745) {
+                    return -0.45926331999999997;
                 } else {
-                    return 0.16419627000000001;
+                    return -0.034438762999999997;
                 }
             }
         }
@@ -3180,63 +3184,63 @@ static double ffmetric_vvenc_xgb_tree_47(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_48(const double *f)
 {
-    if ((float)f[12] < (float)1) {
-        if ((float)f[49] < (float)102.73333) {
-            if ((float)f[2] < (float)42.25) {
-                if ((float)f[6] < (float)0.0166666675) {
-                    return 0.78927016000000005;
+    if ((float)f[45] < (float)565) {
+        if ((float)f[9] < (float)0.983333349) {
+            if ((float)f[15] < (float)5.71551037) {
+                if ((float)f[16] < (float)3.38132095) {
+                    return 0.066880720000000005;
                 } else {
-                    return -0.022346785000000001;
+                    return -0.042104610000000001;
                 }
             } else {
-                if ((float)f[27] < (float)0.56522584) {
-                    return -0.33639148000000002;
+                if ((float)f[0] < (float)4.45101547) {
+                    return 0.021743922999999998;
                 } else {
-                    return -0.10948280000000001;
+                    return 0.079894569999999998;
                 }
             }
         } else {
-            if ((float)f[45] < (float)899) {
-                if ((float)f[13] < (float)0.75) {
-                    return -1.4900734;
+            if ((float)f[48] < (float)73.125) {
+                if ((float)f[45] < (float)61) {
+                    return 0.39191084999999998;
                 } else {
-                    return -0.23504257000000001;
+                    return -0.086539889999999994;
                 }
             } else {
-                if ((float)f[13] < (float)0.216666669) {
-                    return 0.066989586000000004;
+                if ((float)f[2] < (float)27.3500004) {
+                    return 0.54533069999999995;
                 } else {
-                    return -0.49435303000000003;
+                    return -0.45880827000000002;
                 }
             }
         }
     } else {
-        if ((float)f[30] < (float)0.217569143) {
-            if ((float)f[28] < (float)0.238741651) {
-                if ((float)f[13] < (float)2.2166667) {
-                    return 0.031094884;
+        if ((float)f[29] < (float)0.248096406) {
+            if ((float)f[13] < (float)2.4333334) {
+                if ((float)f[30] < (float)0.200758755) {
+                    return 0.041317430000000002;
                 } else {
-                    return -0.023554472;
+                    return -0.086882699999999993;
                 }
             } else {
-                if ((float)f[57] < (float)0.0837104321) {
-                    return -0.32489522999999998;
+                if ((float)f[12] < (float)7.86666679) {
+                    return -0.23574565;
                 } else {
-                    return -0.026976487;
+                    return 0.0080588350000000003;
                 }
             }
         } else {
-            if ((float)f[14] < (float)1.58333337) {
-                if ((float)f[13] < (float)0.166666672) {
-                    return -1.0772174999999999;
+            if ((float)f[9] < (float)0.616666675) {
+                if ((float)f[51] < (float)0) {
+                    return -0.20449463000000001;
                 } else {
-                    return -0.33415665999999999;
+                    return -0.043858151999999997;
                 }
             } else {
-                if ((float)f[35] < (float)0.0523640923) {
-                    return -0.17484585999999999;
+                if ((float)f[49] < (float)169.199997) {
+                    return -0.42936187999999997;
                 } else {
-                    return -0.0048323530000000002;
+                    return -0.94028789999999995;
                 }
             }
         }
@@ -3245,63 +3249,63 @@ static double ffmetric_vvenc_xgb_tree_48(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_49(const double *f)
 {
-    if ((float)f[45] < (float)937) {
-        if ((float)f[15] < (float)5.4720335) {
-            if ((float)f[29] < (float)0.23550719) {
-                if ((float)f[45] < (float)68) {
-                    return 0.28170269999999997;
+    if ((float)f[12] < (float)1.20000005) {
+        if ((float)f[5] < (float)0.0166666675) {
+            if ((float)f[15] < (float)4.43476057) {
+                if ((float)f[22] < (float)43.5) {
+                    return -0.02912932;
                 } else {
-                    return -0.039990644999999998;
+                    return -0.96350795;
                 }
             } else {
-                if ((float)f[21] < (float)19) {
-                    return -0.051704596999999998;
+                if ((float)f[43] < (float)0.0666666701) {
+                    return 0.26171136;
                 } else {
-                    return -0.51212570000000002;
+                    return 0.072133920000000004;
                 }
             }
         } else {
-            if ((float)f[22] < (float)31.5) {
-                if ((float)f[17] < (float)5.48867846) {
-                    return 0.010374138999999999;
+            if ((float)f[12] < (float)1.04999995) {
+                if ((float)f[49] < (float)101.599998) {
+                    return -0.20403524000000001;
                 } else {
-                    return 0.080913009999999994;
+                    return -0.86284159999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.31786140000000002;
+                if ((float)f[48] < (float)349.625) {
+                    return -0.053342234000000002;
                 } else {
-                    return 0.099334560000000002;
+                    return -0.82165049999999995;
                 }
             }
         }
     } else {
-        if ((float)f[13] < (float)3.11666656) {
-            if ((float)f[48] < (float)302.375) {
-                if ((float)f[21] < (float)28) {
-                    return 0.069190050000000003;
+        if ((float)f[16] < (float)3.53906894) {
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[25] < (float)26.0666676) {
+                    return 0.82447479999999995;
                 } else {
-                    return 0.16511371999999999;
+                    return 0.097324154999999996;
                 }
             } else {
-                if ((float)f[12] < (float)3.9666667) {
-                    return -0.33470620000000001;
+                if ((float)f[45] < (float)384) {
+                    return -0.20097207;
                 } else {
-                    return 0.0095123369999999992;
+                    return 0.029775449999999998;
                 }
             }
         } else {
-            if ((float)f[12] < (float)67.4666672) {
-                if ((float)f[5] < (float)0.13333334) {
-                    return -0.1914766;
+            if ((float)f[12] < (float)4.38333321) {
+                if ((float)f[48] < (float)285) {
+                    return -0.044533881999999997;
                 } else {
-                    return -0.049364083000000003;
+                    return -0.44702163;
                 }
             } else {
-                if ((float)f[21] < (float)24) {
-                    return 0.054733342999999997;
+                if ((float)f[51] < (float)1) {
+                    return 0.0089405774999999996;
                 } else {
-                    return 0.3430088;
+                    return 0.18387632000000001;
                 }
             }
         }
@@ -3310,63 +3314,63 @@ static double ffmetric_vvenc_xgb_tree_49(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_50(const double *f)
 {
-    if ((float)f[45] < (float)1127) {
-        if ((float)f[15] < (float)5.19768) {
-            if ((float)f[28] < (float)0.159983128) {
-                if ((float)f[8] < (float)0.983333349) {
-                    return 0.022161008999999999;
+    if ((float)f[20] < (float)1.69155145) {
+        if ((float)f[16] < (float)3.66232443) {
+            if ((float)f[45] < (float)384) {
+                if ((float)f[45] < (float)61) {
+                    return 0.12865151;
                 } else {
-                    return -0.088185719999999995;
+                    return -0.17756146;
                 }
             } else {
-                if ((float)f[32] < (float)0.0237494912) {
-                    return -0.33573987999999999;
+                if ((float)f[8] < (float)1) {
+                    return 0.013274947;
                 } else {
-                    return -0.045424875000000003;
+                    return -0.50959796000000002;
                 }
             }
         } else {
-            if ((float)f[22] < (float)36.5) {
-                if ((float)f[15] < (float)5.62981701) {
-                    return -0.0092313800000000008;
+            if ((float)f[45] < (float)327) {
+                if ((float)f[48] < (float)37.375) {
+                    return -0.59943619999999997;
                 } else {
-                    return 0.030375752999999998;
+                    return -1.1739086000000001;
                 }
             } else {
-                if ((float)f[44] < (float)0.266666681) {
-                    return 0.068362350000000002;
+                if ((float)f[19] < (float)2.41271448) {
+                    return -0.24603549;
                 } else {
-                    return 0.35463699999999998;
+                    return 0.42030683000000002;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.73623943) {
-            if ((float)f[12] < (float)170.416672) {
-                if ((float)f[37] < (float)0.119753607) {
-                    return -0.082840940000000002;
+        if ((float)f[16] < (float)3.26121306) {
+            if ((float)f[32] < (float)0.0268657804) {
+                if ((float)f[26] < (float)47.2999992) {
+                    return 0.024552029;
                 } else {
-                    return 0.028882314999999999;
+                    return 0.15540317000000001;
                 }
             } else {
-                if ((float)f[23] < (float)27) {
-                    return 0.10998788;
+                if ((float)f[25] < (float)26.0666676) {
+                    return 0.88732385999999996;
                 } else {
-                    return 0.55452215999999999;
+                    return 0.19565545000000001;
                 }
             }
         } else {
-            if ((float)f[37] < (float)0.0942264274) {
-                if ((float)f[21] < (float)22) {
-                    return 0.12854270000000001;
+            if ((float)f[36] < (float)0.163873747) {
+                if ((float)f[5] < (float)0.283333331) {
+                    return -0.16263248;
                 } else {
-                    return 0.74971529999999997;
+                    return 0.0054994904999999998;
                 }
             } else {
-                if ((float)f[45] < (float)1287) {
-                    return 0.09056372;
+                if ((float)f[32] < (float)0.0439124219) {
+                    return -0.0055709929999999998;
                 } else {
-                    return 0.18580727;
+                    return 0.040131338000000003;
                 }
             }
         }
@@ -3375,63 +3379,63 @@ static double ffmetric_vvenc_xgb_tree_50(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_51(const double *f)
 {
-    if ((float)f[20] < (float)1.53276658) {
-        if ((float)f[16] < (float)3.35336947) {
-            if ((float)f[13] < (float)0.283333331) {
-                if ((float)f[20] < (float)1.4861635) {
-                    return -0.33289607999999998;
+    if ((float)f[45] < (float)996) {
+        if ((float)f[12] < (float)1.14999998) {
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[52] < (float)2.5) {
+                    return 0.060531902999999998;
                 } else {
-                    return -0.097761459999999994;
+                    return -0.41481256;
                 }
             } else {
-                if ((float)f[5] < (float)0.0500000007) {
-                    return 0.076407719999999998;
+                if ((float)f[49] < (float)26.9333324) {
+                    return -0.12152217999999999;
                 } else {
-                    return -0.70115329999999998;
+                    return -0.47317648000000001;
                 }
             }
         } else {
-            if ((float)f[45] < (float)289) {
-                if ((float)f[47] < (float)175.5) {
-                    return -0.74084609999999995;
+            if ((float)f[16] < (float)3.48481131) {
+                if ((float)f[19] < (float)1.61079895) {
+                    return -0.049994190000000001;
                 } else {
-                    return -2.0438247;
+                    return 0.069834045999999997;
                 }
             } else {
-                if ((float)f[16] < (float)3.84931445) {
-                    return -0.22739280000000001;
+                if ((float)f[20] < (float)1.75443304) {
+                    return -0.12602816999999999;
                 } else {
-                    return -0.74650879999999997;
+                    return -0.0032349937;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.89061403) {
-            if ((float)f[20] < (float)1.75565505) {
-                if ((float)f[16] < (float)3.67237902) {
-                    return -0.059237983000000001;
+        if ((float)f[13] < (float)2.75) {
+            if ((float)f[21] < (float)30) {
+                if ((float)f[20] < (float)1.91514027) {
+                    return -0.031173401999999999;
                 } else {
-                    return -0.27043483000000001;
+                    return 0.057814952000000003;
                 }
             } else {
-                if ((float)f[36] < (float)0.0918377861) {
-                    return -0.064167929999999998;
+                if ((float)f[30] < (float)0.195486128) {
+                    return 0.17142926;
                 } else {
-                    return 0.011073866;
+                    return -0.52820860000000003;
                 }
             }
         } else {
-            if ((float)f[8] < (float)0.0500000007) {
-                if ((float)f[39] < (float)1) {
-                    return -2.7475770000000002;
+            if ((float)f[5] < (float)0.150000006) {
+                if ((float)f[1] < (float)0.935782731) {
+                    return -1.1995939;
                 } else {
-                    return 0.11765939;
+                    return -0.17209399;
                 }
             } else {
-                if ((float)f[8] < (float)0.366666675) {
-                    return -0.97476434999999995;
+                if ((float)f[12] < (float)122.300003) {
+                    return -0.01147253;
                 } else {
-                    return -0.01524151;
+                    return 0.10401398000000001;
                 }
             }
         }
@@ -3440,63 +3444,63 @@ static double ffmetric_vvenc_xgb_tree_51(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_52(const double *f)
 {
-    if ((float)f[45] < (float)674) {
-        if ((float)f[9] < (float)1) {
-            if ((float)f[15] < (float)5.72050142) {
-                if ((float)f[45] < (float)68) {
-                    return 0.20025592;
+    if ((float)f[31] < (float)0.277372658) {
+        if ((float)f[8] < (float)0.0166666675) {
+            if ((float)f[3] < (float)2.45242882) {
+                if ((float)f[15] < (float)5.6353569) {
+                    return -0.039167;
                 } else {
-                    return -0.028217104999999999;
+                    return 0.069993235000000001;
                 }
             } else {
-                if ((float)f[21] < (float)19) {
-                    return 0.019101908000000001;
+                if ((float)f[38] < (float)0.760275841) {
+                    return 0.060871954999999998;
                 } else {
-                    return 0.104601495;
+                    return 0.15594357;
                 }
             }
         } else {
-            if ((float)f[48] < (float)109.25) {
-                if ((float)f[20] < (float)1.71588326) {
-                    return -0.12028071999999999;
+            if ((float)f[32] < (float)0.0217549615) {
+                if ((float)f[3] < (float)2.36834121) {
+                    return -0.32310766000000002;
                 } else {
-                    return 0.0035300849;
+                    return -0.034480110000000001;
                 }
             } else {
-                if ((float)f[12] < (float)13.0666666) {
-                    return -0.48119125000000001;
+                if ((float)f[35] < (float)0.277695864) {
+                    return -0.013213299;
                 } else {
-                    return 0.2860029;
+                    return 0.051396249999999997;
                 }
             }
         }
     } else {
-        if ((float)f[13] < (float)1.63333333) {
-            if ((float)f[48] < (float)223.25) {
-                if ((float)f[32] < (float)0.0178735163) {
-                    return 0.0082064519999999995;
+        if ((float)f[2] < (float)34.2166672) {
+            if ((float)f[1] < (float)1.18903053) {
+                if ((float)f[27] < (float)0.0411220677) {
+                    return -0.063384789999999996;
                 } else {
-                    return 0.11369028;
+                    return -0.34421112999999998;
                 }
             } else {
-                if ((float)f[14] < (float)1.38333333) {
-                    return -0.34491873000000001;
+                if ((float)f[0] < (float)2.30210567) {
+                    return 0.95241469999999995;
                 } else {
-                    return 0.0028070740000000001;
+                    return 0.21096285000000001;
                 }
             }
         } else {
-            if ((float)f[12] < (float)5.83333349) {
-                if ((float)f[28] < (float)0.0651226193) {
-                    return 0.14613459000000001;
+            if ((float)f[5] < (float)0.433333337) {
+                if ((float)f[34] < (float)0.290932834) {
+                    return -0.69282644999999998;
                 } else {
-                    return -0.26016545000000002;
+                    return -1.7203652;
                 }
             } else {
-                if ((float)f[12] < (float)219.866669) {
-                    return -0.017666959999999999;
+                if ((float)f[14] < (float)1.91666663) {
+                    return -0.42489772999999997;
                 } else {
-                    return 0.10768773;
+                    return 0.28533646000000001;
                 }
             }
         }
@@ -3505,63 +3509,63 @@ static double ffmetric_vvenc_xgb_tree_52(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_53(const double *f)
 {
-    if ((float)f[8] < (float)0.0166666675) {
-        if ((float)f[29] < (float)0.216222525) {
-            if ((float)f[38] < (float)1.11962306) {
-                if ((float)f[51] < (float)1) {
-                    return 0.019882529999999999;
+    if ((float)f[22] < (float)47.5) {
+        if ((float)f[8] < (float)0.966666639) {
+            if ((float)f[28] < (float)0.0559451431) {
+                if ((float)f[36] < (float)0.342549115) {
+                    return 0.16560891;
                 } else {
-                    return 0.16182998000000001;
+                    return 0.065197653999999994;
                 }
             } else {
-                if ((float)f[44] < (float)0.200000003) {
-                    return -0.041625056000000001;
+                if ((float)f[20] < (float)1.72387111) {
+                    return -0.10822362000000001;
                 } else {
-                    return 0.30915934;
+                    return 0.014301497999999999;
                 }
             }
         } else {
-            if ((float)f[56] < (float)2.79999995) {
-                if ((float)f[14] < (float)2.66666675) {
-                    return -0.21171767999999999;
+            if ((float)f[12] < (float)2.5333333) {
+                if ((float)f[31] < (float)0.167022735) {
+                    return -0.065765716000000002;
                 } else {
-                    return 0.023697395;
+                    return -0.51613503999999999;
                 }
             } else {
-                if ((float)f[36] < (float)0.421739906) {
-                    return -0.95164199999999999;
+                if ((float)f[8] < (float)1) {
+                    return -0.0019062988999999999;
                 } else {
-                    return -0.20040642;
+                    return -0.18158326999999999;
                 }
             }
         }
     } else {
-        if ((float)f[52] < (float)1.5) {
-            if ((float)f[23] < (float)48.25) {
-                if ((float)f[3] < (float)2.81561422) {
-                    return -0.0068341890000000001;
+        if ((float)f[57] < (float)0.0392977037) {
+            if ((float)f[26] < (float)57.6333351) {
+                if ((float)f[37] < (float)0.247628689) {
+                    return -0.72255769999999997;
                 } else {
-                    return 0.047395437999999998;
+                    return 0.010239438;
                 }
             } else {
-                if ((float)f[14] < (float)0.13333334) {
-                    return 0.019399108000000002;
+                if ((float)f[15] < (float)4.41742182) {
+                    return -1.3061450999999999;
                 } else {
-                    return -0.23878458;
+                    return -0.60207575999999996;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.59050846) {
-                if ((float)f[12] < (float)5.94999981) {
-                    return -0.35193427999999999;
+            if ((float)f[48] < (float)34.375) {
+                if ((float)f[14] < (float)0.116666667) {
+                    return 0.049505852000000003;
                 } else {
-                    return 0.024133813;
+                    return -0.15021054;
                 }
             } else {
-                if ((float)f[31] < (float)0.13298735) {
-                    return -0.015869637999999998;
+                if ((float)f[14] < (float)1.75) {
+                    return -0.49359389999999997;
                 } else {
-                    return -0.51570199999999999;
+                    return 0.82738560000000005;
                 }
             }
         }
@@ -3570,63 +3574,63 @@ static double ffmetric_vvenc_xgb_tree_53(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_54(const double *f)
 {
-    if ((float)f[31] < (float)0.27817741) {
-        if ((float)f[20] < (float)1.53276658) {
-            if ((float)f[28] < (float)0.205040336) {
-                if ((float)f[13] < (float)0.283333331) {
-                    return -0.17222607000000001;
+    if ((float)f[45] < (float)1206) {
+        if ((float)f[35] < (float)0.0483578704) {
+            if ((float)f[22] < (float)32) {
+                if ((float)f[52] < (float)1) {
+                    return -0.038833479999999997;
                 } else {
-                    return 0.047061989999999998;
+                    return 0.52025900000000003;
                 }
             } else {
-                if ((float)f[36] < (float)0.389234245) {
-                    return -1.7586107;
+                if ((float)f[30] < (float)0.190091908) {
+                    return -0.19466546000000001;
                 } else {
-                    return -0.51779264000000003;
+                    return -0.56493424999999997;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.0838804916) {
-                if ((float)f[16] < (float)2.76590538) {
-                    return 0.16217624;
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[16] < (float)3.13807011) {
+                    return 0.090119279999999996;
                 } else {
-                    return 0.036871782999999998;
+                    return 0.0052096453000000003;
                 }
             } else {
-                if ((float)f[20] < (float)1.87390828) {
-                    return -0.095658580000000007;
+                if ((float)f[6] < (float)0.0333333351) {
+                    return -0.071973679999999998;
                 } else {
-                    return 0.0044604526000000004;
+                    return -0.0069717835000000002;
                 }
             }
         }
     } else {
-        if ((float)f[14] < (float)1.86666667) {
-            if ((float)f[13] < (float)3.58333325) {
-                if ((float)f[34] < (float)0.00687933806) {
-                    return -0.25171717999999998;
+        if ((float)f[21] < (float)29) {
+            if ((float)f[54] < (float)1.25) {
+                if ((float)f[49] < (float)173.666672) {
+                    return 0.099137939999999994;
                 } else {
-                    return -0.89619314999999999;
+                    return 0.012385772;
                 }
             } else {
-                if ((float)f[38] < (float)0.705844223) {
-                    return -0.45651039999999998;
+                if ((float)f[25] < (float)39.5333328) {
+                    return -0.2808175;
                 } else {
-                    return 0.25933286999999999;
+                    return -0.022879937999999999;
                 }
             }
         } else {
-            if ((float)f[14] < (float)3.2166667) {
-                if ((float)f[37] < (float)0.0581227317) {
-                    return 0.58193636000000004;
+            if ((float)f[12] < (float)40.5833321) {
+                if ((float)f[13] < (float)1.75) {
+                    return 0.23443794000000001;
                 } else {
-                    return -0.077608040000000003;
+                    return 0.017560705999999999;
                 }
             } else {
-                if ((float)f[38] < (float)0.421223879) {
-                    return -0.25812750000000001;
+                if ((float)f[31] < (float)0.25691551) {
+                    return 0.79403590000000002;
                 } else {
-                    return -0.58318550000000002;
+                    return -0.36326491999999999;
                 }
             }
         }
@@ -3635,63 +3639,63 @@ static double ffmetric_vvenc_xgb_tree_54(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_55(const double *f)
 {
-    if ((float)f[23] < (float)52.25) {
-        if ((float)f[35] < (float)0.0423385464) {
-            if ((float)f[5] < (float)1) {
-                if ((float)f[50] < (float)415.766663) {
-                    return -0.15857167999999999;
+    if ((float)f[45] < (float)555) {
+        if ((float)f[45] < (float)61) {
+            if ((float)f[53] < (float)0.5) {
+                if ((float)f[35] < (float)1.01968992) {
+                    return -0.00014190203999999999;
                 } else {
-                    return -0.50063723000000004;
+                    return 0.91706496000000004;
                 }
             } else {
-                if ((float)f[55] < (float)0.466666669) {
-                    return 0.015229279;
+                if ((float)f[0] < (float)2.17332625) {
+                    return 0.15069297000000001;
                 } else {
-                    return 0.32594055;
+                    return 0.41768557000000001;
                 }
             }
         } else {
-            if ((float)f[45] < (float)636) {
-                if ((float)f[32] < (float)0.0309692379) {
-                    return -0.062412059999999998;
+            if ((float)f[23] < (float)28.25) {
+                if ((float)f[52] < (float)1) {
+                    return -0.002982916;
                 } else {
-                    return 0.0081702240000000002;
+                    return 0.41409965999999998;
                 }
             } else {
-                if ((float)f[13] < (float)1.88333333) {
-                    return 0.042180549999999997;
+                if ((float)f[30] < (float)0.160459727) {
+                    return -0.062108357000000003;
                 } else {
-                    return -0.016584324000000001;
+                    return -0.37191054000000001;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)289) {
-            if ((float)f[3] < (float)3.01573086) {
-                if ((float)f[12] < (float)2.25) {
-                    return -1.2568067000000001;
+        if ((float)f[29] < (float)0.233378246) {
+            if ((float)f[13] < (float)2.58333325) {
+                if ((float)f[32] < (float)0.0183560196) {
+                    return -0.010286539000000001;
                 } else {
-                    return -0.45062542;
+                    return 0.050667643999999998;
                 }
             } else {
-                if ((float)f[0] < (float)2.32660627) {
-                    return -0.37390889999999999;
+                if ((float)f[12] < (float)5.4666667) {
+                    return -0.26434639999999998;
                 } else {
-                    return 0.55097496999999995;
+                    return -0.0045120357999999996;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.24306846) {
-                if ((float)f[16] < (float)3.922019) {
-                    return -1.3350255;
+            if ((float)f[56] < (float)0.233333334) {
+                if ((float)f[57] < (float)0.125229865) {
+                    return -0.14145468;
                 } else {
-                    return -0.59411305000000003;
+                    return -0.020291132999999999;
                 }
             } else {
-                if ((float)f[46] < (float)275.5) {
-                    return -0.24635937999999999;
+                if ((float)f[49] < (float)209.800003) {
+                    return -0.28860363;
                 } else {
-                    return 0.24580894;
+                    return -0.75162876000000001;
                 }
             }
         }
@@ -3700,63 +3704,63 @@ static double ffmetric_vvenc_xgb_tree_55(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_56(const double *f)
 {
-    if ((float)f[30] < (float)0.217569143) {
-        if ((float)f[45] < (float)552) {
-            if ((float)f[45] < (float)68) {
-                if ((float)f[53] < (float)1) {
-                    return 0.0043403646000000004;
+    if ((float)f[28] < (float)0.285620391) {
+        if ((float)f[30] < (float)0.217428491) {
+            if ((float)f[20] < (float)1.57221746) {
+                if ((float)f[28] < (float)0.050733801) {
+                    return -0.018360771000000001;
                 } else {
-                    return 0.33081253999999999;
+                    return -0.17156088;
                 }
             } else {
-                if ((float)f[21] < (float)30) {
-                    return -0.0057743867000000001;
+                if ((float)f[16] < (float)3.15912008) {
+                    return 0.088150580000000006;
                 } else {
-                    return -0.10456399;
+                    return 0.0052483495999999996;
                 }
             }
         } else {
-            if ((float)f[13] < (float)1.63333333) {
-                if ((float)f[29] < (float)0.187562644) {
-                    return 0.048005550000000001;
+            if ((float)f[51] < (float)0) {
+                if ((float)f[3] < (float)2.47764015) {
+                    return -0.30207032;
                 } else {
-                    return -0.035995880000000001;
+                    return 0.080422370000000007;
                 }
             } else {
-                if ((float)f[12] < (float)5.83333349) {
-                    return -0.19505921000000001;
+                if ((float)f[21] < (float)35) {
+                    return -0.011298361;
                 } else {
-                    return 0.0056496406999999998;
+                    return -0.45238590000000001;
                 }
             }
         }
     } else {
-        if ((float)f[5] < (float)0.13333334) {
-            if ((float)f[35] < (float)0.0957683027) {
-                if ((float)f[55] < (float)-0.866666675) {
-                    return 0.44188195000000002;
+        if ((float)f[12] < (float)9.98333359) {
+            if ((float)f[49] < (float)182.866669) {
+                if ((float)f[20] < (float)1.95561898) {
+                    return -0.42996308;
                 } else {
-                    return -0.34292184999999997;
+                    return -0.15320877999999999;
                 }
             } else {
-                if ((float)f[46] < (float)136) {
-                    return -1.6594622000000001;
+                if ((float)f[56] < (float)-0.5) {
+                    return -0.42211514999999999;
                 } else {
-                    return -0.75792899999999996;
+                    return -1.51217;
                 }
             }
         } else {
-            if ((float)f[50] < (float)545.133362) {
-                if ((float)f[11] < (float)293.200012) {
-                    return 0.020715078000000001;
+            if ((float)f[15] < (float)5.56366634) {
+                if ((float)f[3] < (float)2.33155704) {
+                    return -0.30190687999999999;
                 } else {
-                    return -0.082586339999999994;
+                    return -0.087732515999999997;
                 }
             } else {
-                if ((float)f[34] < (float)0.111502357) {
-                    return -0.52103250000000001;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.18938568;
                 } else {
-                    return 0.115479425;
+                    return -0.030758364;
                 }
             }
         }
@@ -3765,63 +3769,63 @@ static double ffmetric_vvenc_xgb_tree_56(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_57(const double *f)
 {
-    if ((float)f[36] < (float)0.0918377861) {
-        if ((float)f[5] < (float)0.433333337) {
-            if ((float)f[3] < (float)2.07725096) {
-                if ((float)f[14] < (float)1.11666667) {
-                    return -1.4950194000000001;
+    if ((float)f[31] < (float)0.277372658) {
+        if ((float)f[45] < (float)1197) {
+            if ((float)f[12] < (float)1.14999998) {
+                if ((float)f[5] < (float)0.0166666675) {
+                    return 0.049327426000000001;
                 } else {
-                    return -0.40128192000000001;
+                    return -0.11716988;
                 }
             } else {
-                if ((float)f[0] < (float)2.10125208) {
-                    return 0.72455614999999995;
+                if ((float)f[16] < (float)3.69714689) {
+                    return 0.039575635999999997;
                 } else {
-                    return -0.15934530999999999;
+                    return -0.0064034180000000001;
                 }
             }
         } else {
-            if ((float)f[32] < (float)0.314962983) {
-                if ((float)f[11] < (float)697.383362) {
-                    return -0.022986232999999998;
+            if ((float)f[21] < (float)30) {
+                if ((float)f[15] < (float)4.59832001) {
+                    return -0.097741819999999993;
                 } else {
-                    return -0.29656067000000003;
+                    return 0.048708880000000003;
                 }
             } else {
-                if ((float)f[38] < (float)0.329122335) {
-                    return 0.034266807000000003;
+                if ((float)f[3] < (float)1.72543287) {
+                    return -2.1071787;
                 } else {
-                    return 0.34855193000000001;
+                    return 0.16540273999999999;
                 }
             }
         }
     } else {
-        if ((float)f[32] < (float)0.022038728) {
-            if ((float)f[35] < (float)0.53367728) {
-                if ((float)f[3] < (float)2.72853708) {
-                    return -0.14699767999999999;
+        if ((float)f[23] < (float)32.25) {
+            if ((float)f[1] < (float)1.40780878) {
+                if ((float)f[0] < (float)4.0502224) {
+                    return -0.33656979999999997;
                 } else {
-                    return -0.029953877;
+                    return -0.091107439999999998;
                 }
             } else {
-                if ((float)f[38] < (float)0.881405473) {
-                    return 0.00058308060000000002;
+                if ((float)f[9] < (float)-0.233333334) {
+                    return 0.29029762999999997;
                 } else {
-                    return 0.14004127999999999;
+                    return 0.83173770000000002;
                 }
             }
         } else {
-            if ((float)f[13] < (float)1.31666672) {
-                if ((float)f[29] < (float)0.185047507) {
-                    return 0.07217266;
+            if ((float)f[12] < (float)14.083333) {
+                if ((float)f[50] < (float)165.96666) {
+                    return -0.85315260000000004;
                 } else {
-                    return -0.0094037159999999995;
+                    return -0.41997035999999999;
                 }
             } else {
-                if ((float)f[12] < (float)8.83333302) {
-                    return -0.12826712000000001;
+                if ((float)f[3] < (float)1.60955834) {
+                    return -0.71108959999999999;
                 } else {
-                    return 0.014911010000000001;
+                    return 0.072551980000000002;
                 }
             }
         }
@@ -3830,59 +3834,63 @@ static double ffmetric_vvenc_xgb_tree_57(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_58(const double *f)
 {
-    if ((float)f[12] < (float)1.04999995) {
-        if ((float)f[31] < (float)0.227207273) {
-            if ((float)f[49] < (float)102.73333) {
-                if ((float)f[32] < (float)0.266143322) {
-                    return -0.082218369999999999;
+    if ((float)f[56] < (float)3.0333333) {
+        if ((float)f[36] < (float)0.0736925676) {
+            if ((float)f[27] < (float)0.0681692138) {
+                if ((float)f[3] < (float)2.44510341) {
+                    return 0.013907166;
                 } else {
-                    return 0.64976597000000003;
+                    return 0.58546759999999998;
                 }
             } else {
-                if ((float)f[53] < (float)0.25) {
-                    return 0.31506385999999997;
+                if ((float)f[31] < (float)0.238324746) {
+                    return -0.11876198;
                 } else {
-                    return -0.99355983999999997;
+                    return -0.41381945999999997;
                 }
             }
         } else {
-            if ((float)f[1] < (float)0.587828755) {
-                return 0.093243220000000002;
-            } else {
-                if ((float)f[16] < (float)3.9423883) {
-                    return -0.94955750000000005;
+            if ((float)f[32] < (float)0.0212886371) {
+                if ((float)f[47] < (float)312.5) {
+                    return -0.010759658;
                 } else {
-                    return -2.1948124999999998;
+                    return -0.15650517;
+                }
+            } else {
+                if ((float)f[13] < (float)2.16666675) {
+                    return 0.028419798;
+                } else {
+                    return -0.026474226;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.95784879) {
-            if ((float)f[20] < (float)1.75565505) {
-                if ((float)f[47] < (float)109.5) {
-                    return -0.056207526000000001;
+        if ((float)f[3] < (float)2.21983862) {
+            if ((float)f[38] < (float)0.957621932) {
+                if ((float)f[30] < (float)0.219419524) {
+                    return 0.57541465999999997;
                 } else {
-                    return -0.25613466000000001;
+                    return -0.093578339999999996;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.044438449999999997;
+                if ((float)f[8] < (float)0.983333349) {
+                    return 1.8809476999999999;
                 } else {
-                    return -0.0053092013;
+                    return 0.78619117000000005;
                 }
             }
         } else {
-            if ((float)f[8] < (float)0.0500000007) {
-                if ((float)f[32] < (float)0.331468612) {
-                    return 0.11578101;
+            if ((float)f[29] < (float)0.173720062) {
+                if ((float)f[55] < (float)3.86666656) {
+                    return 0.29004812000000002;
                 } else {
-                    return -0.51573426;
+                    return -0.476192;
                 }
             } else {
-                if ((float)f[45] < (float)395) {
-                    return -0.20785110000000001;
+                if ((float)f[12] < (float)74.8833313) {
+                    return 0.46659777000000002;
                 } else {
-                    return 0.017770983000000001;
+                    return 1.0203769;
                 }
             }
         }
@@ -3891,63 +3899,63 @@ static double ffmetric_vvenc_xgb_tree_58(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_59(const double *f)
 {
-    if ((float)f[36] < (float)0.0721180663) {
-        if ((float)f[5] < (float)1) {
-            if ((float)f[50] < (float)423.666656) {
-                if ((float)f[14] < (float)1.64999998) {
-                    return -0.32974046000000001;
+    if ((float)f[28] < (float)0.228817239) {
+        if ((float)f[30] < (float)0.214053944) {
+            if ((float)f[13] < (float)2.58333325) {
+                if ((float)f[45] < (float)633) {
+                    return -0.0079200985000000002;
                 } else {
-                    return -0.042247653000000003;
+                    return 0.039775326999999999;
                 }
             } else {
-                if ((float)f[32] < (float)0.331468612) {
-                    return -0.4676574;
+                if ((float)f[5] < (float)0.150000006) {
+                    return -0.14474092;
                 } else {
-                    return 0.037655022000000003;
+                    return 0.0074192694999999998;
                 }
             }
         } else {
-            if ((float)f[32] < (float)0.358248413) {
-                if ((float)f[55] < (float)0.466666669) {
-                    return -0.032468445999999998;
+            if ((float)f[21] < (float)27) {
+                if ((float)f[52] < (float)0) {
+                    return -0.11394004000000001;
                 } else {
-                    return 0.34608053999999999;
+                    return 0.0076381909999999999;
                 }
             } else {
-                if ((float)f[2] < (float)34.75) {
-                    return 0.10624202000000001;
+                if ((float)f[12] < (float)10.1833334) {
+                    return -0.56323354999999997;
                 } else {
-                    return -0.21798432000000001;
+                    return 0.28025684000000001;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)1227) {
-            if ((float)f[28] < (float)0.107489884) {
-                if ((float)f[20] < (float)1.67465127) {
-                    return -0.024441417;
+        if ((float)f[20] < (float)2.16779518) {
+            if ((float)f[36] < (float)0.717030466) {
+                if ((float)f[9] < (float)2.5666666) {
+                    return -0.26301274000000002;
                 } else {
-                    return 0.050544110000000003;
+                    return -0.72560449999999999;
                 }
             } else {
-                if ((float)f[20] < (float)1.87390828) {
-                    return -0.12109979;
+                if ((float)f[31] < (float)0.0228672475) {
+                    return -0.16380006;
                 } else {
-                    return -0.0013104001;
+                    return 0.19095709999999999;
                 }
             }
         } else {
-            if ((float)f[21] < (float)32) {
-                if ((float)f[14] < (float)2.58333325) {
-                    return 0.024536428999999998;
+            if ((float)f[49] < (float)253.800003) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.08476504;
                 } else {
-                    return 0.102868535;
+                    return -0.014914589000000001;
                 }
             } else {
-                if ((float)f[50] < (float)20.2333336) {
-                    return 0.18021439;
+                if ((float)f[56] < (float)1) {
+                    return -0.09804802;
                 } else {
-                    return 0.66557639999999996;
+                    return -0.92978126000000005;
                 }
             }
         }
@@ -3956,63 +3964,63 @@ static double ffmetric_vvenc_xgb_tree_59(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_60(const double *f)
 {
-    if ((float)f[23] < (float)52.25) {
-        if ((float)f[29] < (float)0.251766056) {
-            if ((float)f[8] < (float)0.0166666675) {
-                if ((float)f[38] < (float)1.01627147) {
-                    return 0.017954596999999999;
+    if ((float)f[20] < (float)1.69155145) {
+        if ((float)f[16] < (float)3.71996474) {
+            if ((float)f[45] < (float)309) {
+                if ((float)f[45] < (float)61) {
+                    return 0.109015025;
                 } else {
-                    return 0.16290942999999999;
+                    return -0.25408235000000001;
                 }
             } else {
-                if ((float)f[52] < (float)2) {
-                    return 0.0013356901000000001;
+                if ((float)f[8] < (float)1) {
+                    return 0.00072171433999999998;
                 } else {
-                    return -0.076747019999999999;
+                    return -0.4556481;
                 }
             }
         } else {
-            if ((float)f[57] < (float)0.122522987) {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return -0.56943410000000005;
+            if ((float)f[45] < (float)421) {
+                if ((float)f[47] < (float)41.75) {
+                    return -0.14340517999999999;
                 } else {
-                    return -0.043701965000000002;
+                    return -0.60692626000000005;
                 }
             } else {
-                if ((float)f[16] < (float)5.49217463) {
-                    return -0.10923289999999999;
+                if ((float)f[19] < (float)2.41271448) {
+                    return -0.19731860000000001;
                 } else {
-                    return 0.021592539000000001;
+                    return 0.4108214;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)296) {
-            if ((float)f[3] < (float)3.04481602) {
-                if ((float)f[37] < (float)0.276384503) {
-                    return -1.1859978;
+        if ((float)f[3] < (float)2.74834299) {
+            if ((float)f[12] < (float)5.23333311) {
+                if ((float)f[13] < (float)1.45000005) {
+                    return -0.036628479999999998;
                 } else {
-                    return -0.57236339999999997;
+                    return -0.22713164999999999;
                 }
             } else {
-                if ((float)f[34] < (float)0.469959885) {
-                    return 0.43021621999999998;
+                if ((float)f[51] < (float)1) {
+                    return 0.0033784125000000001;
                 } else {
-                    return -0.44528679999999998;
+                    return 0.211369;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.25863075) {
-                if ((float)f[57] < (float)0.046845682) {
-                    return -1.2720587000000001;
+            if ((float)f[0] < (float)2.37953758) {
+                if ((float)f[13] < (float)2.58333325) {
+                    return 0.17997903000000001;
                 } else {
-                    return -0.26862675000000003;
+                    return -0.071488200000000002;
                 }
             } else {
-                if ((float)f[29] < (float)0.17435047) {
-                    return -0.13180059999999999;
+                if ((float)f[15] < (float)4.083395) {
+                    return -0.36311752000000003;
                 } else {
-                    return 1.098263;
+                    return 0.036179999999999997;
                 }
             }
         }
@@ -4021,63 +4029,63 @@ static double ffmetric_vvenc_xgb_tree_60(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_61(const double *f)
 {
-    if ((float)f[28] < (float)0.0204816442) {
-        if ((float)f[36] < (float)0.349375427) {
-            if ((float)f[36] < (float)0.124374412) {
-                if ((float)f[2] < (float)48.7000008) {
-                    return 0.31074344999999998;
+    if ((float)f[22] < (float)50.5) {
+        if ((float)f[8] < (float)1) {
+            if ((float)f[28] < (float)0.274089694) {
+                if ((float)f[35] < (float)0.195936531) {
+                    return -0.014251764;
                 } else {
-                    return 0.90988570000000002;
+                    return 0.016866200000000001;
                 }
             } else {
-                if ((float)f[24] < (float)49.5) {
-                    return 0.21850994000000001;
+                if ((float)f[20] < (float)1.89930379) {
+                    return -0.37863546999999997;
                 } else {
-                    return 0.018829104999999999;
+                    return -0.056021112999999997;
                 }
             }
         } else {
-            if ((float)f[34] < (float)0.670657992) {
-                if ((float)f[7] < (float)0.0166666675) {
-                    return -0.0092943525000000003;
+            if ((float)f[5] < (float)0.100000001) {
+                if ((float)f[29] < (float)0.174599513) {
+                    return -0.35035482000000001;
                 } else {
-                    return 0.11003979;
+                    return -2.5678797000000002;
                 }
             } else {
-                if ((float)f[45] < (float)552) {
-                    return 0.4205776;
+                if ((float)f[35] < (float)0.0463290997) {
+                    return -0.80735159999999995;
                 } else {
-                    return 0.0076254154999999997;
+                    return -0.020315122000000001;
                 }
             }
         }
     } else {
-        if ((float)f[20] < (float)1.72209251) {
-            if ((float)f[45] < (float)324) {
-                if ((float)f[17] < (float)3.19062519) {
-                    return -0.19333396999999999;
+        if ((float)f[38] < (float)0.304538965) {
+            if ((float)f[23] < (float)54.75) {
+                if ((float)f[46] < (float)458) {
+                    return -0.76987874999999995;
                 } else {
-                    return -0.97743522999999999;
+                    return 1.0054373999999999;
                 }
             } else {
-                if ((float)f[16] < (float)3.80563474) {
-                    return -0.020927712000000001;
+                if ((float)f[1] < (float)7.06608677) {
+                    return -1.4966396;
                 } else {
-                    return -0.18887986000000001;
+                    return -0.20231667;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.82897639) {
-                if ((float)f[14] < (float)1.64999998) {
-                    return -0.030618975;
+            if ((float)f[3] < (float)2.20169425) {
+                if ((float)f[12] < (float)1.0333333) {
+                    return -0.30983060000000001;
                 } else {
-                    return 0.011578198499999999;
+                    return -1.1722433999999999;
                 }
             } else {
-                if ((float)f[32] < (float)0.40400812) {
-                    return 0.072865024;
+                if ((float)f[34] < (float)0.46732378) {
+                    return -0.18139140000000001;
                 } else {
-                    return -1.1010097000000001;
+                    return -1.6346432;
                 }
             }
         }
@@ -4086,63 +4094,59 @@ static double ffmetric_vvenc_xgb_tree_61(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_62(const double *f)
 {
-    if ((float)f[45] < (float)1155) {
-        if ((float)f[35] < (float)0.494594365) {
-            if ((float)f[32] < (float)0.0332224704) {
-                if ((float)f[28] < (float)0.0314811096) {
-                    return 0.074101620000000007;
+    if ((float)f[20] < (float)1.50894892) {
+        if ((float)f[30] < (float)0.0523618534) {
+            if ((float)f[28] < (float)0.050733801) {
+                if ((float)f[3] < (float)3.21261644) {
+                    return -0.038142151999999999;
                 } else {
-                    return -0.075746659999999993;
+                    return -0.20826170999999999;
                 }
             } else {
-                if ((float)f[30] < (float)0.132182747) {
-                    return 0.045875520000000003;
+                if ((float)f[45] < (float)220) {
+                    return -0.79555005000000001;
                 } else {
-                    return -0.015684093999999999;
+                    return -0.26193096999999999;
                 }
             }
         } else {
-            if ((float)f[38] < (float)0.748206079) {
-                if ((float)f[21] < (float)37) {
-                    return -0.0055413297;
+            if ((float)f[2] < (float)51.1833344) {
+                if ((float)f[3] < (float)2.98962426) {
+                    return 1.9333062999999999;
                 } else {
-                    return 0.10614858000000001;
+                    return 0.73469209999999996;
                 }
             } else {
-                if ((float)f[21] < (float)30) {
-                    return 0.037373789999999997;
-                } else {
-                    return 0.31034656999999999;
-                }
+                return -0.64144354999999997;
             }
         }
     } else {
-        if ((float)f[3] < (float)2.60811424) {
-            if ((float)f[14] < (float)1.64999998) {
-                if ((float)f[13] < (float)19.5) {
-                    return -0.065874639999999998;
+        if ((float)f[28] < (float)0.0961070284) {
+            if ((float)f[31] < (float)0.277372658) {
+                if ((float)f[13] < (float)0.233333334) {
+                    return 0.0084427159999999994;
                 } else {
-                    return -0.37030044000000001;
+                    return 0.058486400000000001;
                 }
             } else {
-                if ((float)f[21] < (float)32) {
-                    return 0.027925321999999999;
+                if ((float)f[10] < (float)0.533333361) {
+                    return -0.57497290000000001;
                 } else {
-                    return 0.34651612999999998;
+                    return -0.16562566000000001;
                 }
             }
         } else {
-            if ((float)f[21] < (float)29) {
-                if ((float)f[9] < (float)2.54999995) {
-                    return 0.077682890000000004;
+            if ((float)f[20] < (float)1.86878633) {
+                if ((float)f[47] < (float)475) {
+                    return -0.081451653999999998;
                 } else {
-                    return -0.17005066999999999;
+                    return -0.82764939999999998;
                 }
             } else {
-                if ((float)f[29] < (float)0.178738683) {
-                    return 0.15652933999999999;
+                if ((float)f[36] < (float)0.09612526) {
+                    return -0.10888558;
                 } else {
-                    return 0.58871790000000002;
+                    return 0.0083163709999999995;
                 }
             }
         }
@@ -4151,63 +4155,63 @@ static double ffmetric_vvenc_xgb_tree_62(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_63(const double *f)
 {
-    if ((float)f[20] < (float)1.50017738) {
-        if ((float)f[16] < (float)3.44073129) {
-            if ((float)f[13] < (float)0.533333361) {
-                if ((float)f[45] < (float)275) {
-                    return -0.41319957000000002;
+    if ((float)f[8] < (float)0.0166666675) {
+        if ((float)f[3] < (float)2.38705301) {
+            if ((float)f[15] < (float)5.68167257) {
+                if ((float)f[15] < (float)3.84472561) {
+                    return 0.3581606;
                 } else {
-                    return -0.15304975000000001;
+                    return -0.049102015999999998;
                 }
             } else {
-                if ((float)f[30] < (float)0.0195214693) {
-                    return 0.02263807;
+                if ((float)f[38] < (float)1.17876887) {
+                    return 0.048123285000000002;
                 } else {
-                    return 0.71553149999999999;
+                    return 0.21774831;
                 }
             }
         } else {
-            if ((float)f[45] < (float)282) {
-                if ((float)f[12] < (float)1.70000005) {
-                    return -1.5427953000000001;
+            if ((float)f[36] < (float)0.78418982) {
+                if ((float)f[32] < (float)0.0608582199) {
+                    return 0.017276237;
                 } else {
-                    return -0.107176594;
+                    return 0.108464055;
                 }
             } else {
-                if ((float)f[30] < (float)0.0176941119) {
-                    return -0.64887099999999998;
+                if ((float)f[47] < (float)363) {
+                    return 0.15832181000000001;
                 } else {
-                    return 0.35799199999999998;
+                    return -0.087530634999999996;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0628685206) {
-            if ((float)f[8] < (float)0.583333313) {
-                if ((float)f[16] < (float)2.5667758) {
-                    return 0.23511857999999999;
+        if ((float)f[32] < (float)0.0224691238) {
+            if ((float)f[3] < (float)2.36834121) {
+                if ((float)f[44] < (float)0.5) {
+                    return -0.45058998;
                 } else {
-                    return 0.062656000000000003;
+                    return -0.16199205999999999;
                 }
             } else {
-                if ((float)f[13] < (float)0.349999994) {
-                    return -0.047779123999999999;
+                if ((float)f[7] < (float)0.0166666675) {
+                    return -0.061928440000000001;
                 } else {
-                    return 0.050948710000000001;
+                    return 0.0069672414;
                 }
             }
         } else {
-            if ((float)f[6] < (float)0.0333333351) {
-                if ((float)f[13] < (float)1.10000002) {
-                    return -0.023839322999999999;
+            if ((float)f[35] < (float)0.277695864) {
+                if ((float)f[9] < (float)0.983333349) {
+                    return 0.0040399655999999997;
                 } else {
-                    return -0.21834782;
+                    return -0.071621110000000002;
                 }
             } else {
-                if ((float)f[31] < (float)0.260921478) {
-                    return 0.0059486805000000002;
+                if ((float)f[20] < (float)1.52800143) {
+                    return -0.18996407000000001;
                 } else {
-                    return -0.18536401999999999;
+                    return 0.047228836000000003;
                 }
             }
         }
@@ -4216,63 +4220,63 @@ static double ffmetric_vvenc_xgb_tree_63(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_64(const double *f)
 {
-    if ((float)f[28] < (float)0.24037151) {
-        if ((float)f[36] < (float)0.150645182) {
-            if ((float)f[5] < (float)0.550000012) {
-                if ((float)f[31] < (float)0.213762879) {
-                    return -0.072332314999999994;
+    if ((float)f[45] < (float)1067) {
+        if ((float)f[15] < (float)5.44830418) {
+            if ((float)f[28] < (float)0.219255701) {
+                if ((float)f[30] < (float)0.159647435) {
+                    return 0.0039668535;
                 } else {
-                    return -0.28003410000000001;
+                    return -0.081174129999999997;
                 }
             } else {
-                if ((float)f[53] < (float)0.75) {
-                    return 0.0047519650000000004;
+                if ((float)f[56] < (float)1) {
+                    return -0.035236127999999999;
                 } else {
-                    return 0.25248882;
+                    return -0.25021212999999998;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.8815608) {
-                if ((float)f[47] < (float)347) {
-                    return -0.0095186400000000001;
+            if ((float)f[25] < (float)36.4000015) {
+                if ((float)f[16] < (float)5.56275511) {
+                    return 0.00068303890000000005;
                 } else {
-                    return -0.46018648000000001;
+                    return 0.046826359999999997;
                 }
             } else {
-                if ((float)f[21] < (float)30) {
-                    return 0.013328174;
+                if ((float)f[38] < (float)0.747513771) {
+                    return 0.028700132;
                 } else {
-                    return 0.097911230000000002;
+                    return 0.15370728;
                 }
             }
         }
     } else {
-        if ((float)f[56] < (float)1) {
-            if ((float)f[28] < (float)0.297856629) {
-                if ((float)f[35] < (float)0.259889841) {
-                    return -0.051217555999999997;
+        if ((float)f[25] < (float)44.3333321) {
+            if ((float)f[53] < (float)2.75) {
+                if ((float)f[2] < (float)40.8499985) {
+                    return 0.018875007999999999;
                 } else {
-                    return 0.015838765000000001;
+                    return 0.105052374;
                 }
             } else {
-                if ((float)f[35] < (float)0.284784168) {
-                    return -0.28113117999999998;
+                if ((float)f[5] < (float)0.0833333358) {
+                    return -0.43233368;
                 } else {
-                    return -0.078201703999999997;
+                    return -0.053369906000000002;
                 }
             }
         } else {
-            if ((float)f[48] < (float)434.75) {
-                if ((float)f[38] < (float)0.221401542) {
-                    return -0.833955;
+            if ((float)f[46] < (float)988.5) {
+                if ((float)f[13] < (float)1.25) {
+                    return 0.17099194000000001;
                 } else {
-                    return -0.16960143999999999;
+                    return 0.011017456;
                 }
             } else {
-                if ((float)f[45] < (float)1049) {
-                    return -1.7552034999999999;
+                if ((float)f[46] < (float)1257) {
+                    return 1.2946937000000001;
                 } else {
-                    return -0.30390054;
+                    return 0.31358006999999999;
                 }
             }
         }
@@ -4281,63 +4285,63 @@ static double ffmetric_vvenc_xgb_tree_64(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_65(const double *f)
 {
-    if ((float)f[35] < (float)0.354984403) {
-        if ((float)f[23] < (float)51) {
-            if ((float)f[32] < (float)0.0615159906) {
-                if ((float)f[3] < (float)2.29584503) {
-                    return -0.19872105000000001;
+    if ((float)f[45] < (float)524) {
+        if ((float)f[45] < (float)61) {
+            if ((float)f[53] < (float)1) {
+                if ((float)f[34] < (float)0.824647844) {
+                    return -0.0059035034000000002;
                 } else {
-                    return -0.023279065000000002;
+                    return 0.71998700000000004;
                 }
             } else {
-                if ((float)f[38] < (float)1.31421304) {
-                    return 0.0022758178000000001;
+                if ((float)f[19] < (float)1.75501263) {
+                    return 0.11870356999999999;
                 } else {
-                    return 0.11850621;
+                    return 0.39775628000000002;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.32427621) {
-                if ((float)f[14] < (float)1.0333333) {
-                    return -0.81771689999999997;
+            if ((float)f[57] < (float)0.0996414572) {
+                if ((float)f[48] < (float)83.25) {
+                    return -0.050031364000000002;
                 } else {
-                    return 0.19093806999999999;
+                    return -0.29252896;
                 }
             } else {
-                if ((float)f[29] < (float)0.075109452) {
-                    return -0.43664488000000001;
+                if ((float)f[52] < (float)1) {
+                    return -0.0073434049999999999;
                 } else {
-                    return -0.016768483000000001;
+                    return 0.37633175000000002;
                 }
             }
         }
     } else {
-        if ((float)f[31] < (float)0.0131432181) {
-            if ((float)f[35] < (float)0.550793409) {
-                if ((float)f[47] < (float)658.5) {
-                    return -0.077416689999999996;
+        if ((float)f[48] < (float)173.5) {
+            if ((float)f[10] < (float)0.366666675) {
+                if ((float)f[47] < (float)121.75) {
+                    return 0.027779235999999999;
                 } else {
-                    return -2.1929085000000001;
+                    return -0.063547409999999999;
                 }
             } else {
-                if ((float)f[21] < (float)31) {
-                    return -0.023450766000000001;
+                if ((float)f[21] < (float)30) {
+                    return 0.048097479999999998;
                 } else {
-                    return 0.080065004999999995;
+                    return 0.18740591000000001;
                 }
             }
         } else {
-            if ((float)f[9] < (float)2.9666667) {
-                if ((float)f[20] < (float)1.4861635) {
-                    return -0.42203321999999999;
+            if ((float)f[14] < (float)1.35000002) {
+                if ((float)f[48] < (float)368.875) {
+                    return -0.15188736;
                 } else {
-                    return 0.057876320000000002;
+                    return -0.55314739999999996;
                 }
             } else {
-                if ((float)f[18] < (float)2.65864205) {
-                    return 0.012580602;
+                if ((float)f[12] < (float)198.066666) {
+                    return -0.0092786080000000007;
                 } else {
-                    return 0.68600320000000004;
+                    return 0.07587663;
                 }
             }
         }
@@ -4346,63 +4350,63 @@ static double ffmetric_vvenc_xgb_tree_65(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_66(const double *f)
 {
-    if ((float)f[12] < (float)273.100006) {
-        if ((float)f[36] < (float)0.0918377861) {
-            if ((float)f[6] < (float)0.13333334) {
-                if ((float)f[38] < (float)0.149944842) {
-                    return 0.26796910000000002;
+    if ((float)f[45] < (float)1197) {
+        if ((float)f[12] < (float)1.08333337) {
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[15] < (float)4.3559494) {
+                    return -0.22737673;
                 } else {
-                    return -0.29356100000000002;
+                    return 0.063230954000000006;
                 }
             } else {
-                if ((float)f[50] < (float)566.400024) {
-                    return -0.015898493999999999;
+                if ((float)f[49] < (float)23.7999992) {
+                    return -0.11389717000000001;
                 } else {
-                    return -0.18839327;
+                    return -0.39345136000000003;
                 }
             }
         } else {
-            if ((float)f[13] < (float)1.75) {
-                if ((float)f[32] < (float)0.0237494912) {
-                    return -0.019242790999999999;
+            if ((float)f[48] < (float)111.375) {
+                if ((float)f[13] < (float)2.58333325) {
+                    return 0.025548828999999999;
                 } else {
-                    return 0.035331807999999999;
+                    return -0.060922999999999998;
                 }
             } else {
-                if ((float)f[12] < (float)5.01666689) {
-                    return -0.18068859000000001;
+                if ((float)f[12] < (float)5.58333349) {
+                    return -0.17112369999999999;
                 } else {
-                    return -0.0098354779999999999;
+                    return -0.0027273507000000002;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)11) {
-            if ((float)f[38] < (float)0.13687256) {
-                if ((float)f[14] < (float)4.23333311) {
-                    return -0.042235952;
+        if ((float)f[3] < (float)2.54335284) {
+            if ((float)f[32] < (float)0.076532796) {
+                if ((float)f[3] < (float)1.86553633) {
+                    return -1.7750208000000001;
                 } else {
-                    return -0.38675340000000002;
+                    return -0.093004229999999993;
                 }
             } else {
-                if ((float)f[34] < (float)0.0807669535) {
-                    return -0.0086741330000000005;
+                if ((float)f[38] < (float)1.39005601) {
+                    return 0.028644902999999999;
                 } else {
-                    return 0.097957649999999993;
+                    return 0.38434220000000002;
                 }
             }
         } else {
-            if ((float)f[23] < (float)27.75) {
-                if ((float)f[15] < (float)5.35050583) {
-                    return 0.17822985;
+            if ((float)f[21] < (float)29) {
+                if ((float)f[54] < (float)1.125) {
+                    return 0.079999275999999994;
                 } else {
-                    return 0.098890679999999995;
+                    return -0.055094626000000001;
                 }
             } else {
-                if ((float)f[19] < (float)4.33123732) {
-                    return 0.35042697;
+                if ((float)f[29] < (float)0.178932786) {
+                    return 0.13840008000000001;
                 } else {
-                    return 0.69105786000000002;
+                    return 0.62575080000000005;
                 }
             }
         }
@@ -4411,63 +4415,63 @@ static double ffmetric_vvenc_xgb_tree_66(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_67(const double *f)
 {
-    if ((float)f[45] < (float)1063) {
-        if ((float)f[35] < (float)0.494594365) {
-            if ((float)f[32] < (float)0.028254386) {
-                if ((float)f[28] < (float)0.14347294) {
-                    return -0.011813614;
+    if ((float)f[32] < (float)0.0185594801) {
+        if ((float)f[15] < (float)5.14021254) {
+            if ((float)f[28] < (float)0.169217587) {
+                if ((float)f[31] < (float)0.0313972346) {
+                    return -0.044069896999999997;
                 } else {
-                    return -0.11220015999999999;
+                    return 0.32639059999999998;
                 }
             } else {
-                if ((float)f[35] < (float)0.195603088) {
-                    return -0.023296674999999999;
+                if ((float)f[8] < (float)0.583333313) {
+                    return -0.47358151999999998;
                 } else {
-                    return 0.030576949999999999;
+                    return -0.071354429999999996;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.0226065293) {
-                if ((float)f[21] < (float)37) {
-                    return -0.026570496999999998;
+            if ((float)f[26] < (float)43.1333351) {
+                if ((float)f[15] < (float)5.37976789) {
+                    return -0.064460139999999999;
                 } else {
-                    return 0.095737569999999994;
+                    return -0.0019810017999999999;
                 }
             } else {
-                if ((float)f[22] < (float)35) {
-                    return 0.026406988999999999;
+                if ((float)f[8] < (float)0.0222222228) {
+                    return 0.14094464000000001;
                 } else {
-                    return 0.20668332;
+                    return -0.0038700935;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)33) {
-            if ((float)f[52] < (float)2) {
-                if ((float)f[15] < (float)4.2345171) {
-                    return -0.25372064;
+        if ((float)f[3] < (float)2.59394121) {
+            if ((float)f[14] < (float)1.68333328) {
+                if ((float)f[30] < (float)0.190988481) {
+                    return -0.03752109;
                 } else {
-                    return 0.028781712000000001;
+                    return -0.31491107000000002;
                 }
             } else {
-                if ((float)f[35] < (float)0.0621853806) {
-                    return -0.8913643;
+                if ((float)f[51] < (float)1) {
+                    return 0.0037854805000000001;
                 } else {
-                    return -0.21652060000000001;
+                    return 0.21673687;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.466666669) {
-                if ((float)f[36] < (float)0.267682463) {
-                    return 0.0026883860000000001;
+            if ((float)f[45] < (float)384) {
+                if ((float)f[45] < (float)61) {
+                    return 0.19533132;
                 } else {
-                    return 0.21018276999999999;
+                    return -0.11290071;
                 }
             } else {
-                if ((float)f[3] < (float)2.04359269) {
-                    return 0.18541705999999999;
+                if ((float)f[13] < (float)2.58333325) {
+                    return 0.061741064999999998;
                 } else {
-                    return 0.78572273000000004;
+                    return -0.022516152000000001;
                 }
             }
         }
@@ -4476,63 +4480,63 @@ static double ffmetric_vvenc_xgb_tree_67(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_68(const double *f)
 {
-    if ((float)f[45] < (float)68) {
-        if ((float)f[22] < (float)37.5) {
-            if ((float)f[15] < (float)3.77981281) {
-                if ((float)f[1] < (float)1.03749275) {
-                    return 0.70418846999999996;
+    if ((float)f[56] < (float)3.0333333) {
+        if ((float)f[29] < (float)0.251958013) {
+            if ((float)f[6] < (float)0.0333333351) {
+                if ((float)f[13] < (float)2.2833333) {
+                    return -0.011953617999999999;
                 } else {
-                    return -0.013033295;
+                    return -0.18388489;
                 }
             } else {
-                if ((float)f[36] < (float)0.0982110724) {
-                    return -0.21916327999999999;
+                if ((float)f[21] < (float)29) {
+                    return 0.0026116346;
                 } else {
-                    return 0.022652485999999999;
+                    return 0.070331803999999998;
                 }
             }
         } else {
-            if ((float)f[0] < (float)2.20430446) {
-                if ((float)f[39] < (float)1) {
-                    return -1.2945968999999999;
+            if ((float)f[56] < (float)1.9666667) {
+                if ((float)f[34] < (float)0.707106769) {
+                    return -0.056075104000000001;
                 } else {
-                    return 0.12444674;
+                    return 0.81633675000000006;
                 }
             } else {
-                if ((float)f[31] < (float)0.171099693) {
-                    return 0.58639735000000004;
+                if ((float)f[49] < (float)220.666672) {
+                    return -0.3027416;
                 } else {
-                    return -0.31105924000000001;
+                    return -0.89294560000000001;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)438) {
-            if ((float)f[21] < (float)32) {
-                if ((float)f[52] < (float)1) {
-                    return -0.015527087;
+        if ((float)f[38] < (float)1.00906527) {
+            if ((float)f[35] < (float)0.0367512964) {
+                if ((float)f[36] < (float)0.0517281853) {
+                    return -0.016251564;
                 } else {
-                    return 0.25634506000000001;
+                    return -0.93841695999999997;
                 }
             } else {
-                if ((float)f[45] < (float)196) {
-                    return -0.7922844;
+                if ((float)f[56] < (float)4.0666666) {
+                    return 0.2882981;
                 } else {
-                    return -0.12635708000000001;
+                    return -0.35450290000000001;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.244592905) {
-                if ((float)f[0] < (float)2.41087842) {
-                    return 0.075473299999999993;
+            if ((float)f[3] < (float)2.24262762) {
+                if ((float)f[8] < (float)0.983333349) {
+                    return 1.6834038;
                 } else {
-                    return 0.0046505579999999999;
+                    return 0.76829784999999995;
                 }
             } else {
-                if ((float)f[56] < (float)3) {
-                    return -0.089159059999999998;
+                if ((float)f[46] < (float)552.5) {
+                    return 0.29672684999999999;
                 } else {
-                    return -0.71991400000000005;
+                    return 0.75411830000000002;
                 }
             }
         }
@@ -4541,63 +4545,63 @@ static double ffmetric_vvenc_xgb_tree_68(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_69(const double *f)
 {
-    if ((float)f[56] < (float)3.0333333) {
-        if ((float)f[12] < (float)1) {
-            if ((float)f[15] < (float)3.77981281) {
-                if ((float)f[42] < (float)0.5) {
-                    return 0.10920874;
+    if ((float)f[8] < (float)0.0166666675) {
+        if ((float)f[3] < (float)2.39697313) {
+            if ((float)f[20] < (float)1.79267251) {
+                if ((float)f[35] < (float)0.0417477377) {
+                    return 1.3095009;
                 } else {
-                    return 0.86856739999999999;
+                    return -0.24880087000000001;
                 }
             } else {
-                if ((float)f[39] < (float)1) {
-                    return -2.4920499999999999;
+                if ((float)f[15] < (float)3.99418521) {
+                    return 0.36014344999999998;
                 } else {
-                    return -0.097434110000000004;
+                    return -0.0140154185;
                 }
             }
         } else {
-            if ((float)f[13] < (float)1.06666672) {
-                if ((float)f[31] < (float)0.239351466) {
-                    return 0.018260088000000001;
+            if ((float)f[38] < (float)0.760275841) {
+                if ((float)f[47] < (float)133.25) {
+                    return 0.063299164000000005;
                 } else {
-                    return -0.16925715;
+                    return -0.0032786194000000001;
                 }
             } else {
-                if ((float)f[6] < (float)0.13333334) {
-                    return -0.080216885000000002;
+                if ((float)f[29] < (float)0.211389557) {
+                    return 0.13870767000000001;
                 } else {
-                    return 0.0038704287999999998;
+                    return -0.025944182999999999;
                 }
             }
         }
     } else {
-        if ((float)f[30] < (float)0.171024382) {
-            if ((float)f[19] < (float)3.36555934) {
-                if ((float)f[35] < (float)0.205020472) {
-                    return -0.57484999999999997;
+        if ((float)f[32] < (float)0.0278256014) {
+            if ((float)f[3] < (float)2.33155704) {
+                if ((float)f[47] < (float)226.75) {
+                    return -0.089807390000000001;
                 } else {
-                    return 0.43591696000000002;
+                    return -0.29459223000000001;
                 }
             } else {
-                if ((float)f[34] < (float)0.09415932) {
-                    return 1.4591898000000001;
+                if ((float)f[13] < (float)0.0166666675) {
+                    return -0.046722649999999998;
                 } else {
-                    return 0.68422300000000003;
+                    return 0.0051638572000000001;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.162257403) {
-                if ((float)f[56] < (float)3.5333333) {
-                    return 0.18852763;
+            if ((float)f[35] < (float)0.235851198) {
+                if ((float)f[52] < (float)1) {
+                    return -0.00050524990000000002;
                 } else {
-                    return -0.90209835999999999;
+                    return -0.092370359999999999;
                 }
             } else {
-                if ((float)f[35] < (float)0.0768697932) {
-                    return -0.017958535000000001;
+                if ((float)f[24] < (float)54) {
+                    return 0.042553413999999998;
                 } else {
-                    return 0.36732872999999999;
+                    return -0.52467920000000001;
                 }
             }
         }
@@ -4606,63 +4610,63 @@ static double ffmetric_vvenc_xgb_tree_69(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_70(const double *f)
 {
-    if ((float)f[9] < (float)2.98333335) {
-        if ((float)f[12] < (float)162.050003) {
-            if ((float)f[13] < (float)2.5) {
-                if ((float)f[31] < (float)0.217120051) {
-                    return 0.0090961299999999991;
+    if ((float)f[8] < (float)1) {
+        if ((float)f[45] < (float)451) {
+            if ((float)f[45] < (float)61) {
+                if ((float)f[53] < (float)1) {
+                    return 0.0027860338000000001;
                 } else {
-                    return -0.12150583399999999;
+                    return 0.24446108999999999;
                 }
             } else {
-                if ((float)f[5] < (float)0.0500000007) {
-                    return -0.21339035000000001;
+                if ((float)f[21] < (float)31) {
+                    return -0.010382733;
                 } else {
-                    return -0.029747638999999999;
+                    return -0.10286384;
                 }
             }
         } else {
-            if ((float)f[21] < (float)22) {
-                if ((float)f[21] < (float)11) {
-                    return -0.0046178319999999997;
+            if ((float)f[0] < (float)2.34856963) {
+                if ((float)f[26] < (float)41.8666649) {
+                    return -0.0097000530000000001;
                 } else {
-                    return 0.066604844999999996;
+                    return 0.11776932;
                 }
             } else {
-                if ((float)f[38] < (float)0.523875058) {
-                    return 0.21430959999999999;
+                if ((float)f[31] < (float)0.277372658) {
+                    return 0.0044055683999999996;
                 } else {
-                    return 0.59176459999999997;
+                    return -0.22450477999999999;
                 }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.12404847) {
-            if ((float)f[12] < (float)5.3499999) {
-                if ((float)f[46] < (float)496.5) {
-                    return -0.75083909999999998;
+        if ((float)f[15] < (float)5.08886242) {
+            if ((float)f[28] < (float)0.165139258) {
+                if ((float)f[36] < (float)0.0736925676) {
+                    return -1.5405768;
                 } else {
-                    return 0.28756204000000002;
+                    return -0.33069584000000002;
                 }
             } else {
-                if ((float)f[35] < (float)0.0808769763) {
-                    return 0.060062450000000003;
+                if ((float)f[1] < (float)4.70436144) {
+                    return -2.7921486;
                 } else {
-                    return 1.1291857999999999;
+                    return -0.039190676000000001;
                 }
             }
         } else {
-            if ((float)f[38] < (float)0.366700679) {
-                if ((float)f[57] < (float)0.0475688837) {
-                    return -0.85061759999999997;
+            if ((float)f[46] < (float)800.5) {
+                if ((float)f[34] < (float)0.396294951) {
+                    return -0.035208891999999999;
                 } else {
-                    return 0.033625912000000001;
+                    return -0.37462469999999998;
                 }
             } else {
-                if ((float)f[56] < (float)3.70000005) {
-                    return 0.4401427;
+                if ((float)f[29] < (float)0.122110114) {
+                    return -0.8503501;
                 } else {
-                    return -0.077971115999999993;
+                    return -0.23127785000000001;
                 }
             }
         }
@@ -4671,63 +4675,63 @@ static double ffmetric_vvenc_xgb_tree_70(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_71(const double *f)
 {
-    if ((float)f[8] < (float)0.0166666675) {
-        if ((float)f[38] < (float)0.637578905) {
-            if ((float)f[51] < (float)1) {
-                if ((float)f[37] < (float)0.939301968) {
-                    return -0.0090254930000000008;
+    if ((float)f[22] < (float)49.5) {
+        if ((float)f[28] < (float)0.234145522) {
+            if ((float)f[36] < (float)0.0736925676) {
+                if ((float)f[32] < (float)0.232274368) {
+                    return -0.16763446000000001;
                 } else {
-                    return -0.52116006999999998;
+                    return -0.0071552480000000003;
                 }
             } else {
-                if ((float)f[3] < (float)2.77086329) {
-                    return 0.23933335;
+                if ((float)f[20] < (float)1.4973067) {
+                    return -0.13251244000000001;
                 } else {
-                    return 0.0068424469999999998;
+                    return 0.0093779169999999995;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.136312857) {
-                if ((float)f[24] < (float)38.375) {
-                    return 0.076249263999999997;
+            if ((float)f[20] < (float)1.95561898) {
+                if ((float)f[47] < (float)598.75) {
+                    return -0.2260751;
                 } else {
-                    return 0.36240696999999999;
+                    return -1.4428536999999999;
                 }
             } else {
-                if ((float)f[12] < (float)4.6833334) {
-                    return -0.1544238;
+                if ((float)f[48] < (float)531.625) {
+                    return -0.013455096;
                 } else {
-                    return 0.066170850000000003;
+                    return -0.22732136999999999;
                 }
             }
         }
     } else {
-        if ((float)f[22] < (float)50) {
-            if ((float)f[30] < (float)0.213879615) {
-                if ((float)f[56] < (float)3.0333333) {
-                    return -0.0042005380000000002;
+        if ((float)f[45] < (float)290) {
+            if ((float)f[14] < (float)0.116666667) {
+                if ((float)f[23] < (float)54.5) {
+                    return 0.1333773;
                 } else {
-                    return 0.43468109999999999;
+                    return -1.0075133999999999;
                 }
             } else {
-                if ((float)f[18] < (float)3.79303503) {
-                    return -0.51922610000000002;
+                if ((float)f[8] < (float)0.0166666675) {
+                    return -0.33070665999999999;
                 } else {
-                    return -0.056978729999999998;
+                    return -0.89686613999999998;
                 }
             }
         } else {
-            if ((float)f[0] < (float)2.46500182) {
-                if ((float)f[16] < (float)3.78290844) {
-                    return -0.69833529999999999;
+            if ((float)f[38] < (float)0.255883247) {
+                if ((float)f[17] < (float)2.55634499) {
+                    return -0.20324664000000001;
                 } else {
-                    return 0.23690059999999999;
+                    return -0.77453280000000002;
                 }
             } else {
-                if ((float)f[46] < (float)331) {
-                    return -0.24589900000000001;
+                if ((float)f[3] < (float)2.23126221) {
+                    return -0.57026940000000004;
                 } else {
-                    return 0.6311542;
+                    return -0.036706111999999999;
                 }
             }
         }
@@ -4736,63 +4740,63 @@ static double ffmetric_vvenc_xgb_tree_71(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_72(const double *f)
 {
-    if ((float)f[28] < (float)0.238741651) {
-        if ((float)f[3] < (float)2.54762554) {
-            if ((float)f[6] < (float)0.100000001) {
-                if ((float)f[31] < (float)0.232601285) {
-                    return -0.083802453999999998;
+    if ((float)f[27] < (float)0.0476330742) {
+        if ((float)f[38] < (float)0.190243781) {
+            if ((float)f[2] < (float)34.2166672) {
+                if ((float)f[3] < (float)1.9077599) {
+                    return 0.064472935999999995;
                 } else {
-                    return -0.50701152999999999;
+                    return -0.094954179999999999;
                 }
             } else {
-                if ((float)f[52] < (float)1) {
-                    return -7.4695909999999998e-05;
+                if ((float)f[36] < (float)0.0420185775) {
+                    return -0.32843897;
                 } else {
-                    return 0.11836244999999999;
+                    return -1.1488947;
                 }
             }
         } else {
-            if ((float)f[34] < (float)0.0769470111) {
-                if ((float)f[26] < (float)55) {
-                    return 0.056327879999999997;
+            if ((float)f[30] < (float)0.145528778) {
+                if ((float)f[45] < (float)605) {
+                    return 0.72041339999999998;
                 } else {
-                    return -0.14016819;
+                    return 0.26261909999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.022759026000000002;
+                if ((float)f[31] < (float)0.277372658) {
+                    return 0.12495494;
                 } else {
-                    return -0.040191967000000002;
+                    return -0.071892485000000006;
                 }
             }
         }
     } else {
-        if ((float)f[57] < (float)0.0819115564) {
-            if ((float)f[47] < (float)653.25) {
-                if ((float)f[38] < (float)0.203459263) {
-                    return -0.86986390000000002;
+        if ((float)f[31] < (float)0.251236737) {
+            if ((float)f[13] < (float)2.58333325) {
+                if ((float)f[45] < (float)885) {
+                    return -0.0056492955999999997;
                 } else {
-                    return -0.16660279;
+                    return 0.035455494999999997;
                 }
             } else {
-                if ((float)f[1] < (float)3.01777816) {
-                    return -0.59593373999999999;
+                if ((float)f[5] < (float)0.0500000007) {
+                    return -0.23407836000000001;
                 } else {
-                    return -2.0623586;
+                    return -0.015628774000000002;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.307421833) {
-                if ((float)f[35] < (float)0.312137544) {
-                    return -0.039865837000000001;
+            if ((float)f[12] < (float)10.9333334) {
+                if ((float)f[9] < (float)0.766666651) {
+                    return -0.12088879;
                 } else {
-                    return 0.018337749;
+                    return -0.63885029999999998;
                 }
             } else {
-                if ((float)f[37] < (float)1.27791917) {
-                    return -0.15447532;
+                if ((float)f[50] < (float)625.866638) {
+                    return -0.04786282;
                 } else {
-                    return 0.092608560000000006;
+                    return -0.50856464999999995;
                 }
             }
         }
@@ -4801,63 +4805,63 @@ static double ffmetric_vvenc_xgb_tree_72(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_73(const double *f)
 {
-    if ((float)f[28] < (float)0.284812123) {
-        if ((float)f[28] < (float)0.016611876) {
-            if ((float)f[8] < (float)1) {
-                if ((float)f[35] < (float)0.315542698) {
-                    return 0.23592408000000001;
+    if ((float)f[32] < (float)0.0445675589) {
+        if ((float)f[48] < (float)357.25) {
+            if ((float)f[45] < (float)605) {
+                if ((float)f[28] < (float)0.0310581308) {
+                    return 0.043244783000000002;
                 } else {
-                    return 0.070407650000000002;
+                    return -0.051211310000000003;
                 }
             } else {
-                if ((float)f[34] < (float)0.29044953) {
-                    return -0.25002237999999999;
+                if ((float)f[44] < (float)0.266666681) {
+                    return -0.015350254000000001;
                 } else {
-                    return -1.0708793000000001;
+                    return 0.03926197;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.71588326) {
-                if ((float)f[3] < (float)2.72522211) {
-                    return -0.18275736000000001;
+            if ((float)f[55] < (float)1.60000002) {
+                if ((float)f[51] < (float)0) {
+                    return -0.27854227999999998;
                 } else {
-                    return -0.026707855999999999;
+                    return -0.029658779999999999;
                 }
             } else {
-                if ((float)f[47] < (float)53.75) {
-                    return 0.057789712999999999;
+                if ((float)f[47] < (float)878.75) {
+                    return -0.82114379999999998;
                 } else {
-                    return -0.00043641390000000001;
+                    return -2.2706528000000001;
                 }
             }
         }
     } else {
-        if ((float)f[15] < (float)5.56090784) {
-            if ((float)f[26] < (float)29.9666672) {
-                if ((float)f[17] < (float)4.23493862) {
-                    return 0.073442170000000001;
+        if ((float)f[30] < (float)0.125860378) {
+            if ((float)f[26] < (float)41.1333351) {
+                if ((float)f[19] < (float)1.86396801) {
+                    return -0.102872334;
                 } else {
-                    return -0.062015134999999999;
+                    return 0.038354742999999997;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return -0.39307973000000002;
+                if ((float)f[36] < (float)0.103927895) {
+                    return -0.124293946;
                 } else {
-                    return -0.14881810000000001;
+                    return 0.12291225;
                 }
             }
         } else {
-            if ((float)f[37] < (float)1.27791917) {
-                if ((float)f[3] < (float)1.96832263) {
-                    return 0.61242479999999999;
+            if ((float)f[14] < (float)1.68333328) {
+                if ((float)f[10] < (float)0.13333334) {
+                    return 0.13746974000000001;
                 } else {
-                    return -0.035465392999999998;
+                    return -0.099284339999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.42941279999999998;
+                if ((float)f[51] < (float)1) {
+                    return 0.0071068084999999998;
                 } else {
-                    return 0.082663890000000004;
+                    return 0.18850671999999999;
                 }
             }
         }
@@ -4866,63 +4870,63 @@ static double ffmetric_vvenc_xgb_tree_73(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_74(const double *f)
 {
-    if ((float)f[45] < (float)884) {
-        if ((float)f[15] < (float)5.5881505) {
-            if ((float)f[28] < (float)0.0628685206) {
-                if ((float)f[8] < (float)0.583333313) {
-                    return 0.063724290000000003;
+    if ((float)f[56] < (float)3.0333333) {
+        if ((float)f[8] < (float)1) {
+            if ((float)f[28] < (float)0.0868900716) {
+                if ((float)f[13] < (float)0.383333325) {
+                    return 0.0034583308999999998;
                 } else {
-                    return -0.034410815999999997;
+                    return 0.056193071999999997;
                 }
             } else {
-                if ((float)f[45] < (float)68) {
-                    return 0.19451462999999999;
+                if ((float)f[20] < (float)1.73576856) {
+                    return -0.084362543999999998;
                 } else {
-                    return -0.040030200000000002;
+                    return -0.00011028878;
                 }
             }
         } else {
-            if ((float)f[21] < (float)19) {
-                if ((float)f[17] < (float)5.48867846) {
-                    return -0.0048820729999999998;
+            if ((float)f[15] < (float)4.62726355) {
+                if ((float)f[1] < (float)4.9469471) {
+                    return -2.5234225000000001;
                 } else {
-                    return 0.060455389999999998;
+                    return -0.53243410000000002;
                 }
             } else {
-                if ((float)f[38] < (float)1.23550701) {
-                    return 0.037659347000000003;
+                if ((float)f[15] < (float)5.17308998) {
+                    return -0.31569606;
                 } else {
-                    return 0.15351123;
+                    return -0.045594706999999998;
                 }
             }
         }
     } else {
-        if ((float)f[13] < (float)3.11666656) {
-            if ((float)f[49] < (float)226.600006) {
-                if ((float)f[31] < (float)0.0524311326) {
-                    return 0.033802934;
+        if ((float)f[21] < (float)35) {
+            if ((float)f[32] < (float)0.1915133) {
+                if ((float)f[6] < (float)0.266666681) {
+                    return 0.25745489999999999;
                 } else {
-                    return 0.106801964;
+                    return 0.68723789999999996;
                 }
             } else {
-                if ((float)f[6] < (float)0.0833333358) {
-                    return -0.29049777999999998;
+                if ((float)f[13] < (float)24.666666) {
+                    return -0.34805077000000001;
                 } else {
-                    return -0.0078087644999999999;
+                    return 0.29354975;
                 }
             }
         } else {
-            if ((float)f[27] < (float)0.133775666) {
-                if ((float)f[38] < (float)0.916535795) {
-                    return 0.018025108000000001;
+            if ((float)f[47] < (float)205.25) {
+                if ((float)f[37] < (float)0.050616283) {
+                    return -0.47910172000000001;
                 } else {
-                    return 0.35957711999999997;
+                    return 0.54104319999999995;
                 }
             } else {
-                if ((float)f[36] < (float)0.210871249) {
-                    return -0.11569325;
+                if ((float)f[30] < (float)0.170352519) {
+                    return 1.404971;
                 } else {
-                    return -0.011753623;
+                    return 0.66001520000000002;
                 }
             }
         }
@@ -4931,55 +4935,63 @@ static double ffmetric_vvenc_xgb_tree_74(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_75(const double *f)
 {
-    if ((float)f[30] < (float)0.213879615) {
-        if ((float)f[32] < (float)0.0174097754) {
-            if ((float)f[35] < (float)0.56243813) {
-                if ((float)f[3] < (float)2.39254975) {
-                    return -0.32018849999999999;
+    if ((float)f[29] < (float)0.251958013) {
+        if ((float)f[23] < (float)53.75) {
+            if ((float)f[36] < (float)0.163873747) {
+                if ((float)f[5] < (float)1) {
+                    return -0.060040860000000001;
                 } else {
-                    return -0.056797344;
+                    return 0.023474610999999999;
                 }
             } else {
-                if ((float)f[21] < (float)36) {
-                    return -0.0027860769000000001;
+                if ((float)f[32] < (float)0.0408695266) {
+                    return -0.0068516319999999999;
                 } else {
-                    return 0.16865942;
+                    return 0.030492176999999999;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.278991789) {
-                if ((float)f[52] < (float)1.5) {
-                    return 0.00067006789999999997;
+            if ((float)f[38] < (float)0.705599904) {
+                if ((float)f[40] < (float)0.5) {
+                    return 0.27455449999999998;
                 } else {
-                    return -0.077778379999999994;
+                    return -0.59378189999999997;
                 }
             } else {
-                if ((float)f[19] < (float)1.59119499) {
-                    return -0.14512291999999999;
+                if ((float)f[48] < (float)15.125) {
+                    return 0.20383826999999999;
                 } else {
-                    return 0.044061374;
+                    return -0.45969796000000002;
                 }
             }
         }
     } else {
-        if ((float)f[20] < (float)1.85005486) {
-            if ((float)f[0] < (float)2.60646296) {
-                return -1.537954;
-            } else {
-                return -0.36437809999999998;
-            }
-        } else {
-            if ((float)f[56] < (float)2) {
-                if ((float)f[23] < (float)46.75) {
-                    return -0.025437899999999999;
+        if ((float)f[56] < (float)1.9666667) {
+            if ((float)f[34] < (float)0.707106769) {
+                if ((float)f[15] < (float)5.73617983) {
+                    return -0.086308493999999999;
                 } else {
-                    return -0.5383559;
+                    return 0.0056394376;
                 }
             } else {
-                if ((float)f[32] < (float)0.0434254147) {
-                    return -0.84771839999999998;
+                if ((float)f[1] < (float)3.20037746) {
+                    return 0.72755444000000002;
                 } else {
-                    return -0.1962855;
+                    return -0.064472580000000002;
+                }
+            }
+        } else {
+            if ((float)f[8] < (float)0.75) {
+                if ((float)f[38] < (float)0.590332866) {
+                    return 0.23220463;
+                } else {
+                    return -0.80500024999999997;
+                }
+            } else {
+                if ((float)f[3] < (float)2.27805805) {
+                    return -0.52334725999999998;
+                } else {
+                    return 0.031332407;
                 }
             }
         }
@@ -4988,63 +5000,63 @@ static double ffmetric_vvenc_xgb_tree_75(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_76(const double *f)
 {
-    if ((float)f[28] < (float)0.229298681) {
-        if ((float)f[30] < (float)0.213879615) {
-            if ((float)f[56] < (float)3.0333333) {
-                if ((float)f[13] < (float)2.66666675) {
-                    return 0.015968328;
+    if ((float)f[48] < (float)117.375) {
+        if ((float)f[8] < (float)0.966666639) {
+            if ((float)f[16] < (float)2.5446806) {
+                if ((float)f[19] < (float)1.79560578) {
+                    return 0.15252442999999999;
                 } else {
-                    return -0.017152536999999999;
+                    return 0.6522715;
                 }
             } else {
-                if ((float)f[3] < (float)2.24306846) {
-                    return 0.91141099999999997;
+                if ((float)f[10] < (float)0.366666675) {
+                    return 0.0095734470000000006;
                 } else {
-                    return 0.16618337999999999;
+                    return 0.063932740000000002;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.8815608) {
-                if ((float)f[35] < (float)0.0183131341) {
-                    return -0.29636182999999999;
+            if ((float)f[30] < (float)0.0196574312) {
+                if ((float)f[12] < (float)1.01666665) {
+                    return -0.22798967000000001;
                 } else {
-                    return -1.4782846999999999;
+                    return -0.054438687999999999;
                 }
             } else {
-                if ((float)f[14] < (float)1.63333333) {
-                    return -0.24240337000000001;
+                if ((float)f[15] < (float)3.84472561) {
+                    return -0.71596439999999995;
                 } else {
-                    return -0.029400734000000001;
+                    return 0.0065405230000000003;
                 }
             }
         }
     } else {
-        if ((float)f[56] < (float)1) {
-            if ((float)f[48] < (float)137.5) {
-                if ((float)f[8] < (float)0.0166666675) {
-                    return 0.16723916999999999;
+        if ((float)f[14] < (float)1.2166667) {
+            if ((float)f[52] < (float)0.5) {
+                if ((float)f[48] < (float)426.875) {
+                    return -0.068766229999999998;
                 } else {
-                    return 0.0018883318000000001;
+                    return -0.60306035999999996;
                 }
             } else {
-                if ((float)f[29] < (float)0.267504394) {
-                    return -0.018366402;
+                if ((float)f[49] < (float)144.333328) {
+                    return -0.32235910000000001;
                 } else {
-                    return -0.14487096999999999;
+                    return -1.1563349000000001;
                 }
             }
         } else {
-            if ((float)f[48] < (float)434.75) {
-                if ((float)f[36] < (float)0.529907525) {
-                    return -0.29082965999999999;
+            if ((float)f[14] < (float)1.91666663) {
+                if ((float)f[49] < (float)156.53334) {
+                    return -0.010734204000000001;
                 } else {
-                    return -0.051840602999999999;
+                    return -0.14572996999999999;
                 }
             } else {
-                if ((float)f[45] < (float)1049) {
-                    return -1.4714640000000001;
+                if ((float)f[7] < (float)0.200000003) {
+                    return 0.023070449;
                 } else {
-                    return -0.21362534;
+                    return -0.01158065;
                 }
             }
         }
@@ -5053,63 +5065,63 @@ static double ffmetric_vvenc_xgb_tree_76(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_77(const double *f)
 {
-    if ((float)f[20] < (float)1.4861635) {
-        if ((float)f[34] < (float)0.307835996) {
-            if ((float)f[45] < (float)196) {
-                if ((float)f[45] < (float)158) {
-                    return 0.0073503492999999996;
+    if ((float)f[45] < (float)1234) {
+        if ((float)f[35] < (float)0.489987999) {
+            if ((float)f[32] < (float)0.0278256014) {
+                if ((float)f[28] < (float)0.0294660088) {
+                    return 0.075425010000000001;
                 } else {
-                    return -1.1029591999999999;
+                    return -0.057375575999999998;
                 }
             } else {
-                if ((float)f[15] < (float)4.96964407) {
-                    return -0.29864639999999998;
+                if ((float)f[36] < (float)0.2061712) {
+                    return -0.024768423000000001;
                 } else {
-                    return 0.20214902000000001;
+                    return 0.016894243999999999;
                 }
             }
         } else {
-            if ((float)f[28] < (float)0.00935827009) {
-                if ((float)f[12] < (float)1.2833333) {
-                    return 0.40841660000000002;
+            if ((float)f[30] < (float)0.0245006513) {
+                if ((float)f[24] < (float)41.125) {
+                    return -0.057619641999999999;
                 } else {
-                    return -0.094059840000000006;
+                    return 0.029350925;
                 }
             } else {
-                if ((float)f[11] < (float)6.75) {
-                    return 0.16374642;
+                if ((float)f[21] < (float)30) {
+                    return 0.02532628;
                 } else {
-                    return -0.24328041;
+                    return 0.16480300000000001;
                 }
             }
         }
     } else {
-        if ((float)f[16] < (float)2.76590538) {
-            if ((float)f[20] < (float)1.74185312) {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.12759168000000001;
+        if ((float)f[21] < (float)28) {
+            if ((float)f[15] < (float)4.33175135) {
+                if ((float)f[35] < (float)0.173091173) {
+                    return -0.4837361;
                 } else {
-                    return -0.050250370000000003;
+                    return 0.020816457999999999;
                 }
             } else {
-                if ((float)f[51] < (float)0) {
-                    return 0.30376238;
+                if ((float)f[10] < (float)1) {
+                    return 0.048581609999999997;
                 } else {
-                    return 0.87777329999999998;
+                    return -0.038439429999999997;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.79071176) {
-                if ((float)f[45] < (float)411) {
-                    return -0.1467049;
+            if ((float)f[12] < (float)40.5833321) {
+                if ((float)f[13] < (float)3.5) {
+                    return 0.1721538;
                 } else {
-                    return -0.011164191;
+                    return -0.011377452;
                 }
             } else {
-                if ((float)f[48] < (float)111.25) {
-                    return 0.030272220999999998;
+                if ((float)f[29] < (float)0.106695525) {
+                    return -0.21991479999999999;
                 } else {
-                    return -0.0078800190000000003;
+                    return 0.62951773;
                 }
             }
         }
@@ -5118,63 +5130,63 @@ static double ffmetric_vvenc_xgb_tree_77(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_78(const double *f)
 {
-    if ((float)f[45] < (float)493) {
-        if ((float)f[20] < (float)1.73532057) {
-            if ((float)f[16] < (float)3.72856212) {
-                if ((float)f[28] < (float)0.0204816442) {
-                    return 0.039682391999999997;
+    if ((float)f[27] < (float)0.0560349301) {
+        if ((float)f[38] < (float)0.258577198) {
+            if ((float)f[10] < (float)0.333333343) {
+                if ((float)f[2] < (float)44) {
+                    return 0.91012919999999997;
                 } else {
-                    return -0.085234190000000001;
+                    return -0.79103509999999999;
                 }
             } else {
-                if ((float)f[36] < (float)0.41076389) {
-                    return -0.67683450000000001;
+                if ((float)f[14] < (float)4.51666689) {
+                    return 0.024988336;
                 } else {
-                    return -0.24404893999999999;
+                    return -0.23497987000000001;
                 }
             }
         } else {
-            if ((float)f[16] < (float)2.81898785) {
-                if ((float)f[31] < (float)0.13298735) {
-                    return 0.30318877;
+            if ((float)f[31] < (float)0.277372658) {
+                if ((float)f[21] < (float)38) {
+                    return 0.15461704000000001;
                 } else {
-                    return 0.80811690000000003;
+                    return 0.76334029999999997;
                 }
             } else {
-                if ((float)f[10] < (float)0.116666667) {
-                    return 0.10957706;
+                if ((float)f[34] < (float)0.0458380207) {
+                    return 0.077888070000000004;
                 } else {
-                    return -0.017179574999999999;
+                    return -0.20263512;
                 }
             }
         }
     } else {
-        if ((float)f[57] < (float)0.0552929118) {
-            if ((float)f[31] < (float)0.227207273) {
-                if ((float)f[13] < (float)1.48333335) {
-                    return 0.091555155999999999;
+        if ((float)f[31] < (float)0.235271201) {
+            if ((float)f[13] < (float)2.75) {
+                if ((float)f[28] < (float)0.19782944) {
+                    return 0.015932575000000001;
                 } else {
-                    return -0.0380454;
+                    return -0.023483222000000002;
                 }
             } else {
-                if ((float)f[3] < (float)2.51907969) {
-                    return -0.61002177000000002;
+                if ((float)f[5] < (float)0.116666667) {
+                    return -0.11858492;
                 } else {
-                    return -1.7910637;
+                    return -0.0074049750000000003;
                 }
             }
         } else {
-            if ((float)f[14] < (float)1.16666663) {
-                if ((float)f[11] < (float)120.73333) {
-                    return -0.017920181;
+            if ((float)f[0] < (float)3.1395781) {
+                if ((float)f[28] < (float)0.125863567) {
+                    return -0.48554720000000001;
                 } else {
-                    return -0.34916553;
+                    return -1.8722117;
                 }
             } else {
-                if ((float)f[29] < (float)0.258258432) {
-                    return 0.015520133;
+                if ((float)f[50] < (float)548.299988) {
+                    return -0.053870269999999998;
                 } else {
-                    return -0.13855526000000001;
+                    return -0.36864989999999997;
                 }
             }
         }
@@ -5183,63 +5195,63 @@ static double ffmetric_vvenc_xgb_tree_78(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_79(const double *f)
 {
-    if ((float)f[27] < (float)0.0607210211) {
-        if ((float)f[38] < (float)0.317905933) {
-            if ((float)f[47] < (float)116.75) {
-                if ((float)f[13] < (float)3.0333333) {
-                    return -0.22650150999999999;
+    if ((float)f[56] < (float)3.0333333) {
+        if ((float)f[19] < (float)1.57391751) {
+            if ((float)f[28] < (float)0.0294660088) {
+                if ((float)f[8] < (float)0.966666639) {
+                    return 0.037149995999999998;
                 } else {
-                    return 0.83536619999999995;
+                    return -0.10543623000000001;
                 }
             } else {
-                if ((float)f[24] < (float)33.125) {
-                    return 0.019656656000000002;
+                if ((float)f[36] < (float)0.268804818) {
+                    return 0.28941545000000002;
                 } else {
-                    return -0.47841230000000001;
+                    return -0.21804388;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.146935135) {
-                if ((float)f[45] < (float)606) {
-                    return 0.76737610000000001;
+            if ((float)f[16] < (float)2.97809196) {
+                if ((float)f[35] < (float)0.134575263) {
+                    return 0.43810470000000001;
                 } else {
-                    return 0.20712454999999999;
+                    return 0.063439289999999995;
                 }
             } else {
-                if ((float)f[5] < (float)0.916666687) {
-                    return -0.15190248000000001;
+                if ((float)f[20] < (float)1.80624032) {
+                    return -0.032613304000000003;
                 } else {
-                    return 0.15508090999999999;
+                    return 0.0041356264;
                 }
             }
         }
     } else {
-        if ((float)f[31] < (float)0.234627753) {
-            if ((float)f[13] < (float)1.06666672) {
-                if ((float)f[31] < (float)0.0172227267) {
-                    return -0.019759802;
+        if ((float)f[38] < (float)0.967529058) {
+            if ((float)f[56] < (float)3.5333333) {
+                if ((float)f[21] < (float)29) {
+                    return -0.026391244000000001;
                 } else {
-                    return 0.027054867;
+                    return 0.42824832000000002;
                 }
             } else {
-                if ((float)f[12] < (float)3.86666656) {
-                    return -0.11213877;
+                if ((float)f[32] < (float)0.16564396) {
+                    return 0.30862924000000003;
                 } else {
-                    return -0.0099085030000000008;
+                    return -0.53328865999999997;
                 }
             }
         } else {
-            if ((float)f[14] < (float)1.33333337) {
-                if ((float)f[29] < (float)0.131113157) {
-                    return -1.0821931;
+            if ((float)f[31] < (float)0.206264466) {
+                if ((float)f[46] < (float)461.5) {
+                    return 0.091969480000000006;
                 } else {
-                    return -0.36818388000000002;
+                    return 0.56131169999999997;
                 }
             } else {
-                if ((float)f[37] < (float)0.178049311) {
-                    return -0.054718502000000002;
+                if ((float)f[1] < (float)1.14756906) {
+                    return 0.71966313999999998;
                 } else {
-                    return -0.39405699999999999;
+                    return 1.5268492;
                 }
             }
         }
@@ -5248,63 +5260,63 @@ static double ffmetric_vvenc_xgb_tree_79(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_80(const double *f)
 {
-    if ((float)f[9] < (float)2.98333335) {
-        if ((float)f[12] < (float)1.01666665) {
-            if ((float)f[30] < (float)0.250192732) {
-                if ((float)f[18] < (float)3.30287337) {
-                    return -0.066463806;
+    if ((float)f[45] < (float)451) {
+        if ((float)f[15] < (float)5.69117451) {
+            if ((float)f[45] < (float)61) {
+                if ((float)f[0] < (float)2.12379932) {
+                    return -0.00040322300000000003;
                 } else {
-                    return -0.36804207999999999;
+                    return 0.22457932;
                 }
             } else {
-                if ((float)f[0] < (float)3.45089412) {
-                    return 1.2046806999999999;
+                if ((float)f[45] < (float)290) {
+                    return -0.10970099;
                 } else {
-                    return 0.15683975999999999;
+                    return -0.035429812999999998;
                 }
             }
         } else {
-            if ((float)f[47] < (float)81) {
-                if ((float)f[34] < (float)0.0769470111) {
-                    return 0.063987909999999995;
+            if ((float)f[21] < (float)20) {
+                if ((float)f[47] < (float)327.5) {
+                    return -0.012398242;
                 } else {
-                    return 0.0010719982000000001;
+                    return 0.036272029999999997;
                 }
             } else {
-                if ((float)f[14] < (float)1.23333335) {
-                    return -0.051776719999999998;
+                if ((float)f[38] < (float)1.22801161) {
+                    return 0.031350475000000003;
                 } else {
-                    return 0.0054026999999999999;
+                    return 0.15517905000000001;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)395) {
-            if ((float)f[35] < (float)0.158345997) {
-                if ((float)f[10] < (float)0.300000012) {
-                    return -1.073177;
+        if ((float)f[57] < (float)0.0543363728) {
+            if ((float)f[12] < (float)1.20000005) {
+                if ((float)f[5] < (float)0.0166666675) {
+                    return 0.18390186;
                 } else {
-                    return 0.23555993;
+                    return -0.043311078000000003;
                 }
             } else {
-                if ((float)f[19] < (float)2.20065475) {
-                    return -0.14886079999999999;
+                if ((float)f[7] < (float)0.0333333351) {
+                    return 0.116308115;
                 } else {
-                    return 0.65367699999999995;
+                    return -0.03398375;
                 }
             }
         } else {
-            if ((float)f[55] < (float)3.66666675) {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.40466043000000002;
+            if ((float)f[42] < (float)0.875) {
+                if ((float)f[48] < (float)25.875) {
+                    return -0.047645510000000002;
                 } else {
-                    return 0.061571951999999999;
+                    return -0.18544672000000001;
                 }
             } else {
-                if ((float)f[28] < (float)0.113607273) {
-                    return -1.0929085999999999;
+                if ((float)f[47] < (float)226.75) {
+                    return 0.036495781999999997;
                 } else {
-                    return 0.19116079999999999;
+                    return -0.0080552469999999998;
                 }
             }
         }
@@ -5313,63 +5325,63 @@ static double ffmetric_vvenc_xgb_tree_80(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_81(const double *f)
 {
-    if ((float)f[35] < (float)0.0423385464) {
-        if ((float)f[55] < (float)1.86666667) {
-            if ((float)f[46] < (float)81.5) {
-                if ((float)f[38] < (float)0.231505305) {
-                    return 0.25500627999999997;
+    if ((float)f[29] < (float)0.227157861) {
+        if ((float)f[6] < (float)0.0333333351) {
+            if ((float)f[7] < (float)0.0333333351) {
+                if ((float)f[45] < (float)369) {
+                    return -0.089652270000000006;
                 } else {
-                    return -1.1723612999999999;
+                    return 0.0050887629999999996;
                 }
             } else {
-                if ((float)f[15] < (float)4.69933462) {
-                    return 0.20006847;
+                if ((float)f[31] < (float)0.222374231) {
+                    return -0.10710453;
                 } else {
-                    return -0.033548016;
+                    return -1.0879455;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.194462448) {
-                if ((float)f[56] < (float)1.93333328) {
-                    return -2.2596843;
+            if ((float)f[21] < (float)30) {
+                if ((float)f[12] < (float)3.9000001) {
+                    return -0.081714809999999999;
                 } else {
-                    return -0.095666399999999999;
+                    return 0.0082584830000000005;
                 }
             } else {
-                if ((float)f[14] < (float)1.61666667) {
-                    return -1.0385906;
+                if ((float)f[13] < (float)1.10000002) {
+                    return 0.13752687999999999;
                 } else {
-                    return -0.41042467999999999;
+                    return 0.0097557860000000007;
                 }
             }
         }
     } else {
-        if ((float)f[45] < (float)567) {
-            if ((float)f[45] < (float)68) {
-                if ((float)f[22] < (float)35) {
-                    return -0.012155785000000001;
+        if ((float)f[9] < (float)2.08333325) {
+            if ((float)f[32] < (float)0.0688466802) {
+                if ((float)f[48] < (float)531.625) {
+                    return -0.035907596;
                 } else {
-                    return 0.23492840000000001;
+                    return -0.24538656;
                 }
             } else {
-                if ((float)f[15] < (float)5.64420033) {
-                    return -0.04459693;
+                if ((float)f[54] < (float)0.375) {
+                    return 0.007429232;
                 } else {
-                    return 0.010354522;
+                    return 0.34069988000000001;
                 }
             }
         } else {
-            if ((float)f[3] < (float)2.54762554) {
-                if ((float)f[44] < (float)0.966666639) {
-                    return -0.085735800000000001;
+            if ((float)f[45] < (float)698) {
+                if ((float)f[38] < (float)0.902719021) {
+                    return -0.104780845;
                 } else {
-                    return 0.0064057927000000002;
+                    return -0.81993170000000004;
                 }
             } else {
-                if ((float)f[31] < (float)0.0108126458) {
-                    return -0.017337905000000001;
+                if ((float)f[8] < (float)0.983333349) {
+                    return -0.50337580000000004;
                 } else {
-                    return 0.039557658000000002;
+                    return -0.063575709999999994;
                 }
             }
         }
@@ -5378,63 +5390,63 @@ static double ffmetric_vvenc_xgb_tree_81(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_82(const double *f)
 {
-    if ((float)f[9] < (float)2.98333335) {
-        if ((float)f[12] < (float)185.28334) {
-            if ((float)f[50] < (float)545.133362) {
-                if ((float)f[13] < (float)2.5666666) {
-                    return 0.0040439567999999999;
+    if ((float)f[56] < (float)3.0333333) {
+        if ((float)f[28] < (float)0.050733801) {
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[35] < (float)0.428713381) {
+                    return 0.10263497000000001;
                 } else {
-                    return -0.030034041000000001;
+                    return 0.037164032;
                 }
             } else {
-                if ((float)f[26] < (float)24.9666672) {
-                    return -0.030957720000000001;
+                if ((float)f[13] < (float)0.400000006) {
+                    return -0.061190540000000002;
                 } else {
-                    return -0.28417984000000002;
+                    return 0.085568060000000001;
                 }
             }
         } else {
-            if ((float)f[21] < (float)22) {
-                if ((float)f[21] < (float)12) {
-                    return 0.00018734340999999999;
+            if ((float)f[20] < (float)1.77946043) {
+                if ((float)f[47] < (float)505) {
+                    return -0.046914919999999999;
                 } else {
-                    return 0.074495329999999998;
+                    return -0.88600440000000003;
                 }
             } else {
-                if ((float)f[21] < (float)26) {
-                    return 0.28152509999999997;
+                if ((float)f[0] < (float)2.33781862) {
+                    return 0.121135585;
                 } else {
-                    return 0.63888586000000003;
+                    return 0.00012625086000000001;
                 }
             }
         }
     } else {
-        if ((float)f[38] < (float)0.218990475) {
-            if ((float)f[36] < (float)0.429435849) {
-                if ((float)f[5] < (float)0.0500000007) {
-                    return -1.0966785999999999;
+        if ((float)f[21] < (float)36) {
+            if ((float)f[29] < (float)0.1663533) {
+                if ((float)f[30] < (float)0.122038789) {
+                    return 0.34021780000000001;
                 } else {
-                    return -0.12782441;
+                    return -0.18145615000000001;
                 }
             } else {
-                if ((float)f[17] < (float)2.82416797) {
-                    return -0.30650988000000001;
+                if ((float)f[50] < (float)181.699997) {
+                    return 0.29666262999999998;
                 } else {
-                    return 0.048836060000000001;
+                    return 0.78679929999999998;
                 }
             }
         } else {
-            if ((float)f[36] < (float)0.126350328) {
-                if ((float)f[50] < (float)9.16666698) {
-                    return -0.55586570000000002;
+            if ((float)f[47] < (float)35) {
+                if ((float)f[28] < (float)0.0718538016) {
+                    return -0.36993714999999999;
                 } else {
-                    return 0.12084681;
+                    return 0.34615610000000002;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.3867527;
+                if ((float)f[28] < (float)0.128146172) {
+                    return 0.60649629999999999;
                 } else {
-                    return -0.039758913;
+                    return 1.1221337;
                 }
             }
         }
@@ -5443,63 +5455,63 @@ static double ffmetric_vvenc_xgb_tree_82(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_83(const double *f)
 {
-    if ((float)f[45] < (float)1127) {
-        if ((float)f[28] < (float)0.0867410153) {
-            if ((float)f[13] < (float)0.166666672) {
-                if ((float)f[8] < (float)1) {
-                    return -0.0057806964000000002;
+    if ((float)f[50] < (float)625.866638) {
+        if ((float)f[45] < (float)1234) {
+            if ((float)f[28] < (float)0.108958013) {
+                if ((float)f[12] < (float)1.35000002) {
+                    return -0.016324137999999998;
                 } else {
-                    return -0.43761583999999998;
+                    return 0.026343566999999998;
                 }
             } else {
-                if ((float)f[0] < (float)2.06499672) {
-                    return 0.35148224;
+                if ((float)f[20] < (float)1.90732503) {
+                    return -0.06703808;
                 } else {
-                    return 0.046670235999999997;
+                    return -0.0020450695999999998;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.93259227) {
-                if ((float)f[47] < (float)257) {
-                    return -0.042732473;
+            if ((float)f[21] < (float)32) {
+                if ((float)f[15] < (float)4.27341795) {
+                    return -0.21606004000000001;
                 } else {
-                    return -0.26032444999999999;
+                    return 0.039664699999999997;
                 }
             } else {
-                if ((float)f[36] < (float)0.163205102) {
-                    return -0.041377669999999998;
+                if ((float)f[3] < (float)1.72543287) {
+                    return -1.7798849000000001;
                 } else {
-                    return 0.0080235949999999997;
+                    return 0.18019416999999999;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)30) {
-            if ((float)f[9] < (float)2.54999995) {
-                if ((float)f[21] < (float)28) {
-                    return 0.014364439;
+        if ((float)f[5] < (float)1) {
+            if ((float)f[37] < (float)0.140762329) {
+                if ((float)f[10] < (float)1) {
+                    return -0.24901353000000001;
                 } else {
-                    return 0.11772025999999999;
+                    return -0.67461700000000002;
                 }
             } else {
-                if ((float)f[36] < (float)0.120341599) {
-                    return -0.41486499999999998;
+                if ((float)f[32] < (float)0.114239655) {
+                    return -0.89506023999999995;
                 } else {
-                    return -0.05841607;
+                    return -0.14181365000000001;
                 }
             }
         } else {
-            if ((float)f[27] < (float)0.123608463) {
-                if ((float)f[31] < (float)0.23683171) {
-                    return 0.60223550000000003;
+            if ((float)f[56] < (float)-0.966666639) {
+                if ((float)f[30] < (float)0.199668199) {
+                    return -0.088526540000000001;
                 } else {
-                    return -0.54606986000000002;
+                    return -0.37624034000000001;
                 }
             } else {
-                if ((float)f[13] < (float)1.75) {
-                    return 0.16498302000000001;
+                if ((float)f[21] < (float)11) {
+                    return -0.012258042;
                 } else {
-                    return -0.022525143000000001;
+                    return 0.12687588999999999;
                 }
             }
         }
@@ -5508,63 +5520,63 @@ static double ffmetric_vvenc_xgb_tree_83(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_84(const double *f)
 {
-    if ((float)f[20] < (float)1.50017738) {
-        if ((float)f[13] < (float)0.533333361) {
-            if ((float)f[16] < (float)3.55885983) {
-                if ((float)f[48] < (float)30.875) {
-                    return -0.17558014;
+    if ((float)f[3] < (float)2.43537951) {
+        if ((float)f[14] < (float)1.64999998) {
+            if ((float)f[56] < (float)1.23333335) {
+                if ((float)f[32] < (float)0.147622377) {
+                    return -0.050258614;
                 } else {
-                    return 0.51646787000000005;
+                    return 0.089442540000000001;
                 }
             } else {
-                if ((float)f[37] < (float)0.226043254) {
-                    return -1.0081642;
+                if ((float)f[49] < (float)162.866669) {
+                    return -0.11874087;
                 } else {
-                    return -0.15636364999999999;
+                    return -0.67735100000000004;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.0195214693) {
-                if ((float)f[30] < (float)0.0126045272) {
-                    return 0.1250686;
+            if ((float)f[52] < (float)0.5) {
+                if ((float)f[16] < (float)5.48592901) {
+                    return -0.016170396;
                 } else {
-                    return -0.14599745;
+                    return 0.029372444000000001;
                 }
             } else {
-                if ((float)f[35] < (float)0.366870224) {
-                    return 0.8488521;
+                if ((float)f[12] < (float)10.4666662) {
+                    return -0.020471208000000001;
                 } else {
-                    return 0.076062775999999999;
+                    return 0.22550164;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0505771376) {
-            if ((float)f[35] < (float)0.184985682) {
-                if ((float)f[14] < (float)3.29999995) {
-                    return 0.17075269000000001;
+        if ((float)f[8] < (float)0.0166666675) {
+            if ((float)f[38] < (float)0.760275841) {
+                if ((float)f[28] < (float)0.159688562) {
+                    return 0.046515457000000003;
                 } else {
-                    return -0.26087440000000001;
+                    return -0.038344916;
                 }
             } else {
-                if ((float)f[8] < (float)1) {
-                    return 0.037132810000000002;
+                if ((float)f[37] < (float)0.227444887) {
+                    return 0.32962449999999999;
                 } else {
-                    return -0.2448226;
+                    return 0.083348340000000007;
                 }
             }
         } else {
-            if ((float)f[31] < (float)0.0115435757) {
-                if ((float)f[35] < (float)0.56243813) {
-                    return -0.11620013;
+            if ((float)f[31] < (float)0.0135880671) {
+                if ((float)f[28] < (float)0.0494307205) {
+                    return 0.014752902;
                 } else {
-                    return -0.013060189999999999;
+                    return -0.04694487;
                 }
             } else {
-                if ((float)f[35] < (float)0.38333416) {
-                    return -0.0063372984999999996;
+                if ((float)f[13] < (float)2.66666675) {
+                    return 0.022960499999999998;
                 } else {
-                    return 0.043526832000000001;
+                    return -0.039339962999999999;
                 }
             }
         }
@@ -5573,63 +5585,51 @@ static double ffmetric_vvenc_xgb_tree_84(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_85(const double *f)
 {
-    if ((float)f[36] < (float)0.0789789483) {
-        if ((float)f[22] < (float)39) {
-            if ((float)f[28] < (float)0.150956392) {
-                if ((float)f[32] < (float)0.024416998) {
-                    return 0.65850779999999998;
+    if ((float)f[20] < (float)1.4973067) {
+        if ((float)f[30] < (float)0.0533102937) {
+            if ((float)f[28] < (float)0.050733801) {
+                if ((float)f[3] < (float)3.21261644) {
+                    return -0.030276689999999998;
                 } else {
-                    return -0.021669475000000001;
+                    return -0.19622748000000001;
                 }
             } else {
-                if ((float)f[56] < (float)-0.966666639) {
-                    return -0.030619105000000001;
+                if ((float)f[37] < (float)0.0565782264) {
+                    return -1.7259552;
                 } else {
-                    return -0.72981600000000002;
+                    return -0.26285362000000001;
                 }
             }
         } else {
-            if ((float)f[14] < (float)2.0333333) {
-                if ((float)f[37] < (float)0.134429425) {
-                    return -0.47766550000000002;
-                } else {
-                    return -0.0026313334000000002;
-                }
-            } else {
-                if ((float)f[35] < (float)0.0460116714) {
-                    return 0.68741894000000003;
-                } else {
-                    return -0.17777525;
-                }
-            }
+            return 1.6820412;
         }
     } else {
-        if ((float)f[28] < (float)0.197369099) {
-            if ((float)f[13] < (float)2.9666667) {
-                if ((float)f[45] < (float)493) {
-                    return -0.016637220000000001;
+        if ((float)f[47] < (float)65.5) {
+            if ((float)f[30] < (float)0.168100595) {
+                if ((float)f[20] < (float)1.72989583) {
+                    return -0.0022544824000000001;
                 } else {
-                    return 0.031661953999999999;
+                    return 0.057893824000000003;
                 }
             } else {
-                if ((float)f[5] < (float)0.200000003) {
-                    return -0.097736260000000005;
+                if ((float)f[46] < (float)740) {
+                    return -0.20278762;
                 } else {
-                    return 0.014088438999999999;
+                    return 0.35149365999999999;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.0931124166) {
-                if ((float)f[56] < (float)-0.166666672) {
-                    return -0.0093699814999999992;
+            if ((float)f[44] < (float)0.266666681) {
+                if ((float)f[47] < (float)475) {
+                    return -0.057503875000000003;
                 } else {
-                    return -0.40845290000000001;
+                    return -0.51788040000000002;
                 }
             } else {
-                if ((float)f[20] < (float)2.26275826) {
-                    return -0.069803470000000006;
+                if ((float)f[48] < (float)139.25) {
+                    return 0.026470786;
                 } else {
-                    return -0.00015947140000000001;
+                    return -0.0061610876999999998;
                 }
             }
         }
@@ -5638,63 +5638,63 @@ static double ffmetric_vvenc_xgb_tree_85(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_86(const double *f)
 {
-    if ((float)f[20] < (float)1.4861635) {
-        if ((float)f[34] < (float)0.227037549) {
-            if ((float)f[35] < (float)0.278991789) {
-                if ((float)f[3] < (float)2.80933666) {
-                    return -0.45418747999999998;
+    if ((float)f[45] < (float)774) {
+        if ((float)f[16] < (float)3.41122627) {
+            if ((float)f[30] < (float)0.0701966137) {
+                if ((float)f[45] < (float)297) {
+                    return -0.10783215;
                 } else {
-                    return 0.15245112999999999;
+                    return 0.029761243999999999;
                 }
             } else {
-                if ((float)f[45] < (float)342) {
-                    return -0.63661354999999997;
+                if ((float)f[38] < (float)0.174585775) {
+                    return 0.40418902000000001;
                 } else {
-                    return -0.26009163000000002;
+                    return 0.12505135000000001;
                 }
             }
         } else {
-            if ((float)f[31] < (float)0.00747495051) {
-                if ((float)f[21] < (float)36) {
-                    return -0.24324417000000001;
+            if ((float)f[15] < (float)5.25557661) {
+                if ((float)f[22] < (float)19.5) {
+                    return 0.074601290000000001;
                 } else {
-                    return 0.25895553999999998;
+                    return -0.070225090000000004;
                 }
             } else {
-                if ((float)f[38] < (float)0.0499886051) {
-                    return -0.36853071999999998;
+                if ((float)f[22] < (float)35.5) {
+                    return -0.0063738509999999998;
                 } else {
-                    return -0.039348830000000001;
+                    return 0.14996424;
                 }
             }
         }
     } else {
-        if ((float)f[48] < (float)109.25) {
-            if ((float)f[34] < (float)0.0769470111) {
-                if ((float)f[31] < (float)0.0142649403) {
-                    return -0.00080567197000000002;
+        if ((float)f[48] < (float)310.5) {
+            if ((float)f[13] < (float)2.16666675) {
+                if ((float)f[30] < (float)0.0858962983) {
+                    return 0.015458754;
                 } else {
-                    return 0.057776189999999998;
+                    return 0.094928280000000004;
                 }
             } else {
-                if ((float)f[31] < (float)0.218736961) {
-                    return -0.0052018035000000002;
+                if ((float)f[6] < (float)0.0666666701) {
+                    return -0.1315046;
                 } else {
-                    return -0.41427930000000002;
+                    return 0.010094604;
                 }
             }
         } else {
-            if ((float)f[14] < (float)1.16666663) {
-                if ((float)f[36] < (float)0.307810605) {
-                    return -0.28986377000000002;
+            if ((float)f[4] < (float)1) {
+                if ((float)f[56] < (float)-0.200000003) {
+                    return -0.061085175999999998;
                 } else {
-                    return -0.073442019999999997;
+                    return -0.29501978000000001;
                 }
             } else {
-                if ((float)f[29] < (float)0.251766056) {
-                    return 0.0021477309999999999;
+                if ((float)f[27] < (float)0.0820587426) {
+                    return 0.049646799999999998;
                 } else {
-                    return -0.079245019999999999;
+                    return -0.022319166000000001;
                 }
             }
         }
@@ -5703,63 +5703,63 @@ static double ffmetric_vvenc_xgb_tree_86(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_87(const double *f)
 {
-    if ((float)f[8] < (float)0.0166666675) {
-        if ((float)f[21] < (float)30) {
-            if ((float)f[9] < (float)2.5666666) {
-                if ((float)f[52] < (float)1) {
-                    return 0.0025142375000000001;
+    if ((float)f[36] < (float)0.0736925676) {
+        if ((float)f[27] < (float)0.0681692138) {
+            if ((float)f[3] < (float)2.39225435) {
+                if ((float)f[14] < (float)4.41666651) {
+                    return 0.022491751000000001;
                 } else {
-                    return 0.24804203;
+                    return -0.15658330000000001;
                 }
             } else {
-                if ((float)f[48] < (float)517.875) {
-                    return -0.17231418000000001;
+                if ((float)f[11] < (float)49.9666672) {
+                    return 1.4729041;
                 } else {
-                    return -1.0026115;
+                    return 0.34898220000000002;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.466666669) {
-                if ((float)f[3] < (float)2.27340317) {
-                    return -0.39121136000000001;
+            if ((float)f[50] < (float)425.966675) {
+                if ((float)f[22] < (float)36.5) {
+                    return -0.026424242000000001;
                 } else {
-                    return 0.063775540000000006;
+                    return -0.27468312;
                 }
             } else {
-                if ((float)f[3] < (float)1.92104018) {
-                    return -0.34882649999999998;
+                if ((float)f[5] < (float)0.966666639) {
+                    return -0.52892375000000003;
                 } else {
-                    return 0.34514114000000001;
+                    return -0.16275959000000001;
                 }
             }
         }
     } else {
-        if ((float)f[28] < (float)0.0314811096) {
-            if ((float)f[8] < (float)1) {
-                if ((float)f[57] < (float)0.0418994538) {
-                    return -0.20359363999999999;
+        if ((float)f[32] < (float)0.0204114895) {
+            if ((float)f[47] < (float)430.5) {
+                if ((float)f[4] < (float)0.416666657) {
+                    return -0.033842289999999997;
                 } else {
-                    return 0.071035760000000003;
+                    return 0.0077606710000000002;
                 }
             } else {
-                if ((float)f[12] < (float)0.933333337) {
-                    return 1.1276512000000001;
+                if ((float)f[54] < (float)1.875) {
+                    return -0.082555710000000004;
                 } else {
-                    return -0.40613516999999999;
+                    return -0.75211760000000005;
                 }
             }
         } else {
-            if ((float)f[31] < (float)0.00941436179) {
-                if ((float)f[19] < (float)1.83252466) {
-                    return -0.14254913999999999;
+            if ((float)f[35] < (float)0.300795376) {
+                if ((float)f[46] < (float)29) {
+                    return 0.16304842999999999;
                 } else {
-                    return -0.043499175000000001;
+                    return -0.0036161744999999999;
                 }
             } else {
-                if ((float)f[3] < (float)2.721488) {
-                    return -0.012645714000000001;
+                if ((float)f[19] < (float)1.63133562) {
+                    return -0.089560020000000004;
                 } else {
-                    return 0.02264789;
+                    return 0.037958066999999998;
                 }
             }
         }
@@ -5768,63 +5768,63 @@ static double ffmetric_vvenc_xgb_tree_87(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_88(const double *f)
 {
-    if ((float)f[27] < (float)0.0643179789) {
-        if ((float)f[38] < (float)0.256761342) {
-            if ((float)f[2] < (float)34.2833328) {
-                if ((float)f[20] < (float)4.90588427) {
-                    return -0.037199509999999998;
+    if ((float)f[8] < (float)1) {
+        if ((float)f[28] < (float)0.285620391) {
+            if ((float)f[30] < (float)0.214053944) {
+                if ((float)f[45] < (float)451) {
+                    return -0.016005235;
                 } else {
-                    return 0.054798807999999997;
+                    return 0.0090979630000000006;
                 }
             } else {
-                if ((float)f[11] < (float)285.299988) {
-                    return -1.2052897;
+                if ((float)f[3] < (float)2.66786695) {
+                    return -0.060177099999999997;
                 } else {
-                    return 0.055674817000000001;
+                    return 0.19021171000000001;
                 }
             }
         } else {
-            if ((float)f[30] < (float)0.146935135) {
-                if ((float)f[45] < (float)560) {
-                    return 0.67954974999999995;
+            if ((float)f[12] < (float)9.98333359) {
+                if ((float)f[49] < (float)182.866669) {
+                    return -0.11989824;
                 } else {
-                    return 0.096061170000000001;
+                    return -0.78750770000000003;
                 }
             } else {
-                if ((float)f[5] < (float)0.816666663) {
-                    return -0.15108088;
+                if ((float)f[7] < (float)0.683333337) {
+                    return -0.028476220999999999;
                 } else {
-                    return 0.10365163500000001;
+                    return -0.21741255000000001;
                 }
             }
         }
     } else {
-        if ((float)f[31] < (float)0.232601285) {
-            if ((float)f[36] < (float)0.0961438715) {
-                if ((float)f[57] < (float)0.0737689063) {
-                    return -0.18705171000000001;
+        if ((float)f[15] < (float)4.53294516) {
+            if ((float)f[1] < (float)5.77767658) {
+                if ((float)f[2] < (float)46.7000008) {
+                    return -2.8313299999999999;
                 } else {
-                    return -0.03419254;
+                    return -1.458939;
                 }
             } else {
-                if ((float)f[45] < (float)1227) {
-                    return -0.0016512809000000001;
+                if ((float)f[27] < (float)0.780538261) {
+                    return 0.10169919600000001;
                 } else {
-                    return 0.052368175000000003;
+                    return -0.61029860000000002;
                 }
             }
         } else {
-            if ((float)f[18] < (float)3.74070096) {
-                if ((float)f[34] < (float)0.157993376) {
-                    return -0.38231522000000001;
+            if ((float)f[15] < (float)5.08886242) {
+                if ((float)f[1] < (float)4.08701897) {
+                    return -1.8003366999999999;
                 } else {
-                    return -1.2093277;
+                    return -0.23460531000000001;
                 }
             } else {
-                if ((float)f[50] < (float)431.633331) {
-                    return -0.031601987999999998;
+                if ((float)f[15] < (float)5.67696238) {
+                    return -0.094788860000000003;
                 } else {
-                    return -0.26776543000000003;
+                    return 0.032271170000000002;
                 }
             }
         }
@@ -5833,63 +5833,59 @@ static double ffmetric_vvenc_xgb_tree_88(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_89(const double *f)
 {
-    if ((float)f[32] < (float)0.0434254147) {
-        if ((float)f[48] < (float)375) {
-            if ((float)f[3] < (float)2.29584503) {
-                if ((float)f[35] < (float)0.22239925) {
-                    return -0.30495948;
+    if ((float)f[23] < (float)53.75) {
+        if ((float)f[57] < (float)0.0523724183) {
+            if ((float)f[45] < (float)369) {
+                if ((float)f[45] < (float)61) {
+                    return 0.17761894;
                 } else {
-                    return 0.0092230699999999999;
+                    return -0.10233579;
                 }
             } else {
-                if ((float)f[36] < (float)0.085492678) {
-                    return 0.52158040000000006;
+                if ((float)f[48] < (float)2.375) {
+                    return 0.020908767000000002;
                 } else {
-                    return -0.0038250226000000002;
+                    return 0.107027255;
                 }
             }
         } else {
-            if ((float)f[56] < (float)1.63333333) {
-                if ((float)f[51] < (float)0) {
-                    return -0.20301201999999999;
+            if ((float)f[44] < (float)0.13333334) {
+                if ((float)f[47] < (float)261.25) {
+                    return -0.023570677000000002;
                 } else {
-                    return -0.022771874000000001;
+                    return -0.23919040999999999;
                 }
             } else {
-                if ((float)f[26] < (float)41.1666679) {
-                    return -0.54214907000000001;
+                if ((float)f[48] < (float)101.625) {
+                    return 0.026649180000000001;
                 } else {
-                    return -1.1594633000000001;
+                    return -0.004416672;
                 }
             }
         }
     } else {
-        if ((float)f[36] < (float)0.260449737) {
-            if ((float)f[17] < (float)3.02024984) {
-                if ((float)f[31] < (float)0.100455545) {
-                    return 0.11477656999999999;
-                } else {
-                    return 0.49310765000000001;
-                }
+        if ((float)f[38] < (float)0.299011678) {
+            if ((float)f[0] < (float)2.00846386) {
+                return 1.1397225;
             } else {
-                if ((float)f[6] < (float)0.0333333351) {
-                    return -0.13620071;
+                if ((float)f[20] < (float)1.55882001) {
+                    return -0.47480603999999998;
                 } else {
-                    return -0.0014202627000000001;
+                    return -1.0664290000000001;
                 }
             }
         } else {
-            if ((float)f[21] < (float)35) {
-                if ((float)f[34] < (float)0.155431122) {
-                    return 0.036647974999999999;
+            if ((float)f[3] < (float)2.20169425) {
+                if ((float)f[44] < (float)0.300000012) {
+                    return -1.0208162999999999;
                 } else {
-                    return -0.024519214000000001;
+                    return -0.12690939000000001;
                 }
             } else {
-                if ((float)f[12] < (float)0.916666687) {
-                    return -0.79722344999999994;
+                if ((float)f[40] < (float)0.5) {
+                    return 0.68239753999999997;
                 } else {
-                    return 0.21646038000000001;
+                    return -0.14613300000000001;
                 }
             }
         }
@@ -5898,63 +5894,63 @@ static double ffmetric_vvenc_xgb_tree_89(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_90(const double *f)
 {
-    if ((float)f[8] < (float)0.0166666675) {
-        if ((float)f[38] < (float)0.637578905) {
-            if ((float)f[51] < (float)1) {
-                if ((float)f[55] < (float)3.73333335) {
-                    return -0.011953405;
+    if ((float)f[5] < (float)0.0166666675) {
+        if ((float)f[15] < (float)4.43476057) {
+            if ((float)f[20] < (float)2.68955636) {
+                if ((float)f[22] < (float)43.5) {
+                    return 0.0090450019999999999;
                 } else {
-                    return -1.2324535000000001;
+                    return -0.59111480000000005;
                 }
             } else {
-                if ((float)f[15] < (float)3.77981281) {
-                    return 0.73594444999999997;
+                if ((float)f[3] < (float)2.38189983) {
+                    return 0.19915345000000001;
                 } else {
-                    return 0.094736524000000003;
+                    return -1.3558665999999999;
                 }
             }
         } else {
-            if ((float)f[29] < (float)0.216222525) {
-                if ((float)f[21] < (float)28) {
-                    return 0.040410126999999997;
+            if ((float)f[3] < (float)2.96586037) {
+                if ((float)f[1] < (float)0.435179502) {
+                    return 0.696712;
                 } else {
-                    return 0.19913349999999999;
+                    return 0.039813787000000003;
                 }
             } else {
-                if ((float)f[15] < (float)5.35050583) {
-                    return -0.31005793999999998;
+                if ((float)f[52] < (float)0.5) {
+                    return 0.082491670000000003;
                 } else {
-                    return 0.025349903999999999;
+                    return 0.27934365999999999;
                 }
             }
         }
     } else {
-        if ((float)f[20] < (float)4.63934517) {
-            if ((float)f[36] < (float)0.0918377861) {
-                if ((float)f[5] < (float)0.13333334) {
-                    return -0.21719794000000001;
+        if ((float)f[12] < (float)1.0333333) {
+            if ((float)f[18] < (float)3.4061954) {
+                if ((float)f[0] < (float)1.83135784) {
+                    return 0.21956181999999999;
                 } else {
-                    return -0.052579044999999998;
+                    return -0.11147246500000001;
                 }
             } else {
-                if ((float)f[56] < (float)3.0333333) {
-                    return -0.0037578249999999998;
+                if ((float)f[15] < (float)4.79367876) {
+                    return -0.7099588;
                 } else {
-                    return 0.36542790000000003;
+                    return -0.19304603000000001;
                 }
             }
         } else {
-            if ((float)f[21] < (float)9) {
-                if ((float)f[47] < (float)565) {
-                    return -0.069404640000000004;
+            if ((float)f[57] < (float)0.0548251197) {
+                if ((float)f[48] < (float)94.25) {
+                    return 0.040953233999999998;
                 } else {
-                    return 0.0089408690000000006;
+                    return -0.25464174000000001;
                 }
             } else {
-                if ((float)f[12] < (float)8.13333321) {
-                    return -0.69739700000000004;
+                if ((float)f[12] < (float)2.58333325) {
+                    return -0.049675736999999998;
                 } else {
-                    return 0.068819630000000007;
+                    return 0.0022497569999999998;
                 }
             }
         }
@@ -5963,63 +5959,63 @@ static double ffmetric_vvenc_xgb_tree_90(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_91(const double *f)
 {
-    if ((float)f[45] < (float)839) {
-        if ((float)f[15] < (float)5.64865446) {
-            if ((float)f[29] < (float)0.23900266) {
-                if ((float)f[36] < (float)0.0918377861) {
-                    return -0.092031299999999996;
+    if ((float)f[12] < (float)169.266663) {
+        if ((float)f[50] < (float)582.599976) {
+            if ((float)f[7] < (float)0.949999988) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return 0.024487423000000001;
                 } else {
-                    return -0.010244145;
+                    return -0.0056362184999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return -0.24281394000000001;
+                if ((float)f[12] < (float)3.38333344) {
+                    return -1.9835122000000001;
                 } else {
-                    return -0.0061251116000000001;
+                    return -0.055631229999999997;
                 }
             }
         } else {
-            if ((float)f[21] < (float)19) {
-                if ((float)f[16] < (float)5.6043911) {
-                    return -0.0096602049999999998;
+            if ((float)f[57] < (float)0.16892001) {
+                if ((float)f[10] < (float)1) {
+                    return -0.11232602;
                 } else {
-                    return 0.041909045999999998;
+                    return -0.43035308;
                 }
             } else {
-                if ((float)f[38] < (float)0.925478041) {
-                    return 0.024566754999999999;
+                if ((float)f[32] < (float)0.393424124) {
+                    return -0.10222667000000001;
                 } else {
-                    return 0.121773794;
+                    return 0.1230334;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)29) {
-            if ((float)f[54] < (float)1.25) {
-                if ((float)f[21] < (float)27) {
-                    return 0.0025279399999999998;
+        if ((float)f[23] < (float)27) {
+            if ((float)f[21] < (float)12) {
+                if ((float)f[14] < (float)4.4666667) {
+                    return 0.0083300509999999998;
                 } else {
-                    return 0.060824938000000002;
+                    return -0.21779942999999999;
                 }
             } else {
-                if ((float)f[32] < (float)0.367175877) {
-                    return -0.088008610000000001;
+                if ((float)f[12] < (float)247.833328) {
+                    return 0.043546717999999998;
                 } else {
-                    return -0.86401269999999997;
+                    return 0.11633027999999999;
                 }
             }
         } else {
-            if ((float)f[10] < (float)0.466666669) {
-                if ((float)f[13] < (float)1.75) {
-                    return 0.072284944000000004;
+            if ((float)f[38] < (float)0.523977101) {
+                if ((float)f[53] < (float)0.25) {
+                    return 0.27669704000000001;
                 } else {
-                    return -0.053094624999999999;
+                    return -0.39860010000000001;
                 }
             } else {
-                if ((float)f[36] < (float)0.134253114) {
-                    return -0.020342536000000001;
+                if ((float)f[21] < (float)24) {
+                    return 0.37524304000000003;
                 } else {
-                    return 0.23193411999999999;
+                    return 0.73004173999999999;
                 }
             }
         }
@@ -6028,55 +6024,63 @@ static double ffmetric_vvenc_xgb_tree_91(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_92(const double *f)
 {
-    if ((float)f[12] < (float)1.0333333) {
-        if ((float)f[30] < (float)0.240432858) {
-            if ((float)f[18] < (float)3.25132942) {
-                if ((float)f[13] < (float)1.4666667) {
-                    return -0.040152673;
+    if ((float)f[45] < (float)1028) {
+        if ((float)f[15] < (float)5.64921618) {
+            if ((float)f[3] < (float)2.39225435) {
+                if ((float)f[56] < (float)3) {
+                    return -0.027764354000000002;
                 } else {
-                    return -0.92339130000000003;
+                    return -0.14844147999999999;
                 }
             } else {
-                if ((float)f[0] < (float)3.1513195) {
-                    return -0.44756173999999999;
+                if ((float)f[32] < (float)0.0364151001) {
+                    return -0.012175871;
                 } else {
-                    return 0.34608351999999998;
+                    return 0.027103728000000001;
                 }
             }
         } else {
-            if ((float)f[0] < (float)3.09249187) {
-                return 1.1003845000000001;
+            if ((float)f[21] < (float)19) {
+                if ((float)f[47] < (float)411.25) {
+                    return -0.0096479400000000007;
+                } else {
+                    return 0.040847432000000003;
+                }
             } else {
-                return 0.20289447999999999;
+                if ((float)f[38] < (float)1.22801161) {
+                    return 0.030151844000000001;
+                } else {
+                    return 0.15154776;
+                }
             }
         }
     } else {
-        if ((float)f[3] < (float)2.95784879) {
-            if ((float)f[20] < (float)1.80556631) {
-                if ((float)f[23] < (float)50.25) {
-                    return -0.050586241999999997;
+        if ((float)f[21] < (float)31) {
+            if ((float)f[54] < (float)2.5) {
+                if ((float)f[21] < (float)28) {
+                    return 0.0048578023000000001;
                 } else {
-                    return -0.33415573999999998;
+                    return 0.083500950000000004;
                 }
             } else {
-                if ((float)f[57] < (float)0.0430382602) {
-                    return 0.51259803999999998;
+                if ((float)f[11] < (float)287.016663) {
+                    return -0.086995589999999998;
                 } else {
-                    return 0.0032650027000000002;
+                    return -0.76259463999999999;
                 }
             }
         } else {
-            if ((float)f[1] < (float)1.28119433) {
-                if ((float)f[23] < (float)41) {
-                    return -0.033038789999999998;
+            if ((float)f[5] < (float)0.0166666675) {
+                if ((float)f[1] < (float)0.435179502) {
+                    return 1.8198756;
                 } else {
-                    return -0.83990710000000002;
+                    return 0.27080599999999999;
                 }
             } else {
-                if ((float)f[8] < (float)0.0500000007) {
-                    return 0.08283227;
+                if ((float)f[12] < (float)25.2000008) {
+                    return 0.059868693000000001;
                 } else {
-                    return -0.011973943000000001;
+                    return 0.40757236000000002;
                 }
             }
         }
@@ -6085,59 +6089,63 @@ static double ffmetric_vvenc_xgb_tree_92(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_93(const double *f)
 {
-    if ((float)f[27] < (float)0.0643179789) {
-        if ((float)f[38] < (float)0.272313505) {
-            if ((float)f[56] < (float)3) {
-                if ((float)f[20] < (float)4.80951881) {
-                    return -0.046575736;
+    if ((float)f[8] < (float)1) {
+        if ((float)f[45] < (float)512) {
+            if ((float)f[15] < (float)5.75796127) {
+                if ((float)f[45] < (float)61) {
+                    return 0.11031301;
                 } else {
-                    return 0.039330813999999999;
+                    return -0.032278336999999997;
                 }
             } else {
-                return -1.127097;
+                if ((float)f[21] < (float)20) {
+                    return 0.010567877;
+                } else {
+                    return 0.075384699999999999;
+                }
             }
         } else {
-            if ((float)f[5] < (float)0.366666675) {
-                if ((float)f[12] < (float)18.2833328) {
-                    return 0.10166086000000001;
+            if ((float)f[48] < (float)245) {
+                if ((float)f[14] < (float)1.56666672) {
+                    return 0.0079296969999999994;
                 } else {
-                    return -0.52628845000000002;
+                    return 0.048852901999999997;
                 }
             } else {
-                if ((float)f[30] < (float)0.146935135) {
-                    return 0.31199284999999999;
+                if ((float)f[14] < (float)1.2833333) {
+                    return -0.24534117;
                 } else {
-                    return 0.094134969999999998;
+                    return -0.0062314183000000004;
                 }
             }
         }
     } else {
-        if ((float)f[31] < (float)0.232601285) {
-            if ((float)f[37] < (float)0.0985014811) {
-                if ((float)f[30] < (float)0.131196246) {
-                    return 0.034365689999999997;
+        if ((float)f[15] < (float)4.62726355) {
+            if ((float)f[47] < (float)59.75) {
+                if ((float)f[45] < (float)364) {
+                    return -0.11509899;
                 } else {
-                    return -0.091534879999999999;
+                    return -0.63442620000000005;
                 }
             } else {
-                if ((float)f[1] < (float)0.587828755) {
-                    return -0.67848885000000003;
+                if ((float)f[2] < (float)46.7000008) {
+                    return -2.5744845999999999;
                 } else {
-                    return 0.0030890862000000001;
+                    return -1.3633816999999999;
                 }
             }
         } else {
-            if ((float)f[4] < (float)1) {
-                if ((float)f[29] < (float)0.140414804) {
-                    return -1.0312060000000001;
+            if ((float)f[15] < (float)5.17308998) {
+                if ((float)f[27] < (float)0.4587695) {
+                    return -1.5543152;
                 } else {
-                    return -0.037740256999999999;
+                    return -0.18550522999999999;
                 }
             } else {
-                if ((float)f[11] < (float)49.1833344) {
-                    return -1.1994547;
+                if ((float)f[36] < (float)0.09612526) {
+                    return -0.37621232999999998;
                 } else {
-                    return -0.076311459999999998;
+                    return -0.021078154000000002;
                 }
             }
         }
@@ -6146,63 +6154,63 @@ static double ffmetric_vvenc_xgb_tree_93(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_94(const double *f)
 {
-    if ((float)f[45] < (float)420) {
-        if ((float)f[20] < (float)1.87390828) {
-            if ((float)f[17] < (float)3.20395875) {
-                if ((float)f[46] < (float)542.5) {
-                    return -0.055446815000000003;
+    if ((float)f[12] < (float)134.483337) {
+        if ((float)f[50] < (float)425.966675) {
+            if ((float)f[38] < (float)0.20140931) {
+                if ((float)f[19] < (float)1.66897309) {
+                    return -0.013373751999999999;
                 } else {
-                    return -1.0973662;
+                    return 0.054287995999999998;
                 }
             } else {
-                if ((float)f[48] < (float)152.875) {
-                    return -0.35233991999999997;
+                if ((float)f[45] < (float)1267) {
+                    return -0.0082600910000000007;
                 } else {
-                    return -1.1408716000000001;
+                    return 0.049480084000000001;
                 }
             }
         } else {
-            if ((float)f[0] < (float)2.10125208) {
-                if ((float)f[53] < (float)-0.75) {
-                    return -0.5564675;
+            if ((float)f[57] < (float)0.153712392) {
+                if ((float)f[12] < (float)53.5) {
+                    return -0.35428798;
                 } else {
-                    return 0.44995185999999998;
+                    return -0.12374748000000001;
                 }
             } else {
-                if ((float)f[5] < (float)0.0333333351) {
-                    return -0.15844388000000001;
+                if ((float)f[56] < (float)-0.966666639) {
+                    return -0.067386390000000004;
                 } else {
-                    return -0.0039304470000000001;
+                    return 0.088928400000000005;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)36) {
-            if ((float)f[52] < (float)2.5) {
-                if ((float)f[3] < (float)2.89061403) {
-                    return -0.00095719369999999998;
+        if ((float)f[22] < (float)27) {
+            if ((float)f[38] < (float)0.277361095) {
+                if ((float)f[8] < (float)0.0166666675) {
+                    return -0.079916509999999996;
                 } else {
-                    return 0.042452650000000001;
+                    return 0.011405408000000001;
                 }
             } else {
-                if ((float)f[46] < (float)1027.5) {
-                    return -0.17139209999999999;
+                if ((float)f[27] < (float)0.0751904026) {
+                    return 0.10015327;
                 } else {
-                    return -1.7369060000000001;
+                    return 0.029356895000000001;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.15359831) {
-                if ((float)f[14] < (float)2.4666667) {
-                    return 0.036332459999999997;
+            if ((float)f[38] < (float)0.56282258) {
+                if ((float)f[53] < (float)0.25) {
+                    return 0.24880509000000001;
                 } else {
-                    return 0.71019553999999996;
+                    return -0.27814758000000001;
                 }
             } else {
-                if ((float)f[10] < (float)0.233333334) {
-                    return 0.13362478;
+                if ((float)f[22] < (float)32) {
+                    return 0.48683019999999999;
                 } else {
-                    return 0.79689043999999998;
+                    return 0.84949315000000003;
                 }
             }
         }
@@ -6211,63 +6219,63 @@ static double ffmetric_vvenc_xgb_tree_94(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_95(const double *f)
 {
-    if ((float)f[19] < (float)1.57700288) {
-        if ((float)f[36] < (float)0.293939382) {
-            if ((float)f[8] < (float)0.966666639) {
-                if ((float)f[22] < (float)44.5) {
-                    return 0.33120495;
+    if ((float)f[20] < (float)1.48401296) {
+        if ((float)f[1] < (float)7.41247463) {
+            if ((float)f[3] < (float)3.21261644) {
+                if ((float)f[3] < (float)2.73003793) {
+                    return -0.68704580000000004;
                 } else {
-                    return -0.45990082999999998;
+                    return -0.090196009999999993;
                 }
             } else {
-                if ((float)f[34] < (float)0.111502357) {
-                    return 0.12067934;
+                if ((float)f[12] < (float)1.31666672) {
+                    return -0.45823795;
                 } else {
-                    return -0.29388246000000001;
+                    return -0.15844812999999999;
                 }
             }
         } else {
-            if ((float)f[34] < (float)0.339628965) {
-                if ((float)f[3] < (float)3.21274829) {
-                    return -0.111860655;
+            if ((float)f[45] < (float)512) {
+                if ((float)f[0] < (float)2.6665554) {
+                    return 0.12964992;
                 } else {
-                    return -0.30708942;
+                    return 0.62595590000000001;
                 }
             } else {
-                if ((float)f[37] < (float)0.330112338) {
-                    return 0.069403164000000003;
+                if ((float)f[15] < (float)4.926332) {
+                    return -0.2198387;
                 } else {
-                    return -0.30245820000000001;
+                    return 0.085994459999999995;
                 }
             }
         }
     } else {
-        if ((float)f[16] < (float)2.94303513) {
-            if ((float)f[20] < (float)1.74901009) {
-                if ((float)f[30] < (float)0.0317083672) {
-                    return 0.066920389999999996;
+        if ((float)f[16] < (float)2.87352324) {
+            if ((float)f[35] < (float)0.133018225) {
+                if ((float)f[1] < (float)5.58867311) {
+                    return 0.85366819999999999;
                 } else {
-                    return -0.12490101000000001;
+                    return 0.34467252999999998;
                 }
             } else {
-                if ((float)f[51] < (float)0) {
-                    return 0.16899131000000001;
+                if ((float)f[13] < (float)0.150000006) {
+                    return 0.016446993;
                 } else {
-                    return 0.64027160000000005;
+                    return 0.14302175;
                 }
             }
         } else {
-            if ((float)f[20] < (float)1.8815608) {
-                if ((float)f[3] < (float)2.85407829) {
-                    return -0.067768270000000005;
+            if ((float)f[35] < (float)0.494203746) {
+                if ((float)f[32] < (float)0.0439124219) {
+                    return -0.027449016999999999;
                 } else {
-                    return 0.011407372000000001;
+                    return 0.0054616179999999997;
                 }
             } else {
-                if ((float)f[48] < (float)82.125) {
-                    return 0.035353530000000001;
+                if ((float)f[21] < (float)32) {
+                    return -0.0033944657;
                 } else {
-                    return -0.0041455069999999997;
+                    return 0.077764650000000005;
                 }
             }
         }
@@ -6276,63 +6284,63 @@ static double ffmetric_vvenc_xgb_tree_95(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_96(const double *f)
 {
-    if ((float)f[45] < (float)990) {
-        if ((float)f[45] < (float)68) {
-            if ((float)f[22] < (float)36.5) {
-                if ((float)f[15] < (float)3.77981281) {
-                    return 0.32830513;
+    if ((float)f[45] < (float)671) {
+        if ((float)f[28] < (float)0.0294660088) {
+            if ((float)f[8] < (float)0.966666639) {
+                if ((float)f[35] < (float)0.428713381) {
+                    return 0.15945541999999999;
                 } else {
-                    return -0.027067610999999998;
+                    return 0.051038273000000002;
                 }
             } else {
-                if ((float)f[0] < (float)2.20430446) {
-                    return 0.0050525129999999998;
+                if ((float)f[40] < (float)0.5) {
+                    return -0.094660599999999998;
                 } else {
-                    return 0.41800353000000001;
+                    return 0.026340889999999999;
                 }
             }
         } else {
-            if ((float)f[15] < (float)5.43929815) {
-                if ((float)f[45] < (float)358) {
-                    return -0.105557494;
+            if ((float)f[55] < (float)2.33333325) {
+                if ((float)f[31] < (float)0.017031651) {
+                    return -0.040602119999999998;
                 } else {
-                    return -0.011178588999999999;
+                    return 0.0025916480000000002;
                 }
             } else {
-                if ((float)f[21] < (float)30) {
-                    return 0.0046583535000000002;
+                if ((float)f[48] < (float)90.5) {
+                    return -0.0320012;
                 } else {
-                    return 0.2356133;
+                    return -0.32099387000000001;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)30) {
-            if ((float)f[55] < (float)2.13333344) {
-                if ((float)f[21] < (float)27) {
-                    return 0.0078290570000000004;
+        if ((float)f[48] < (float)255.875) {
+            if ((float)f[10] < (float)0.433333337) {
+                if ((float)f[47] < (float)239.75) {
+                    return 0.011507432;
                 } else {
-                    return 0.087029400000000007;
+                    return -0.068107570000000006;
                 }
             } else {
-                if ((float)f[13] < (float)2.88333344) {
-                    return 0.0045529165999999999;
+                if ((float)f[21] < (float)29) {
+                    return 0.030793315000000002;
                 } else {
-                    return -0.14777766000000001;
+                    return 0.13949244;
                 }
             }
         } else {
-            if ((float)f[46] < (float)881) {
-                if ((float)f[13] < (float)0.433333337) {
-                    return 0.13612764999999999;
+            if ((float)f[14] < (float)2.58333325) {
+                if ((float)f[56] < (float)-0.233333334) {
+                    return -0.02289472;
                 } else {
-                    return -0.002984984;
+                    return -0.13675049;
                 }
             } else {
-                if ((float)f[38] < (float)1.04203176) {
-                    return 0.17582178000000001;
+                if ((float)f[57] < (float)0.0759347156) {
+                    return 0.44137436000000002;
                 } else {
-                    return 0.65288615000000005;
+                    return 0.010898911000000001;
                 }
             }
         }
@@ -6341,63 +6349,63 @@ static double ffmetric_vvenc_xgb_tree_96(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_97(const double *f)
 {
-    if ((float)f[12] < (float)128.733337) {
-        if ((float)f[50] < (float)592.666687) {
-            if ((float)f[13] < (float)1.2166667) {
-                if ((float)f[31] < (float)0.0169388819) {
-                    return -0.018575972;
+    if ((float)f[32] < (float)0.393424124) {
+        if ((float)f[37] < (float)0.0922916606) {
+            if ((float)f[51] < (float)1) {
+                if ((float)f[0] < (float)4.38075209) {
+                    return -0.077021115000000001;
                 } else {
-                    return 0.018004996999999998;
+                    return 0.025853306;
                 }
             } else {
-                if ((float)f[5] < (float)0.0500000007) {
-                    return -0.10880586;
+                if ((float)f[34] < (float)0.0165444985) {
+                    return 0.53770580000000001;
                 } else {
-                    return -0.012905061000000001;
+                    return 0.078771784999999997;
                 }
             }
         } else {
-            if ((float)f[57] < (float)0.158719018) {
-                if ((float)f[10] < (float)1) {
-                    return -0.047260266000000002;
+            if ((float)f[32] < (float)0.0664141327) {
+                if ((float)f[48] < (float)492.375) {
+                    return -0.0030306738000000001;
                 } else {
-                    return -0.39610872000000003;
+                    return -0.21105504;
                 }
             } else {
-                if ((float)f[30] < (float)0.186778948) {
-                    return 0.030638729999999999;
+                if ((float)f[19] < (float)2.7357142) {
+                    return 0.10320070000000001;
                 } else {
-                    return -0.21781420000000001;
+                    return 0.0095596080000000007;
                 }
             }
         }
     } else {
-        if ((float)f[21] < (float)23) {
-            if ((float)f[21] < (float)15) {
-                if ((float)f[34] < (float)0.092049405) {
-                    return -0.0054671996999999996;
+        if ((float)f[5] < (float)0.266666681) {
+            if ((float)f[12] < (float)14.7833338) {
+                if ((float)f[45] < (float)443) {
+                    return 0.81564426000000001;
                 } else {
-                    return 0.04719127;
+                    return -0.17085712;
                 }
             } else {
-                if ((float)f[38] < (float)0.352001011) {
-                    return 0.035137202999999999;
+                if ((float)f[31] < (float)0.22959283) {
+                    return -0.945909;
                 } else {
-                    return 0.10595011;
+                    return -0.17415174999999999;
                 }
             }
         } else {
-            if ((float)f[38] < (float)0.563377619) {
-                if ((float)f[20] < (float)3.6244185) {
-                    return -0.58805399999999997;
+            if ((float)f[49] < (float)223.333328) {
+                if ((float)f[15] < (float)4.87484694) {
+                    return 0.40840252999999999;
                 } else {
-                    return 0.21704499999999999;
+                    return 0.12104576;
                 }
             } else {
-                if ((float)f[15] < (float)4.66763973) {
-                    return 0.28046283;
+                if ((float)f[38] < (float)0.190243781) {
+                    return 0.013435647;
                 } else {
-                    return 0.61973332999999997;
+                    return 0.14680260000000001;
                 }
             }
         }
@@ -6406,59 +6414,63 @@ static double ffmetric_vvenc_xgb_tree_97(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_98(const double *f)
 {
-    if ((float)f[28] < (float)0.229298681) {
-        if ((float)f[30] < (float)0.240432858) {
-            if ((float)f[12] < (float)1.01666665) {
-                if ((float)f[18] < (float)3.30287337) {
-                    return -0.037127286000000002;
+    if ((float)f[5] < (float)0.0166666675) {
+        if ((float)f[15] < (float)4.33175135) {
+            if ((float)f[30] < (float)0.214053944) {
+                if ((float)f[17] < (float)3.27377129) {
+                    return -0.071524959999999999;
                 } else {
-                    return -0.33327422000000001;
+                    return -0.76753629999999995;
                 }
             } else {
-                if ((float)f[8] < (float)1) {
-                    return 0.0068212480000000002;
+                if ((float)f[36] < (float)0.144300967) {
+                    return 0.98228245999999997;
                 } else {
-                    return -0.14724092;
+                    return 0.29538103999999998;
                 }
             }
         } else {
-            if ((float)f[15] < (float)3.95404935) {
-                return -1.1921134;
-            } else {
-                if ((float)f[12] < (float)1.26666665) {
-                    return 0.82962285999999996;
+            if ((float)f[3] < (float)2.96586037) {
+                if ((float)f[30] < (float)0.101651065) {
+                    return -0.026962698;
                 } else {
-                    return -0.11678802000000001;
+                    return 0.082429269999999999;
+                }
+            } else {
+                if ((float)f[32] < (float)0.0310883466) {
+                    return 0.24705629000000001;
+                } else {
+                    return 0.043579485000000001;
                 }
             }
         }
     } else {
-        if ((float)f[56] < (float)2) {
-            if ((float)f[38] < (float)0.113077648) {
-                if ((float)f[22] < (float)43.5) {
-                    return -0.29584345000000001;
+        if ((float)f[12] < (float)1.0333333) {
+            if ((float)f[49] < (float)22.0666676) {
+                if ((float)f[15] < (float)3.99418521) {
+                    return 0.20596991000000001;
                 } else {
-                    return -1.3836842;
+                    return -0.099505869999999996;
                 }
             } else {
-                if ((float)f[46] < (float)1124.5) {
-                    return -0.017574607999999999;
+                if ((float)f[22] < (float)32.5) {
+                    return 0.12419573;
                 } else {
-                    return 0.096798114000000005;
+                    return -0.38748937999999999;
                 }
             }
         } else {
-            if ((float)f[8] < (float)0.850000024) {
-                if ((float)f[15] < (float)5.12561798) {
-                    return -0.49947829999999999;
+            if ((float)f[57] < (float)0.0543363728) {
+                if ((float)f[48] < (float)107.25) {
+                    return 0.036344509999999997;
                 } else {
-                    return -0.00024114431;
+                    return -0.26336591999999998;
                 }
             } else {
-                if ((float)f[34] < (float)0.126402944) {
-                    return 0.10511922999999999;
+                if ((float)f[10] < (float)0.166666672) {
+                    return -0.049191440000000003;
                 } else {
-                    return -0.44665875999999999;
+                    return 0.0014278477999999999;
                 }
             }
         }
@@ -6467,63 +6479,63 @@ static double ffmetric_vvenc_xgb_tree_98(const double *f)
 
 static double ffmetric_vvenc_xgb_tree_99(const double *f)
 {
-    if ((float)f[35] < (float)0.693304181) {
-        if ((float)f[32] < (float)0.0156418979) {
-            if ((float)f[38] < (float)0.269787431) {
-                if ((float)f[15] < (float)4.83162022) {
-                    return -0.18213038000000001;
+    if ((float)f[36] < (float)0.163873747) {
+        if ((float)f[5] < (float)0.899999976) {
+            if ((float)f[49] < (float)321.200012) {
+                if ((float)f[22] < (float)37) {
+                    return 0.0034936572999999999;
                 } else {
-                    return 0.044135977;
+                    return -0.11224357;
                 }
             } else {
-                if ((float)f[15] < (float)5.2574048) {
-                    return -0.10896029;
+                if ((float)f[57] < (float)0.163748413) {
+                    return -0.2182298;
                 } else {
-                    return -0.023877290999999998;
+                    return 0.083054654000000006;
                 }
             }
         } else {
-            if ((float)f[35] < (float)0.278991789) {
-                if ((float)f[32] < (float)0.0659377649) {
-                    return -0.033866159999999999;
+            if ((float)f[21] < (float)21) {
+                if ((float)f[3] < (float)1.9077599) {
+                    return 0.056741060000000003;
                 } else {
-                    return 0.0048714810000000004;
+                    return -0.015117021;
                 }
             } else {
-                if ((float)f[9] < (float)2.9333334) {
-                    return 0.017778983000000002;
+                if ((float)f[38] < (float)0.523977101) {
+                    return 0.10444303000000001;
                 } else {
-                    return 0.19373805999999999;
+                    return 0.40323827000000001;
                 }
             }
         }
     } else {
-        if ((float)f[9] < (float)2.91666675) {
-            if ((float)f[38] < (float)0.973571301) {
-                if ((float)f[12] < (float)1.35000002) {
-                    return -0.056654102999999997;
+        if ((float)f[32] < (float)0.0439124219) {
+            if ((float)f[48] < (float)408.25) {
+                if ((float)f[3] < (float)2.31697249) {
+                    return -0.087835944999999999;
                 } else {
-                    return 0.019113204000000002;
+                    return 0.0004802707;
                 }
             } else {
-                if ((float)f[56] < (float)1.36666667) {
-                    return 0.042075977000000001;
+                if ((float)f[9] < (float)0.233333334) {
+                    return -0.10180654;
                 } else {
-                    return 0.23519503;
+                    return -0.60366070000000005;
                 }
             }
         } else {
-            if ((float)f[38] < (float)0.379001856) {
-                if ((float)f[37] < (float)0.455567926) {
-                    return 0.020854854999999999;
+            if ((float)f[21] < (float)28) {
+                if ((float)f[52] < (float)1) {
+                    return 0.0096788819999999998;
                 } else {
-                    return -0.46150770000000002;
+                    return 0.20971007999999999;
                 }
             } else {
-                if ((float)f[28] < (float)0.100270599) {
-                    return 0.38796770000000003;
+                if ((float)f[31] < (float)0.168845713) {
+                    return 0.087504769999999996;
                 } else {
-                    return 0.91327332999999999;
+                    return -0.20436789999999999;
                 }
             }
         }

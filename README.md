@@ -29,7 +29,7 @@ Only minimal hooks are added to FFmpeg's `libavcodec/libx264.c`, `libavcodec/lib
 
 ## Models
 
-All models are XGBoost regressors (100 trees, depth 4) that predict **VMAF v1** (`vmaf_v1.0.16_3d0h`). They were trained on videos encoded at 1080p, 30 fps, 2-second segments, CRF 14–44: 10,000 videos with the `medium` preset for libx264 and libx265, 6,102 videos with SVT-AV1 1.8.0's default preset for libsvtav1, and 2,839 videos with VVenC 1.11's `medium` preset at QP 14–44 for libvvenc (VVenC has no CRF mode).
+All models are XGBoost regressors (100 trees, depth 4) that predict **VMAF v1** (`vmaf_v1.0.16_3d0h`). They were trained on 10,000 videos per encoder, encoded at 1080p, 30 fps, 2-second segments: libx264 and libx265 with the `medium` preset at CRF 14–44, libsvtav1 with SVT-AV1 1.8.0's default preset at CRF 14–63, and libvvenc with VVenC 1.11's `medium` preset at QP 14–44 (VVenC has no CRF mode).
 
 Accuracy on held-out videos (80/20 split by video; each model trained on the other 80%):
 
@@ -37,16 +37,14 @@ Accuracy on held-out videos (80/20 split by video; each model trained on the oth
 |---|---|---|---|---|---|---|
 | libx264 | 8,000 / 2,000 | 0.945 | 2.85 | 4.20 | 0.972 | 0.973 |
 | libx265 | 8,000 / 2,000 | 0.956 | 2.39 | 3.42 | 0.978 | 0.975 |
-| libsvtav1 | 4,882 / 1,220 | 0.691 | 1.90 | 2.67 | 0.834 | 0.836 |
-| libvvenc | 2,268 / 567 | 0.886 | 2.92 | 4.51 | 0.941 | 0.942 |
+| libsvtav1 | 8,000 / 2,000 | 0.844 | 2.60 | 3.71 | 0.919 | 0.904 |
+| libvvenc | 8,000 / 2,000 | 0.883 | 2.87 | 4.39 | 0.940 | 0.939 |
 
-The shipped models were then retrained on all videos (10,000 for libx264 and libx265, 6,102 for libsvtav1, 2,839 for libvvenc).
+The shipped models were then retrained on all 10,000 videos.
 
-The libvvenc model is preliminary: the VVenC dataset is still being encoded (2,839 of 10,000 videos so far), and it will be retrained as more videos are labeled.
+The libsvtav1 and libvvenc models are less accurate than the libx264 and libx265 ones, mainly because these encoders return only the bitstream, so FFmetric sees only what is written in the frame headers.
 
-The libsvtav1 model is less accurate than the others, partly because SVT-AV1 exposes far fewer statistics to FFmpeg (only what is written in the AV1 frame headers). Its scores also vary much less (VMAF standard deviation 4.7, against 16.4 for libx265), which is why its MAE is lower even though PLCC and R² are lower.
-
-FFmetric computes 80 features for libx264, 252 for libx265, 78 for libsvtav1 and 58 for libvvenc. Features the model never uses are removed during training, so the shipped models read 75 (libx264), 117 (libx265), 64 (libsvtav1) and 54 (libvvenc) of them; the header comments mark the rest as unused. No feature depends on the machine (no timing, threading or speed values).
+FFmetric computes 80 features for libx264, 252 for libx265, 78 for libsvtav1 and 58 for libvvenc. Features the model never uses are removed during training, so the shipped models read 75 (libx264), 117 (libx265), 66 (libsvtav1) and 55 (libvvenc) of them; the header comments mark the rest as unused. No feature depends on the machine (no timing, threading or speed values).
 
 No feature depends on the length of the video: frame-type and scene-cut counts are used as fractions of all frames, and the bitrate is used instead of the total size.
 
@@ -325,7 +323,7 @@ FFmetric/
 - The models were trained on 2-second, 1080p, 30 fps segments encoded with the `medium` preset in CRF mode. Predictions for other resolutions, presets or rate-control modes are outside the training data and may be less accurate. The features do not depend on video length, but the models have not yet been validated on long videos.
 - The libx265 model assumes x265's default 64x64 CTU size.
 - The libsvtav1 model was trained with SVT-AV1 1.8.0 at its default preset and settings (hierarchical 16-frame mini-GOP). Other SVT-AV1 versions, presets or GOP structures may change the frame headers and lower accuracy.
-- The libvvenc model was trained with VVenC 1.11 at the `medium` preset in fixed-QP mode (QP 14–44) on 2,839 videos, so treat its predictions as preliminary. Rate-control modes, other presets or VVenC versions may lower accuracy.
+- The libvvenc model was trained with VVenC 1.11 at the `medium` preset in fixed-QP mode (QP 14–44). Rate-control modes, other presets or VVenC versions may lower accuracy.
 - `chmod +x install.sh` is needed only if you want to run the installer directly as `./install.sh`.
 - You can avoid `chmod` by running the installer with `bash install.sh /path/to/ffmpeg`.
 - If installation fails, check the timestamped backup files created by `install.sh`.
