@@ -202,17 +202,22 @@ void ffmetric_parse_x264_log(FFMetricContext *ctx, const char *line)
 
 static void ffmetric_fill_features(const FFMetricContext *ctx, double *f)
 {
+    /* Frame counts enter the model as fractions of all frames, so the
+     * features do not depend on the length of the video. */
+    int total = ctx->i_count + ctx->p_count + ctx->b_count;
+    double frac = total > 0 ? 1.0 / total : 0.0;
+
     f[0]  = ctx->output_bitrate_kbps;
 
-    f[1]  = ctx->i_count;
+    f[1]  = ctx->i_count * frac;
     f[2]  = ctx->i_avg_qp;
     f[3]  = ctx->i_size;
 
-    f[4]  = ctx->p_count;
+    f[4]  = ctx->p_count * frac;
     f[5]  = ctx->p_avg_qp;
     f[6]  = ctx->p_size;
 
-    f[7]  = ctx->b_count;
+    f[7]  = ctx->b_count * frac;
     f[8]  = ctx->b_avg_qp;
     f[9]  = ctx->b_size;
 

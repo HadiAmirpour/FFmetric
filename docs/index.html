@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFmetric</title>
+<meta name="claude:search" content="Project page for FFmetric, an FFmpeg extension that predicts VMAF video quality during encoding from encoder statistics. A dark hero plays a terminal encode ending in the predicted score, followed by method, results charts, install steps and a citation. Academic project page, landing page.">
+<meta name="description" content="FFmetric predicts VMAF inside FFmpeg from encoder statistics, without decoding and without the reference video. Supports libx264, libx265, libsvtav1 and libvvenc.">
+<meta property="og:title" content="FFmetric: Perceptual Quality Prediction Inside FFmpeg">
+<meta property="og:description" content="Predict VMAF during encoding with one flag: -ffmetric 1. No decoding, no reference.">
+<meta property="og:image" content="static/images/pred_vs_vmaf.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research tool's project page, read by codec engineers
+   IDEA an encoder's console log: the page is an FFmpeg run that ends in one number
+   PICTURE a live terminal replaying a real x264 encode, ending in "FFmetric: 95.34", beside a readout of predicted vs measured VMAF
+   COLOUR white and a slight grey #f5f6f8 alternating by section; ink #111417; blue #1f6fd1 marks the prediction and links, matching the charts; the terminal stays dark
+   TYPE Inter Tight 700 display + Inter text + JetBrains Mono for console
+   LAYOUT laptop: nav, title across the top, terminal (62%) and readout (38%) beneath; phone: title, terminal, readout stacked */
+:root{color-scheme:light dark;
+  --night:#16191c;--night-2:#1f2428;--night-line:#30363c;--night-ink:#e9edf0;--night-ink-2:#9aa4ad;
+  --accent:light-dark(#1f6fd1,#5aa2f0);--blue:#257de0;
+  --bg:light-dark(#ffffff,#121518);--ink:light-dark(#111417,#e9edf0);--ink-2:light-dark(#4d565e,#a3adb6);
+  --line:light-dark(#dfe3e7,#2c3238);--panel:light-dark(#f5f6f8,#1a1e22);--code:light-dark(#16191c,#0c0e10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+code{font-size:.9em;white-space:nowrap}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:19px;color:var(--ink-2);max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{background:var(--bg);color:var(--ink);padding-top:22px}
+nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:15px}
+nav .logo{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;margin:clamp(40px,6vw,76px) 0 34px}
+.hero h1{font-size:clamp(38px,5vw,62px);max-width:16ch}
+.hero .sub{font-size:19px;color:var(--ink-2);max-width:46ch;margin:18px 0 0}
+.who{font-size:15px;color:var(--ink-2);margin-bottom:18px}
+.who a{color:var(--ink);text-decoration:none;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero-top .btns{flex-wrap:nowrap;gap:8px}
+.hero-top .btn{padding:10px 14px;font-size:14.5px;white-space:nowrap}
+@media(max-width:420px){.hero-top .btns{flex-wrap:wrap}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink-2)}
+.btn.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.off{opacity:.45;pointer-events:none}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.stage{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;padding-bottom:clamp(40px,5vw,72px)}
+.term{background:#0d0f11;border:1px solid var(--night-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:440px}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--night-line);font-size:13px;color:var(--night-ink-2)}
+.term-bar b{width:11px;height:11px;border-radius:50%;background:#3a4147;display:inline-block}
+.term-bar span{margin-left:10px}
+.term-bar button{margin-left:auto;background:none;border:1px solid var(--night-line);color:var(--night-ink-2);border-radius:6px;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}
+.term-bar button:hover{color:#fff;border-color:#5a646d}
+.term pre{margin:0;padding:16px 18px;font-size:13px;line-height:1.55;color:#c9d1d8;overflow-x:auto;flex:1;white-space:pre}
+.term .cmd{color:#fff}
+.term .cmd em{font-style:normal;color:#7cbcff;font-weight:600}
+.term .dim{color:#6f7a83}
+.term .score{color:#fff;background:#1f6fd1;padding:1px 6px;border-radius:3px;font-weight:600}
+.cursor{display:inline-block;width:8px;height:15px;background:#c9d1d8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.readout{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:24px 24px 20px;display:flex;flex-direction:column}
+.readout .k{font-size:14px;font-weight:600;color:var(--ink-2)}
+.readout .big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(64px,7vw,96px);line-height:1;letter-spacing:-.03em;color:var(--accent);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.readout .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:11px 0;font-size:15px}
+.readout .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{margin:14px 0 18px}
+.meter .scale{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink-2) 20%,transparent),color-mix(in srgb,var(--ink-2) 45%,transparent))}
+.meter .tick{position:absolute;top:-6px;width:3px;height:22px;border-radius:2px;transform:translateX(-50%)}
+.meter .tick.p{background:var(--accent)}
+.meter .tick.m{background:var(--ink)}
+.meter .lbls{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:8px}
+.readout .note{font-size:13px;color:var(--ink-2);margin-top:auto;padding-top:8px}
+
+/* ---------- figures row ---------- */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:22px 20px 20px;border-left:1px solid var(--line)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(32px,3.6vw,46px);letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.figs span{font-size:15px;color:var(--ink-2)}
+
+/* ---------- abstract + compare ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.abstract p{color:var(--ink);font-size:17px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-weight:600;color:var(--ink-2);font-size:14px}
+.cmp td:first-child{color:var(--ink-2)}
+.cmp .y{color:var(--accent);font-weight:600}
+.cmp .n{font-weight:600}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 22px 10px}
+.panel h3{margin-bottom:10px}
+
+/* ---------- method ---------- */
+.grey{background:var(--panel)}
+.method{background:var(--bg)}
+.pipe{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;margin:26px 0 28px;overflow-x:auto}
+.pipe svg{width:100%;min-width:640px;height:auto;display:block}
+.pipe text{font-family:Inter,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{border-top:2px solid var(--ink);padding-top:16px}
+.col .meta{font-size:14px;color:var(--ink-2);margin-bottom:10px}
+.col p{font-size:15.5px;color:var(--ink-2)}
+.col ul{margin:0;padding-left:18px;font-size:15.5px}
+.col li{margin-bottom:5px}
+
+/* ---------- results ---------- */
+.tbl{overflow-x:auto;margin:22px 0 8px}
+table.res{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:12px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.res th:first-child,.res td:first-child{text-align:left}
+.res th{font-weight:600;font-size:14px;color:var(--ink-2)}
+.res td:first-child{font-weight:600}
+.res .bar{display:inline-block;height:8px;border-radius:4px;background:var(--blue);vertical-align:1px;margin-right:10px}
+.small{font-size:14px;color:var(--ink-2);max-width:80ch}
+figure{margin:36px 0 0}
+figure .img{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+figcaption{font-size:15px;color:var(--ink-2);margin-top:12px;max-width:80ch}
+
+/* ---------- usage ---------- */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:26px;max-width:880px}
+.step h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.step h3 i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.step p{font-size:15px;color:var(--ink-2);margin-top:10px}
+.code{position:relative;background:var(--code);border-radius:10px;margin-top:10px}
+.code pre{margin:0;padding:15px 16px;padding-right:72px;overflow-x:auto;color:#d7dee4;font-size:13.5px;line-height:1.6}
+.code pre em{font-style:normal;color:#7cbcff}
+.copy{position:absolute;top:9px;right:9px;background:#262c31;border:1px solid #3a4147;color:#c9d1d8;border-radius:6px;font:12px Inter,sans-serif;padding:4px 10px;cursor:pointer}
+.copy:hover{color:#fff;border-color:#5a646d}
+.out{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.out img{border:1px solid var(--line);border-radius:10px;background:#fff}
+.out p{font-size:15.5px;color:var(--ink-2)}
+
+/* ---------- cite + cta + footer ---------- */
+.cta{background:var(--panel);color:var(--ink)}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.cta p{color:var(--ink-2);font-size:19px;max-width:62ch}
+.code.bib{background:var(--bg);border:1px solid var(--line)}
+.code.bib pre{color:var(--ink)}
+.code.bib .copy{background:var(--bg);border-color:var(--line);color:var(--ink-2)}
+.code.bib .copy:hover{color:var(--ink);border-color:var(--ink-2)}
+footer{background:var(--bg);color:var(--ink-2);font-size:14px;border-top:1px solid var(--line);padding-block:24px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--ink)}
+
+@media(max-width:900px){
+  .hero-top,.stage,.two,.cta-grid,.out{grid-template-columns:minmax(0,1fr)}
+  .hero-top{gap:22px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs div:nth-child(3){border-left:0;padding-left:0}
+  .figs div:nth-child(n+3){border-top:1px solid var(--line)}
+  .term{min-height:0}
+}
+@media(max-width:600px){
+  nav{gap:16px}
+  nav .links{display:none}
+  .term pre{font-size:11.5px}
+  .res th,.res td{padding:8px 5px;font-size:13px}
+  .res .bar,.hide-sm{display:none}
+  .figs div{padding:16px 12px 14px}
+}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============================== hero ============================== -->
+<header class="hero band">
+  <div class="in">
+    <nav>
+      <a class="logo" href="#"><i></i>FFmetric</a>
+      <a class="links" href="#method">Method</a>
+      <a class="links" href="#results">Results</a>
+      <a class="links" href="#usage">Get started</a>
+      <a href="https://github.com/HadiAmirpour/FFmetric">GitHub</a>
+    </nav>
+
+    <div class="hero-top">
+      <div>
+        <!-- TODO: replace with the paper's final title -->
+        <h1>Perceptual quality prediction inside FFmpeg</h1>
+        <p class="sub">FFmetric predicts VMAF while you encode, from statistics the encoder already computes. No decoding, no reference video, one flag.</p>
+      </div>
+      <div>
+        <!-- TODO: add co-authors and check the affiliation -->
+        <p class="who"><a href="https://github.com/HadiAmirpour">Hadi Amirpour</a> · University of Klagenfurt, Austria</p>
+        <div class="btns">
+          <a class="btn main" href="https://github.com/HadiAmirpour/FFmetric">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            Code
+          </a>
+          <!-- TODO: link the paper when it is public, and remove "off" -->
+          <a class="btn off" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.5H8V12zm0 3.5h8V17H8v-1.5z"/></svg>
+            Paper (soon)
+          </a>
+          <a class="btn" href="#usage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3V4zm2 2v12h14V6H5zm2 3.5 1.4-1.4L12.3 12l-3.9 3.9L7 14.5 9.5 12 7 9.5zM13 14h4v2h-4v-2z"/></svg>
+            Get started
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="term" aria-label="Terminal replaying an x264 encode with FFmetric enabled">
+        <div class="term-bar"><b></b><b></b><b></b><span>ffmpeg · libx264 · CRF 22</span><button type="button" id="replay">Replay</button></div>
+<pre id="log"><span class="cmd">$ ffmpeg -i clip_1080p.y4m -c:v libx264 -crf 22 <em>-ffmetric 1</em> out.mp4</span>
+<span class="dim">frame=   60 fps= 58 Lsize= 1631KiB time=00:00:01.93 bitrate=6912.1kbits/s</span>
+frame I:1     Avg QP:22.12  size:427839
+frame P:15    Avg QP:23.25  size: 64130
+frame B:44    Avg QP:27.60  size:  6378
+consecutive B-frames:  1.7%  0.0%  5.0% 93.3%
+mb I  I16..4:  0.2% 65.2% 34.6%
+mb P  I16..4:  0.4%  1.7%  0.4%  P16..4: 42.4% 22.0% 19.4%  0.0%  0.0%    skip:13.7%
+mb B  I16..4:  0.0%  0.1%  0.0%  B16..8: 39.3%  1.7%  0.6%  direct: 0.6%  skip:57.7%
+8x8 transform intra:66.7% inter:60.2%
+coded y,uvDC,uvAC intra: 88.5% 96.7% 76.4% inter: 12.7% 15.9% 1.5%
+i16 v,h,dc,p: 33% 23% 14% 30%
+i8c dc,h,v,p: 50% 23% 17% 10%
+ref P L0: 60.0% 13.6% 15.4% 11.0%
+ref B L0: 80.3% 14.4%  5.4%
+kb/s:6681.72
+<span class="score">FFmetric: 95.34</span> <span class="cursor"></span></pre>
+      </div>
+
+      <aside class="readout" aria-label="Predicted against measured VMAF for this encode">
+        <div class="k">FFmetric prediction</div>
+        <div class="big" id="big">95.34</div>
+        <div class="meter" aria-hidden="true">
+          <div class="scale"><span class="tick m" style="left:89.9%"></span><span class="tick p" style="left:90.7%"></span></div>
+          <div class="lbls"><span>VMAF 50</span><span>75</span><span>100</span></div>
+        </div>
+        <div class="row"><span>Measured VMAF v1</span><b>94.97</b></div>
+        <div class="row"><span>Difference</span><b>0.37</b></div>
+        <div class="row"><span>Frames decoded to predict</span><b>0</b></div>
+        <div class="row"><span>Reference video needed</span><b>no</b></div>
+        <p class="note">Real output: a 2-second 1080p clip encoded on a laptop; VMAF measured afterwards with libvmaf for comparison.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== key figures ============================== -->
+<section class="band" style="padding-block:0">
+  <div class="in figs">
+    <div><b>4</b><span>encoders: x264, x265, SVT-AV1 and VVenC</span></div>
+    <div><b>0.978</b><span>PLCC with VMAF on held-out videos (x265)</span></div>
+    <div><b>10,000</b><span>videos used to train the x264 and x265 models</span></div>
+    <div><b>≤ 400</b><span>comparisons to evaluate a model, once per encode</span></div>
+  </div>
+</section>
+
+<!-- ============================== abstract ============================== -->
+<section class="band grey" id="abstract">
+  <div class="in two">
+    <div class="abstract">
+      <h2>Quality you get for free while encoding</h2>
+      <p>
+        Measuring perceptual quality with full-reference metrics such as VMAF requires decoding every encode and
+        comparing it frame by frame with the source, which can cost as much as the encoding itself. This makes
+        quality monitoring expensive in large-scale transcoding, bitrate-ladder construction and adaptive encoding.
+      </p>
+      <p>
+        FFmetric is an open-source extension of FFmpeg that predicts VMAF <i>during</i> encoding, using only
+        statistics the encoder already computes: quantization parameters, frame sizes, coding-mode decisions and,
+        for AV1 and VVC, the fields of the headers in the bitstream it writes. For each encoder, a compact XGBoost model (100 trees of
+        depth 4) is compiled into FFmpeg as plain C and evaluated once per encode.
+      </p>
+      <p>
+        Trained on 10,000 videos, FFmetric reaches a Pearson correlation of 0.972 with VMAF for libx264 and 0.978
+        for libx265 on held-out videos, 0.834 for libsvtav1, whose wrapper exposes far fewer statistics, and 0.941 for libvvenc, whose dataset is still being encoded.
+        It installs with one script that patches an FFmpeg source tree.
+      </p>
+    </div>
+    <div class="panel">
+      <h3>FFmetric next to measuring VMAF</h3>
+      <div style="overflow-x:auto">
+        <table class="cmp">
+          <thead><tr><th></th><th>VMAF</th><th>FFmetric</th></tr></thead>
+          <tbody>
+            <tr><td>Decodes the encode</td><td class="n">every frame</td><td class="y">no</td></tr>
+            <tr><td>Needs the source video</td><td class="n">yes</td><td class="y">no</td></tr>
+            <tr><td>Extra pass after encoding</td><td class="n">yes</td><td class="y">no</td></tr>
+            <tr><td>Changes the bitstream</td><td class="n">no</td><td class="y">no</td></tr>
+            <tr><td>Output</td><td class="n">measured score</td><td class="y">predicted score</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:12px">FFmetric is a prediction of VMAF. Use VMAF itself when you need the exact measurement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== method ============================== -->
+<section class="band method" id="method">
+  <div class="in">
+    <h2>How it works</h2>
+    <p class="lede">FFmetric sits in FFmpeg's encoder wrapper. It reads what each encoder already exposes, in the cheapest way for that encoder. No feature comes from decoding, from the source video or from the machine, and none depends on the length of the video.</p>
+
+    <div class="pipe">
+      <svg viewBox="0 0 900 230" role="img" aria-label="Pipeline: the input video enters the encoder inside FFmpeg, which writes an unchanged bitstream. During encoding, FFmetric collects the encoder statistics; an XGBoost model compiled in C turns them into a VMAF prediction printed at the end.">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a949c"/></marker></defs>
+        <rect x="150" y="10" width="600" height="210" rx="14" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="170" y="36" font-size="14" font-weight="600" fill="var(--ink-2)">FFmpeg</text>
+        <rect x="10" y="66" width="110" height="64" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="65" y="95" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">Input</text>
+        <text x="65" y="115" text-anchor="middle" font-size="13" fill="var(--ink-2)">video</text>
+        <rect x="186" y="58" width="200" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="286" y="91" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Encoder</text>
+        <text x="286" y="113" text-anchor="middle" font-size="13" fill="var(--ink-2)">x264 · x265 · SVT-AV1 · VVenC</text>
+        <rect x="436" y="58" width="134" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="503" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Encoder</text>
+        <text x="503" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">statistics</text>
+        <text x="503" y="125" text-anchor="middle" font-size="12" fill="var(--ink-2)">QP, sizes, modes</text>
+        <rect x="602" y="58" width="130" height="80" rx="10" fill="#16191c"/>
+        <text x="667" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">XGBoost</text>
+        <text x="667" y="106" text-anchor="middle" font-size="12" fill="#c9d1d8">100 trees in C</text>
+        <text x="667" y="124" text-anchor="middle" font-size="12" fill="#c9d1d8">≤ 400 comparisons</text>
+        <rect x="592" y="168" width="150" height="38" rx="6" fill="#1f6fd1"/>
+        <text x="667" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="JetBrains Mono, monospace">FFmetric: 95.34</text>
+        <rect x="780" y="66" width="110" height="64" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="835" y="95" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">Bitstream</text>
+        <text x="835" y="115" text-anchor="middle" font-size="13" fill="var(--ink-2)">unchanged</text>
+        <line x1="120" y1="98" x2="182" y2="98" stroke="#8a949c" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="386" y1="98" x2="432" y2="98" stroke="#8a949c" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="570" y1="98" x2="598" y2="98" stroke="#8a949c" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="667" y1="138" x2="667" y2="164" stroke="#8a949c" stroke-width="1.6" marker-end="url(#arr)"/>
+        <path d="M286 58 V 26 H 835 V 62" fill="none" stroke="#8a949c" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="560" y="20" text-anchor="middle" font-size="12" fill="var(--ink-2)">encoded packets</text>
+      </svg>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>libx264</h3>
+        <div class="meta">80 features · end-of-encode log</div>
+        <p>Parsed from x264's own summary statistics, read through its logging callback.</p>
+        <ul><li>I/P/B frame shares, QP and size</li><li>Macroblock, transform and intra-mode shares</li><li>Coded-block and reference statistics</li><li>Output bitrate</li></ul>
+      </div>
+      <div class="col">
+        <h3>libx265</h3>
+        <div class="meta">252 features · per-frame statistics</div>
+        <p>x265's per-frame statistics, averaged per frame type (I, P, B).</p>
+        <ul><li>QP, frame size and rate factor</li><li>CU and PU decisions per depth</li><li>Distortion, psy and residual energy</li><li>Luma/chroma levels and scene cuts</li></ul>
+      </div>
+      <div class="col">
+        <h3>libsvtav1</h3>
+        <div class="meta">78 features · AV1 frame headers</div>
+        <p>SVT-AV1 passes no statistics to FFmpeg, so FFmetric parses the frame headers it writes. Tiles are not decoded.</p>
+        <ul><li>Frame size and base_q_idx</li><li>Loop-filter and CDEF strengths</li><li>Per temporal layer and key frame</li><li>Bitrate and frame-size spread</li></ul>
+      </div>
+      <div class="col">
+        <h3>libvvenc</h3>
+        <div class="meta">58 features · VVC headers</div>
+        <p>VVenC also passes no statistics, so FFmetric reads the slice, picture and parameter-set headers with FFmpeg's VVC reader. Slice data is not decoded.</p>
+        <ul><li>Picture size and slice QP</li><li>ALF, LMCS and chroma QP offset</li><li>ALF coefficient magnitudes</li><li>Per temporal layer and key picture</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== results ============================== -->
+<section class="band grey" id="results">
+  <div class="in">
+    <h2>x264, x265 and VVenC predict VMAF with an average error under 3 points</h2>
+    <p class="lede">Accuracy against VMAF v1 (<code>vmaf_v1.0.16_3d0h</code>) on videos held out from training, split 80/20 by video. 1080p, 30 fps, 2-second segments, CRF 14 to 44 (QP 14 to 44 for VVenC).</p>
+    <div class="tbl">
+      <table class="res">
+        <thead><tr><th>Encoder</th><th class="hide-sm">Train / test videos</th><th style="text-align:left;padding-left:22px">PLCC</th><th>SROCC</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="small">The shipped models are retrained on all videos. x264 and x265 use the <code>medium</code> preset; SVT-AV1 1.8.0 its default preset; VVenC 1.11 the <code>medium</code> preset at fixed QP 14 to 44. The libvvenc model is preliminary: its dataset is still being encoded, so it is trained on 2,839 of 10,000 videos. SVT-AV1's scores vary much less in this data (standard deviation 4.7 VMAF points, against 16.4 for x265), so its MAE is lower although its correlation is lower.</p>
+
+    <figure>
+      <div class="img"><img src="static/images/pred_vs_vmaf.png" width="3200" height="840" alt="Four density plots of FFmetric prediction against measured VMAF v1 on held-out videos. x264 and x265 points lie tightly along the diagonal from VMAF 20 to 100; SVT-AV1 points cover only VMAF 48 to 100 and spread more around the diagonal; the 567 VVenC test videos follow the diagonal from VMAF 20 to 100 with more spread than x265." loading="lazy"></div>
+      <figcaption>Every held-out encode, prediction against measured VMAF v1 (darker means more encodes).</figcaption>
+    </figure>
+
+    <figure>
+      <div class="img"><img src="static/images/shap_importance.png" width="3520" height="1040" alt="Bar charts of mean absolute SHAP value per feature for each model. x264 is dominated by I-frame average QP (7.9 VMAF points); x265 by P-frame QP (4.8), I-frame QP (3.2) and B-frame rate factor (2.1); SVT-AV1 by bytes per quantizer (1.4) and key-frame size (1.1); VVenC by the QP of temporal layer 1 (5.2) and the chroma ALF coefficients (1.7)." loading="lazy"></div>
+      <figcaption>What the shipped models rely on (mean |SHAP|, in VMAF points). Quantization dominates for x264 and x265, followed by mode decisions; for SVT-AV1, frame size relative to the quantizer matters most; for VVenC, slice QP leads, followed by the chroma ALF coefficients.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== usage ============================== -->
+<section class="band method" id="usage">
+  <div class="in">
+    <h2>Add it to your FFmpeg build</h2>
+    <p class="lede">One script patches an FFmpeg source tree. It keeps backups, and running it twice changes nothing.</p>
+    <div class="steps">
+      <div class="step">
+        <h3><i>1</i>Get FFmpeg and FFmetric</h3>
+        <div class="code"><button class="copy" type="button">Copy</button><pre>git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg
+git clone https://github.com/HadiAmirpour/FFmetric.git</pre></div>
+      </div>
+      <div class="step">
+        <h3><i>2</i>Patch FFmpeg</h3>
+        <div class="code"><button class="copy" type="button">Copy</button><pre>cd FFmetric
+bash install.sh ../ffmpeg</pre></div>
+        <p>Copies the sources into <code>libavcodec/</code> and patches the libx264, libx265, libsvtav1 and libvvenc wrappers, the Makefile and <code>configure</code>.</p>
+      </div>
+      <div class="step">
+        <h3><i>3</i>Build FFmpeg</h3>
+        <div class="code"><button class="copy" type="button">Copy</button><pre>cd ../ffmpeg
+./configure --enable-gpl --enable-libx264 \
+            --enable-libx265 --enable-libsvtav1 \
+            --enable-libvvenc
+make -j</pre></div>
+      </div>
+      <div class="step">
+        <h3><i>4</i>Encode with <code>-ffmetric 1</code></h3>
+        <div class="code"><button class="copy" type="button">Copy</button><pre>./ffmpeg -i in.mp4 -c:v libx264   -crf 28 <em>-ffmetric 1</em> out.mp4
+./ffmpeg -i in.mp4 -c:v libx265   -crf 28 <em>-ffmetric 1</em> out.mp4
+./ffmpeg -i in.mp4 -c:v libsvtav1 -crf 35 <em>-ffmetric 1</em> out.mp4
+./ffmpeg -i in.mp4 -c:v libvvenc  -qp 32 -pix_fmt yuv420p10le <em>-ffmetric 1</em> out.266</pre></div>
+        <p>The prediction is printed when encoding ends. With <code>-loglevel debug</code>, the libx265, libsvtav1 and libvvenc paths also print every feature passed to the model.</p>
+      </div>
+    </div>
+    <div class="out">
+      <img src="static/images/example.jpg" width="3174" height="1028" alt="Terminal output of a libx264 encode: x264's frame, macroblock and reference statistics, ending with the FFmetric prediction 94.57." loading="lazy">
+      <div>
+        <h3>What you see</h3>
+        <p>x264 prints its usual summary at the end of the encode, and FFmetric adds one line with the predicted VMAF. Nothing else in your command or output changes.</p>
+        <p>The models were trained on 2-second 1080p, 30 fps segments in CRF mode; other resolutions, presets or rate-control modes may be less accurate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== cite ============================== -->
+<section class="band cta" id="use">
+  <div class="in">
+    <h2>Use FFmetric in your pipeline</h2>
+    <p>FFmetric is free software under the GPL-3.0 license. Issues and pull requests are welcome on GitHub.</p>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn main" href="https://github.com/HadiAmirpour/FFmetric">View on GitHub</a>
+      <a class="btn" href="#usage">Install guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== cite ============================== -->
+<section class="band" id="cite">
+  <div class="in">
+    <h2>Citation</h2>
+    <p class="lede">If you use FFmetric in your research, please cite:</p>
+    <!-- TODO: replace with the final citation -->
+    <div class="code bib"><button class="copy" type="button">Copy</button><pre>@misc{ffmetric,
+  title  = {{FFmetric}: Perceptual Quality Prediction Inside {FFmpeg}},
+  author = {Amirpour, Hadi},
+  year   = {2026},
+  url    = {https://github.com/HadiAmirpour/FFmetric}
+}</pre></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span>FFmetric · GPL-3.0 · <a href="https://github.com/HadiAmirpour/FFmetric">github.com/HadiAmirpour/FFmetric</a></span>
+    <span>VMAF is a quality metric by Netflix; FFmetric predicts it and is not affiliated with Netflix.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const res = [
+    ["libx264", "8,000 / 2,000", 0.972, 0.973, 2.85, 4.20, 0.945],
+    ["libx265", "8,000 / 2,000", 0.978, 0.975, 2.39, 3.42, 0.956],
+    ["libsvtav1", "4,882 / 1,220", 0.834, 0.836, 1.90, 2.67, 0.691],
+    ["libvvenc", "2,268 / 567", 0.941, 0.942, 2.92, 4.51, 0.886]
+  ];
+  // PLCC bar scaled from 0.80 to 1.00 so differences are visible; the number is printed beside it
+  document.getElementById("rows").innerHTML = res.map(r =>
+    `<tr><td>${r[0]}</td><td class="hide-sm">${r[1]}</td>` +
+    `<td style="text-align:left;padding-left:22px"><span class="bar" style="width:${Math.max(4, (r[2] - 0.8) / 0.2 * 90).toFixed(0)}px"></span>${r[2].toFixed(3)}</td>` +
+    `<td>${r[3].toFixed(3)}</td><td>${r[4].toFixed(2)}</td><td>${r[5].toFixed(2)}</td><td>${r[6].toFixed(3)}</td></tr>`
+  ).join("");
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    const text = btn.parentElement.querySelector("pre").innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    });
+  }));
+
+  // Terminal replay: the final log is in the HTML; this replays it once on load and on "Replay".
+  const log = document.getElementById("log");
+  const big = document.getElementById("big");
+  const finalHTML = log.innerHTML;
+  const lines = finalHTML.split("\n");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    const cmd = lines[0].replace(/<[^>]+>/g, "");
+    log.innerHTML = '<span class="cursor"></span>';
+    big.textContent = "··.··";
+    let t = 0;
+    for (let i = 1; i <= cmd.length; i++) {
+      later(() => { log.innerHTML = '<span class="cmd">' + cmd.slice(0, i) + '</span><span class="cursor"></span>'; }, t += 22);
+    }
+    t += 300;
+    for (let f = 4; f <= 60; f += 4) {
+      later(() => {
+        log.innerHTML = lines[0] + "\n" + '<span class="dim">frame=' + String(f).padStart(5) + " encoding…</span>" + '<span class="cursor"></span>';
+      }, t += 60);
+    }
+    for (let i = 2; i <= lines.length; i++) {
+      later(() => {
+        log.innerHTML = lines.slice(0, i).join("\n") + (i < lines.length ? '\n<span class="cursor"></span>' : "");
+        if (i === lines.length) big.textContent = "95.34";
+      }, t += i === lines.length ? 260 : 70);
+    }
+  }
+  document.getElementById("replay").addEventListener("click", () => { if (still) { log.innerHTML = finalHTML; big.textContent = "95.34"; } else play(); });
+  if (!still) play();
+}
+</script>
+</body>
+</html>
