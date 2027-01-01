@@ -267,7 +267,7 @@ kb/s:6681.72
   <div class="in figs">
     <div><b>4</b><span>encoders: x264, x265, SVT-AV1 and VVenC</span></div>
     <div><b>0.978</b><span>PLCC with VMAF on held-out videos (x265)</span></div>
-    <div><b>10,000</b><span>videos used to train the x264 and x265 models</span></div>
+    <div><b>10,000</b><span>training videos per encoder</span></div>
     <div><b>≤ 400</b><span>comparisons to evaluate a model, once per encode</span></div>
   </div>
 </section>
@@ -303,12 +303,13 @@ kb/s:6681.72
             <tr><td>Decodes the encode</td><td class="n">every frame</td><td class="y">no</td></tr>
             <tr><td>Needs the source video</td><td class="n">yes</td><td class="y">no</td></tr>
             <tr><td>Extra pass after encoding</td><td class="n">yes</td><td class="y">no</td></tr>
+            <tr><td>Time per 2-second 1080p clip</td><td class="n">0.8–1.6 s</td><td class="y">under 6 ms</td></tr>
             <tr><td>Changes the bitstream</td><td class="n">no</td><td class="y">no</td></tr>
             <tr><td>Output</td><td class="n">measured score</td><td class="y">predicted score</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small" style="margin-top:12px">FFmetric is a prediction of VMAF. Use VMAF itself when you need the exact measurement.</p>
+      <p class="small" style="margin-top:12px">VMAF time includes decoding; 8 threads on a Xeon Gold 5220R. Encoding itself shows no measurable slowdown with x264, SVT-AV1 and VVenC, and takes about 4% longer with x265. FFmetric is a prediction: use VMAF itself when you need the exact measurement.</p>
     </div>
   </div>
 </section>
@@ -317,7 +318,7 @@ kb/s:6681.72
 <section class="band method" id="method">
   <div class="in">
     <h2>How it works</h2>
-    <p class="lede">FFmetric sits in FFmpeg's encoder wrapper. It reads what each encoder already exposes, in the cheapest way for that encoder. No feature comes from decoding, from the source video or from the machine, and none depends on the length of the video.</p>
+    <p class="lede">FFmetric sits in FFmpeg's encoder wrapper. It reads what each encoder already exposes, in the cheapest way for that encoder. FFmetric itself never decodes a frame or reads a pixel, and no feature depends on the machine or on the length of the video.</p>
 
     <div class="pipe">
       <svg viewBox="0 0 900 230" role="img" aria-label="Pipeline: the input video enters the encoder inside FFmpeg, which writes an unchanged bitstream. During encoding, FFmetric collects the encoder statistics; an XGBoost model compiled in C turns them into a VMAF prediction printed at the end.">
@@ -362,7 +363,7 @@ kb/s:6681.72
       <div class="col">
         <h3>libx265</h3>
         <div class="meta">252 features · per-frame statistics</div>
-        <p>x265's per-frame statistics, averaged per frame type (I, P, B).</p>
+        <p>x265's per-frame statistics, averaged per frame type (I, P, B). Collecting them makes x265 about 4% slower.</p>
         <ul><li>QP, frame size and rate factor</li><li>CU and PU decisions per depth</li><li>Distortion, psy and residual energy</li><li>Luma/chroma levels and scene cuts</li></ul>
       </div>
       <div class="col">
@@ -384,7 +385,7 @@ kb/s:6681.72
 <!-- ============================== results ============================== -->
 <section class="band grey" id="results">
   <div class="in">
-    <h2>x264, x265 and VVenC predict VMAF with an average error under 3 points</h2>
+    <h2>All four encoders predict VMAF with an average error under 3 points</h2>
     <p class="lede">Accuracy against VMAF v1 (<code>vmaf_v1.0.16_3d0h</code>) on videos held out from training, split 80/20 by video. 1080p, 30 fps, 2-second segments, CRF 14 to 44 (CRF 14 to 63 for SVT-AV1, QP 14 to 44 for VVenC).</p>
     <div class="tbl">
       <table class="res">
@@ -395,14 +396,29 @@ kb/s:6681.72
     <p class="small">The shipped models are retrained on all videos. x264 and x265 use the <code>medium</code> preset; SVT-AV1 1.8.0 its default preset at CRF 14 to 63; VVenC 1.11 the <code>medium</code> preset at fixed QP 14 to 44. Each encoder has 10,000 videos.</p>
 
     <figure>
-      <div class="img"><img src="static/images/pred_vs_vmaf.png" width="3200" height="840" alt="Four density plots of FFmetric prediction against measured VMAF v1 on held-out videos. x264 and x265 points lie tightly along the diagonal from VMAF 20 to 100; SVT-AV1 and VVenC points also follow the diagonal from VMAF 20 to 100, with more spread, most of all at low VMAF." loading="lazy"></div>
-      <figcaption>Every held-out encode, prediction against measured VMAF v1 (darker means more encodes).</figcaption>
+      <div class="img"><img src="static/images/pred_vs_vmaf.png" width="2355" height="624" alt="Four density plots of FFmetric prediction against measured VMAF on held-out videos. libx264 and libx265 points lie tightly along the diagonal from VMAF 20 to 100; libsvtav1 and libvvenc points also follow the diagonal from VMAF 20 to 100, with more spread, most of all at low VMAF." loading="lazy"></div>
+      <figcaption>FFmetric prediction against measured VMAF on held-out videos (darker means more encodes).</figcaption>
     </figure>
 
     <figure>
-      <div class="img"><img src="static/images/shap_importance.png" width="3520" height="1040" alt="Bar charts of mean absolute SHAP value per feature for each model. x264 is dominated by I-frame average QP (7.9 VMAF points); x265 by P-frame QP (4.8), I-frame QP (3.2) and B-frame rate factor (2.1); SVT-AV1 by bytes per quantizer (1.4) and key-frame size (1.1); VVenC by the QP of temporal layer 1 (5.2) and the chroma ALF coefficients (1.7)." loading="lazy"></div>
-      <figcaption>What the shipped models rely on (mean |SHAP|, in VMAF points). Quantization dominates for x264 and x265, followed by mode decisions; for SVT-AV1, frame size relative to the quantizer matters most; for VVenC, slice QP leads, followed by the chroma ALF coefficients.</figcaption>
+      <div class="img"><img src="static/images/shap_importance.png" width="2345" height="534" alt="Bar charts of the ten most important features of each model by mean absolute SHAP value. The quantizer leads for every encoder: I-frame average QP for libx264 (7.9 VMAF points), P-frame average QP for libx265 (4.9), and the quantizer of the lowest temporal layers for libsvtav1 (3.2) and libvvenc (5.1)." loading="lazy"></div>
+      <figcaption>Ten most important features of each shipped model (mean |SHAP|, in VMAF points). The quantizer dominates for every encoder, followed by the share of I4x4 macroblocks for libx264, rate factor and psy energy for libx265, and key-frame size and in-loop filter settings for libsvtav1 and libvvenc.</figcaption>
     </figure>
+
+    <h3 style="margin-top:44px">Beyond the default setting</h3>
+    <p class="lede">The same models, without retraining, on 2,000 held-out videos. The ranking of encodes is largely kept, but the scores shift by an offset that depends on the setting, so calibrate before you rely on exact values.</p>
+    <div class="tbl">
+      <table class="res">
+        <thead><tr><th>Encoder</th><th>Default<br>PLCC / MAE</th><th>Faster preset<br>PLCC / MAE</th><th>VMAF at 5H<br>PLCC / MAE</th></tr></thead>
+        <tbody>
+          <tr><td>libx264</td><td>0.977 / 2.92</td><td>0.973 / 3.30</td><td>0.974 / 4.95</td></tr>
+          <tr><td>libx265</td><td>0.982 / 2.45</td><td>0.973 / 4.06</td><td>0.980 / 4.69</td></tr>
+          <tr><td>libsvtav1</td><td>0.941 / 2.71</td><td>0.939 / 3.24</td><td>0.936 / 4.14</td></tr>
+          <tr><td>libvvenc</td><td>0.947 / 2.97</td><td>0.943 / 3.80</td><td>0.941 / 4.29</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Faster preset: <code>fast</code>, and preset 12 instead of 10 for SVT-AV1. 5H is the viewing distance of VMAF's phone model; the default is 3H. Measured at 7 rates per video (8 for SVT-AV1), so the default column differs slightly from the table above.</p>
   </div>
 </section>
 
